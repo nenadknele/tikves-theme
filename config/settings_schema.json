@@ -868,9 +868,9 @@
       },
       {
         "type": "checkbox",
-        "id": "tl_christmas_six",
-        "label": "The Christmas Mix is running",
-        "info": "Shows the Christmas Mix lines on wine pages and in the cart, and the gift message box. Off since 6 Nov 2026 on his word: the Mix is taken off the site until after Black Friday, its page unpublished and its two discounts switched off. Turn on only with the discounts back on. The lines hide themselves over Black Friday and after Wed 16 Dec 23:59.",
+        "id": "tl_mix_off",
+        "label": "Stop the Christmas Mix on the site",
+        "info": "Leave this off. The Christmas Mix runs on the site clock by itself: from Fri 4 Dec 00:00 to Wed 16 Dec 23:59 UK, with the opening weekend's 15% on six or more from Fri 4 to Sun 6 Dec (snippets/tl-dates). Tick it only if the Shopify Mix discounts are pulled: every Mix band, line, hero box, menu colour, the gift message box and the Black Friday page redirect then stop.",
         "default": false
       },
       {

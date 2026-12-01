@@ -113,6 +113,9 @@
   endif
 -%}
 
+{%- comment -%} 1 Dec 2026: the Black Friday page goes to the Christmas Mix while it runs (snippets/tl-bf-to-mix). The page only, never the homepage. {%- endcomment -%}
+{%- unless s.timed -%}{%- render 'tl-bf-to-mix' -%}{%- endunless -%}
+
 {%- if bf_show -%}
   <div class="tl-bfb{% if s.timed %} tl-bfb--timed{% endif %}{% unless s.show_picture %} tl-bfb--nopic{% endunless %}" data-tl-bfb>
     <div class="bfb__stage">

@@ -18,6 +18,28 @@
   the wines are on screen or a bottle is in. Like Overtone, it carries no
   sentences: the count, the bar with its marks, and the button. While
   it's up, the chat and accessibility buttons lift above it (tikves-site-css).
+
+  ON THE SITE CLOCK, 1 Dec 2026, Julian's ruling of 1 Dec (snippets/tl-dates):
+  · html.tl-mix-live, Fri 4 Dec 00:00 to Wed 16 Dec 23:59 UK: the steps,
+    the green step prices, the hero boxes and the countdown show. Outside
+    it the bar counts bottles and says free delivery only.
+  · html.tl-mix-opener, Fri 4 to Sun 6 Dec 23:59 UK: the opening weekend,
+    15% off six or more (DiscountAutomaticNode/2300307767641). The bar
+    gets a third mark at 6, the hero gets a fourth box in front, the
+    green prices go to 15% at six. Both go on Mon 7 Dec by themselves.
+  · The marks are 2 and 4 always, 6 only in the weekend, then free delivery.
+  · Free delivery reads the total after the discount, as Shopify does.
+  The hero countdown (sections/countdown, theme.js) runs to Wed 16 Dec
+  23:59 UK for every visitor, and reads TL.now() so ?tl_now= works on a copy.
+
+  START WITH OUR SIX, 1 Dec 2026, Julian's word of 1 Dec: one button
+  between the hero steps and the tabs fills the bar with six wines, one of
+  each, from the section setting "Start with our six" (a product list, in
+  that order). It fills the bar, never the basket: the bar's own button
+  still does the add to cart. Sold-out or unpublished wines are skipped. It
+  adds only what fits under twelve, never doubles a wine already in, and a
+  second press adds nothing. It is a starting point in the builder, not a
+  case product: no product, no bundle, no fixed price.
 {% endcomment %}
 <style>
   .tl-sb{padding-top:0;padding-bottom:150px}
@@ -81,6 +103,44 @@
   .countdown__richtext ul li::before{content:none}
   .countdown__richtext ul li strong{display:block;font-size:30px;line-height:1;letter-spacing:0;text-transform:none;margin:5px 0 4px;font-weight:700}
   .countdown__richtext p:empty{display:none}
+  /* The opening weekend box, 1 Dec 2026: the first box in the hero list is
+     the one that carries an <em> kicker ("This weekend"). It shows only
+     under html.tl-mix-opener, Fri 4 to Sun 6 Dec, and goes on Mon 7 Dec by
+     itself. Keep it first in the list in the template. The script below
+     also takes it out, for browsers without :has(). Outside the Mix dates
+     no box shows at all, and no countdown. */
+  html:not(.tl-mix-live) .countdown__richtext ul,
+  html:not(.tl-mix-live) .countdown__display{display:none!important}
+  html:not(.tl-mix-opener) .countdown__richtext ul li:has(> em){display:none}
+  .countdown__richtext ul li em{display:block;font-style:normal;font-size:9px;letter-spacing:.16em;margin:0 0 4px;padding:2px 6px;background:#fff;color:#4A0D18;border-radius:2px}
+  .countdown__richtext ul li:has(> em){background:rgba(74,13,24,.8)}
+  html.tl-mix-opener .countdown__richtext ul{grid-template-columns:repeat(4,1fr);max-width:600px}
+  @media (max-width:768px){
+    html.tl-mix-opener .countdown__richtext ul{gap:6px}
+    html.tl-mix-opener .countdown__richtext ul li{font-size:9px;letter-spacing:.1em;padding:8px 2px 7px}
+    html.tl-mix-opener .countdown__richtext ul li strong{font-size:24px}
+    html.tl-mix-opener .countdown__richtext ul li em{font-size:8px;letter-spacing:.08em;padding:2px 4px}
+  }
+  /* Four marks in the weekend: the labels shorten to 2, 4+, 6+ and £100+
+     so 6+ and £100+ don't meet, on the phone and in the desktop tray. */
+  .tl-sb__mark span i{font-style:normal}
+  html.tl-mix-opener .tl-sb__mark span i{display:none}
+  @media (min-width:769px){
+    html.tl-mix-opener .countdown__richtext ul{max-width:760px}
+  }
+
+  /* Start with our six, 1 Dec 2026. */
+  .tl-sb__six{text-align:center;margin:18px auto 4px;max-width:720px}
+  .tl-sb__six-btn{min-height:44px;padding:12px 26px;background:transparent!important;color:#1f2328!important;border:1.5px solid #1f2328!important;letter-spacing:.1em}
+  .tl-sb__six-btn:hover{background:#1f2328!important;color:#fff!important}
+  .tl-sb__six-btn:focus-visible{outline:2px solid #1f2328;outline-offset:3px}
+  .tl-sb__six-lines{list-style:none;margin:12px auto 0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:4px 18px;font-size:13px;line-height:1.4;text-align:left}
+  .tl-sb__six-lines li{margin:0}
+  .tl-sb__sr{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+  @media (min-width:769px){
+    .tl-sb__six{margin-top:28px}
+    .tl-sb__six-lines{grid-template-columns:repeat(3,1fr);font-size:14px}
+  }
   @media (min-width:769px){
     .countdown__richtext ul{gap:14px;max-width:600px}
     .countdown__richtext ul li{padding:14px 10px 12px;font-size:12px}
@@ -149,7 +209,28 @@
     endif
   endfor
 -%}
+{%- liquid
+  assign six_ids = ''
+  assign six_lines = section.settings.six_lines | newline_to_br | split: '<br />'
+-%}
+{%- capture six_list -%}
+  {%- for p in section.settings.six -%}
+    {%- assign sv = p.selected_or_first_available_variant -%}
+    {%- if p.available and sv.available -%}
+      {%- assign six_ids = six_ids | append: sv.id | append: ',' -%}
+      {%- assign six_line = six_lines[forloop.index0] | strip -%}
+      {%- if six_line != blank -%}<li>{{ six_line }}</li>{%- endif -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
 <div class="page-width tl-sb" id="tl-build" data-tl-sb>
+  {%- if six_ids != blank -%}
+    <div class="tl-sb__six">
+      <button type="button" class="btn tl-sb__six-btn" data-tl-sb-six="{{ six_ids | remove_last: ',' }}"{% if six_list != blank %} aria-describedby="tl-sb-six-lines"{% endif %}>{{ section.settings.six_label | default: 'Start with our six' }}</button>
+      {%- if six_list != blank -%}<ul class="tl-sb__six-lines" id="tl-sb-six-lines">{{ six_list }}</ul>{%- endif -%}
+      <p class="tl-sb__sr" aria-live="polite" data-tl-sb-said></p>
+    </div>
+  {%- endif -%}
   <div class="tl-sb__tabs" role="group" aria-label="Show wines">
     <button type="button" class="tl-sb__tab" data-tl-sb-tab="all" aria-pressed="true">All</button>
     {%- if reds > 0 -%}<button type="button" class="tl-sb__tab" data-tl-sb-tab="red" aria-pressed="false">Reds</button>{%- endif -%}
@@ -157,7 +238,7 @@
     {%- if roses > 0 -%}<button type="button" class="tl-sb__tab" data-tl-sb-tab="rose" aria-pressed="false">Rosé</button>{%- endif -%}
   </div>
 
-  <ol class="tl-sb__how">
+  <ol class="tl-sb__how tl-mix-timed">
     <li>Tap Add on any bottles. Mix them however you like.</li>
     <li>The more you add, the more comes off. No code.</li>
     <li>Put your mix in the basket in one tap.</li>
@@ -218,9 +299,10 @@
       <div class="tl-sb__slots" data-tl-sb-slots></div>
       <div class="tl-sb__track" aria-hidden="true">
         <i data-tl-sb-bar></i>
-        <div class="tl-sb__mark" data-at="2" style="left:33.33%"><b>5%</b><span>2 bottles</span></div>
-        <div class="tl-sb__mark" data-at="4" style="left:66.67%"><b>10%</b><span>4+ bottles</span></div>
-        <div class="tl-sb__mark tl-sb__mark--ship" data-at="ship" style="left:100%"><b>Free</b><span>£100+ free delivery</span></div>
+        <div class="tl-sb__mark tl-mix-timed" data-at="2" style="left:33.33%"><b>5%</b><span>2<i> bottles</i></span></div>
+        <div class="tl-sb__mark tl-mix-timed" data-at="4" style="left:66.67%"><b>10%</b><span>4+<i> bottles</i></span></div>
+        <div class="tl-sb__mark tl-mix-opener-only" data-at="6" style="left:75%"><b>15%</b><span>6+<i> bottles</i></span></div>
+        <div class="tl-sb__mark tl-sb__mark--ship" data-at="ship" style="left:100%"><b>Free</b><span>£100+<i> free delivery</i></span></div>
       </div>
       <p class="tl-sb__msg" data-tl-sb-msg aria-live="polite"></p>
       <div class="tl-sb__row">
@@ -235,6 +317,23 @@
 (function () {
   var root = document.querySelector('[data-tl-sb]');
   if (!root) return;
+  // The site clock, snippets/tl-dates. No class, no steps.
+  var html = document.documentElement;
+  var live = html.classList.contains('tl-mix-live');
+  var opener = live && html.classList.contains('tl-mix-opener');
+  // The weekend box in the hero goes outside the weekend, for browsers
+  // without :has(). The CSS above does the same where :has() works.
+  if (!opener) {
+    document.querySelectorAll('.countdown__richtext li').forEach(function (li) {
+      if (li.querySelector(':scope > em')) li.parentNode.removeChild(li);
+    });
+  }
+  // The step in force for n bottles, as the Shopify discounts give it.
+  function stepFor(n) {
+    if (!live) return 0;
+    if (opener && n >= 6) return 15;
+    return n >= 4 ? 10 : (n >= 2 ? 5 : 0);
+  }
   var pick = {};   // variant id -> qty
   var order = [];  // variant ids in the order picked, one entry per bottle
   var cards = {};
@@ -301,18 +400,35 @@
     // Free delivery is the shop's own rate only: £100 or more after the
     // discount, England, Scotland and Wales. Free delivery from six bottles
     // was dropped on his word of 4 Nov 2026. The Free mark lights at £100.
-    var stepPct = n >= 4 ? 10 : (n >= 2 ? 5 : 0), paidNow = 0;
+    var stepPct = stepFor(n), paidNow = 0;
     Object.keys(pick).forEach(function (id) {
       paidNow += Math.round((+cards[id].dataset.price || 0) * pick[id] * (100 - stepPct) / 100);
     });
     var freeDel = paidNow >= 10000;
-    bar.style.width = freeDel ? '100%' : Math.min(66.67, Math.round(n / 4 * 66.67 * 100) / 100) + '%';
+    // Marks: 2 and 4 at a third and two thirds; in the weekend 2, 4 and 6
+    // at a quarter, a half and three quarters. Free delivery at the end.
+    var top = opener ? 6 : 4, topAt = opener ? 75 : 66.67;
+    if (!live) {
+      bar.style.width = Math.min(100, Math.round(paidNow / 100)) + '%';
+    } else {
+      bar.style.width = freeDel ? '100%' : Math.min(topAt, Math.round(n / top * topAt * 100) / 100) + '%';
+    }
     marks.forEach(function (m) {
       var at = m.dataset.at;
+      if (opener && at !== 'ship') m.style.left = (+at / 6 * 75) + '%';
       m.classList.toggle('is-on', at === 'ship' ? freeDel : n >= +at);
     });
     count.textContent = n + ' / 12';
-    if (n === 0) {
+    if (!live) {
+      // Outside the Mix dates: no steps, only the shop's own delivery rate.
+      msg.innerHTML = freeDel ? '<strong>Free delivery is on.</strong>' : 'Delivery is free on £100 or more.';
+    } else if (opener && n === 0) {
+      msg.innerHTML = 'Two bottles get 5% off. Four or more get 10%. Six or more get 15% this weekend. Delivery is free on £100 or more after the discount.';
+    } else if (opener && n >= 4 && n < 6) {
+      msg.innerHTML = '<strong>10% off is on.</strong> Add ' + (6 - n) + ' more ' + (6 - n === 1 ? 'bottle' : 'bottles') + ' for 15% off this weekend.';
+    } else if (opener && n >= 6) {
+      msg.innerHTML = freeDel ? '<strong>15% off and free delivery are on.</strong>' : '<strong>15% off is on.</strong> ' + money(10000 - paidNow) + ' more for free delivery.';
+    } else if (n === 0) {
       msg.innerHTML = 'Two bottles get 5% off. Four or more get 10%. Delivery is free on £100 or more.';
     } else if (n < 2) {
       msg.innerHTML = '<strong>Add 1 more bottle for 5% off.</strong>';
@@ -328,7 +444,7 @@
     // way. No struck full price beside it, his ruling of 4 Nov 2026: no
     // crossed-out prices on the shop. Rounded per line, the way Shopify
     // rounds a percentage discount.
-    var pct = n >= 4 ? 10 : (n >= 2 ? 5 : 0);
+    var pct = stepPct;
     var full = 0, paid = 0;
     Object.keys(pick).forEach(function (id) {
       var line = (+cards[id].dataset.price || 0) * pick[id];
@@ -400,6 +516,32 @@
     if (e.target.closest('[data-tl-sb-minus]')) { remove(card.dataset.id); return; }
   });
   clear.addEventListener('click', function () { pick = {}; order = []; render(); });
+
+  // Start with our six. Fills the bar, never the basket.
+  var six = root.querySelector('[data-tl-sb-six]');
+  var said = root.querySelector('[data-tl-sb-said]');
+  if (six) {
+    six.addEventListener('click', function () {
+      var ids = (six.getAttribute('data-tl-sb-six') || '').split(',').filter(Boolean);
+      var added = [];
+      ids.forEach(function (id) {
+        var c = cards[id];
+        if (!c || !c.querySelector('[data-tl-sb-add]')) return;   // not on the page, or sold out
+        if (pick[id]) return;                                    // already in: never doubled
+        if (total() >= MAX) return;                              // only what fits under twelve
+        if ((parseInt(c.dataset.max, 10) || 0) < 1) return;
+        pick[id] = 1;
+        order.push(id);
+        added.push(c.dataset.title);
+      });
+      if (!added.length) {
+        said.textContent = total() >= MAX ? 'Your mix is full at 12 bottles.' : '';
+        return;
+      }
+      render();
+      said.textContent = 'Added ' + added.join(', ') + ' to your mix. ' + total() + ' of 12 bottles.';
+    });
+  }
   go.addEventListener('click', function () {
     var items = Object.keys(pick).map(function (id) { return { id: +id, quantity: pick[id] }; });
     if (!items.length) {
@@ -431,7 +573,12 @@
 {% schema %}
 {
   "name": "Build your Christmas Mix",
-  "settings": [],
+  "settings": [
+    { "type": "header", "content": "Start with our six" },
+    { "type": "text", "id": "six_label", "label": "Button", "default": "Start with our six" },
+    { "type": "product_list", "id": "six", "label": "The six, in order", "limit": 6, "info": "Fills the Mix bar with one of each. Sold-out or unpublished wines are skipped. Only wines that are on this page can be added." },
+    { "type": "textarea", "id": "six_lines", "label": "One line per wine", "info": "One line each, in the same order as the six above. A line shows only while its wine can be added." }
+  ],
   "enabled_on": { "templates": ["collection"] }
 }
 {% endschema %}

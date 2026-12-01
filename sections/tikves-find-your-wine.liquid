@@ -160,8 +160,9 @@
               {%- endfor -%}
             </div>
             {%- comment -%} THE CHRISTMAS MIX, 3 Nov 2026 (was the Christmas Six): the small yes leads to a mix of six. Built from the bottles in this result that count towards the offer. Hidden when none do, or when the offer is off. {%- endcomment -%}
-            {%- if settings.tl_christmas_six -%}
-              <div class="tkfy__six tl-six-timed" data-tkfy-six hidden>
+            {%- comment -%} 1 Dec 2026: on the site clock (html.tl-mix-live, snippets/tl-dates), no setting to flip. {%- endcomment -%}
+            {%- if settings.tl_mix_off != true -%}
+              <div class="tkfy__six tl-mix-timed" data-tkfy-six hidden>
                 <button type="button" class="tkfy__six-btn" data-tkfy-six-add>Make it a Christmas Mix of six</button>
                 <p class="tkfy__six-line" data-tkfy-six-line></p>
               </div>
@@ -194,11 +195,14 @@
 
 {%- render 'tikves-gatc-handler' -%}
 
-{%- if settings.tl_christmas_six -%}
+{%- if settings.tl_mix_off != true -%}
 <script>
   (function () {
     var root = document.getElementById('tkfy-{{ section.id }}');
     if (!root) return;
+    if (!document.documentElement.classList.contains('tl-mix-live')) return;
+    // The opening weekend, Fri 4 to Sun 6 Dec: six bottles take 15%.
+    var opener = document.documentElement.classList.contains('tl-mix-opener');
     [].slice.call(root.querySelectorAll('[data-tkfy-result]')).forEach(function (result) {
       var box = result.querySelector('[data-tkfy-six]');
       if (!box) return;
@@ -213,7 +217,7 @@
         ? 'Six of ' + picks[0].title + '.'
         : (counts[0] === counts[counts.length - 1] ? (words[counts[0]] || counts[0]) + ' of each' : 'A mix of these') + '.';
       box.querySelector('[data-tkfy-six-line]').textContent =
-        desc.charAt(0).toUpperCase() + desc.slice(1) + ' 10% off, until Wednesday 16 December.';
+        desc.charAt(0).toUpperCase() + desc.slice(1) + (opener ? ' 15% off, until Sunday 6 December.' : ' 10% off, until Wednesday 16 December.');
       var btn = box.querySelector('[data-tkfy-six-add]');
       btn.addEventListener('click', function () {
         btn.disabled = true;
