@@ -1,14 +1,194 @@
 {%- comment -%}
-  TIKVES LONDON . BACK IN STOCK CAPTURE . RETIRED 9 OCT 2026
+  TIKVES LONDON . BACK IN STOCK BOX . 1 DEC 2026
 
-  Retired on operator instruction at the Klaviyo launch pass. The capture
-  now runs as two Klaviyo flyout forms that post to the same two lists:
-    XqfLSZ  Back in stock . Kumova rakija  -> list TsfmBr (Flow 8b)
-    SV5s75  Back in stock . the French three -> list RJsJsk (Flow 8a)
-  Keeping this box as well would ask the same person twice on one page.
+  Why it exists. Since 12 Oct the capture was Klaviyo's native back in stock
+  button (form XKeXKT), drawn by klaviyo.js. Since 24 Oct klaviyo.js loads
+  only after a yes to Analytics and Marketing (snippets/klaviyo-consent-
+  loader). So anyone who said no, or had not answered the cookie bar yet,
+  saw a sold out page with no way to ask. Read live 1 Dec 2026. Operator's
+  word "go", 1 Dec 2026, reopening the 13 Oct closure on a theme box.
 
-  This file renders nothing. Both product templates still call it, so
-  restoring it is a matter of putting the old body back. The full old body,
-  built 27 Aug 2026, is kept in theme 207744467289 (Copy of Impulse) and
-  in the hundred-and-sixty-ninth pass session note in 06.
+  What it does. On a sold out variant (stock tracked, policy deny) it shows
+  one email box under the buy buttons. On submit, and only then, it posts
+  to Klaviyo's public back in stock endpoint, POST
+  https://a.klaviyo.com/client/back-in-stock-subscriptions?company_id=<public key>,
+  revision 2026-10-15 (read in Klaviyo's reference 1 Dec 2026). That is the
+  same endpoint and the same body the native button sends: the email, the
+  EMAIL channel and the catalog variant $shopify:::$default:::<variant id>.
+  Klaviyo records "Subscribed to Back in Stock", which triggers the live
+  flow XqmWmq. No list, no marketing consent, no tick box. Nothing loads
+  and no cookie is set before the button is pressed. The public key is the
+  same one klaviyo-consent-loader uses; never a private key. Klaviyo
+  answers 202 on success.
+
+  Asked once. Where this box shows, Klaviyo's native button is hidden, so a
+  visitor who accepted cookies is not asked twice on one page.
+
+  Testing. An address containing +bistest creates the subscription and the
+  event but gets no email: XqmWmq's send step filters it out.
+
+  Called from templates/product.json and templates/product.wine.json, in
+  the back_in_stock block under the buy buttons. The coming soon template
+  does not call it, per the LYXA ruling of 27 Oct.
 {%- endcomment -%}
+{%- liquid
+  assign bis_key = 'XP7Hid'
+  assign bis_any = false
+  for v in product.variants
+    if v.available == false and v.inventory_management == 'shopify' and v.inventory_policy == 'deny'
+      assign bis_any = true
+      break
+    endif
+  endfor
+  if product.gift_card?
+    assign bis_any = false
+  endif
+  assign bis_current = product.selected_or_first_available_variant
+  assign bis_show = false
+  if bis_current.available == false and bis_current.inventory_management == 'shopify' and bis_current.inventory_policy == 'deny'
+    assign bis_show = true
+  endif
+-%}
+{%- if bis_any -%}
+<div class="tl-bis" data-tl-bis data-key="{{ bis_key }}" data-product="{{ product.id }}"{% unless bis_show %} hidden{% endunless %}>
+  <script type="application/json" data-tl-bis-variants>
+    {
+      {%- for v in product.variants -%}
+        {%- liquid
+          assign v_out = false
+          if v.available == false and v.inventory_management == 'shopify' and v.inventory_policy == 'deny'
+            assign v_out = true
+          endif
+        -%}
+        "{{ v.id }}": {{ v_out }}{% unless forloop.last %},{% endunless %}
+      {%- endfor -%}
+    }
+  </script>
+  <form class="tl-bis__form" data-tl-bis-form novalidate>
+    <p class="tl-bis__text">Leave your email and we'll write once, when this bottle is back.</p>
+    <label for="tl-bis-email-{{ product.id }}" class="hidden-label">Your email</label>
+    <input type="email" id="tl-bis-email-{{ product.id }}" name="email" class="tl-bis__input" placeholder="Your email" autocomplete="email" autocorrect="off" autocapitalize="off" spellcheck="false" required>
+    <button type="submit" class="tl-bis__btn" data-tl-bis-submit>Email me when it's back</button>
+    <p class="tl-bis__error" data-tl-bis-error role="alert" hidden>That didn't go through. Please try again.</p>
+    <p class="tl-bis__fine">One email about this bottle. Nothing else unless you sign up for it. You must be 18 or over.</p>
+  </form>
+  <p class="tl-bis__done" data-tl-bis-done role="status" tabindex="-1" hidden>Done. We'll email you once, when it's back.</p>
+</div>
+
+<style>
+  .tl-bis { margin: 16px 0 8px; }
+  .tl-bis[hidden] { display: none; }
+  .tl-bis__form { display: flex; flex-direction: column; gap: 10px; margin: 0; }
+  .tl-bis__text { margin: 0; font-size: 16px; line-height: 1.5; color: #1F2328; }
+  .tl-bis__input {
+    display: block; width: 100%; box-sizing: border-box; height: 48px; margin: 0; padding: 0 14px;
+    font: inherit; font-size: 16px; color: #1F2328; background: #FFFFFF;
+    border: 1px solid #1F2328; border-radius: 0;
+  }
+  .tl-bis__input::placeholder { color: #1F2328; opacity: 0.6; }
+  .tl-bis__input:focus { outline: 2px solid #A64029; outline-offset: 1px; border-color: #A64029; }
+  .tl-bis__btn {
+    display: block; width: 100%; box-sizing: border-box; height: 48px; margin: 0; padding: 0 16px;
+    border: 1px solid #A64029; border-radius: 999px; background: #A64029; color: #FFFFFF;
+    font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase; text-align: center; cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+  }
+  .tl-bis__btn:hover, .tl-bis__btn:focus-visible { background: #8E3623; border-color: #8E3623; }
+  .tl-bis__btn[disabled] { opacity: 0.7; cursor: progress; }
+  .tl-bis__error { margin: 0; font-size: 15px; line-height: 1.5; color: #A64029; font-weight: 500; }
+  .tl-bis__fine { margin: 2px 0 0; font-size: 12px; line-height: 1.45; color: #1F2328; opacity: 0.7; }
+  .tl-bis__done { margin: 0; padding: 14px 16px; font-size: 16px; line-height: 1.5; color: #1F2328; border: 1px solid #B9AC9B; background: #FFFFFF; }
+  .tl-bis__done:focus { outline: none; }
+  {%- comment -%} One ask per page: Klaviyo's native button stays out while this box is on the page. {%- endcomment -%}
+  #klaviyo-bis-button-container { display: none !important; }
+</style>
+
+<script>
+(function () {
+  var root = document.currentScript && document.currentScript.parentNode.querySelector('[data-tl-bis]');
+  if (!root) root = document.querySelector('[data-tl-bis]');
+  if (!root || root.hasAttribute('data-tl-bis-ready')) return;
+  root.setAttribute('data-tl-bis-ready', '');
+
+  var soldOut = {};
+  try { soldOut = JSON.parse(root.querySelector('[data-tl-bis-variants]').textContent); } catch (e) {}
+  var form = root.querySelector('[data-tl-bis-form]');
+  var email = form.querySelector('input[name="email"]');
+  var btn = form.querySelector('[data-tl-bis-submit]');
+  var err = form.querySelector('[data-tl-bis-error]');
+  var done = root.querySelector('[data-tl-bis-done]');
+  var sent = {};
+
+  function productForm() {
+    var id = root.getAttribute('data-product');
+    var forms = document.querySelectorAll('form[action*="/cart/add"]');
+    for (var i = 0; i < forms.length; i++) {
+      var p = forms[i].querySelector('input[name="product-id"]');
+      if (p && p.value === id) return forms[i];
+    }
+    return null;
+  }
+  function currentVariant() {
+    var f = productForm();
+    var input = f && f.querySelector('[name="id"]');
+    return input ? String(input.value) : null;
+  }
+  function sync() {
+    var v = currentVariant();
+    if (!v || !(v in soldOut)) return;
+    root.hidden = !soldOut[v];
+    var isSent = !!sent[v];
+    form.hidden = isSent;
+    done.hidden = !isSent;
+  }
+
+  var pf = productForm();
+  if (pf) {
+    pf.addEventListener('change', function () { setTimeout(sync, 0); });
+    var idInput = pf.querySelector('[name="id"]');
+    if (idInput && window.MutationObserver) {
+      new MutationObserver(sync).observe(idInput, { attributes: true, attributeFilter: ['value'] });
+    }
+  }
+  sync();
+
+  function fail() { err.hidden = false; btn.disabled = false; btn.removeAttribute('aria-busy'); }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    err.hidden = true;
+    if (!form.reportValidity()) return;
+    var v = currentVariant();
+    if (!v || !soldOut[v]) return;
+    btn.disabled = true;
+    btn.setAttribute('aria-busy', 'true');
+    var body = {
+      data: {
+        type: 'back-in-stock-subscription',
+        attributes: {
+          channels: ['EMAIL'],
+          profile: { data: { type: 'profile', attributes: { email: email.value.trim() } } }
+        },
+        relationships: {
+          variant: { data: { type: 'catalog-variant', id: '$shopify:::$default:::' + v } }
+        }
+      }
+    };
+    fetch('https://a.klaviyo.com/client/back-in-stock-subscriptions?company_id=' + encodeURIComponent(root.getAttribute('data-key')), {
+      method: 'POST',
+      credentials: 'omit',
+      headers: { 'Content-Type': 'application/vnd.api+json', 'Accept': 'application/vnd.api+json', 'revision': '2026-10-15' },
+      body: JSON.stringify(body)
+    }).then(function (r) {
+      if (!r.ok) { fail(); return; }
+      sent[v] = true;
+      btn.disabled = false;
+      btn.removeAttribute('aria-busy');
+      form.hidden = true;
+      done.hidden = false;
+      done.focus();
+    }).catch(fail);
+  });
+})();
+</script>
+{%- endif -%}
