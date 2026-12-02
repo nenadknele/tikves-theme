@@ -21,7 +21,7 @@
           "settings": {
             "max_width": 1200,
             "review_source": "all",
-            "show_all_reviews_in_same_tab": false,
+            "show_all_reviews_in_same_tab": true,
             "show_first": "product",
             "empty_state": "empty_widget"
           }
