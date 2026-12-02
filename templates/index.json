@@ -109,7 +109,7 @@
       "settings": {
         "title": "Best Sellers",
         "heading_size": "h3",
-        "intro": "The five bottles people buy most.",
+        "intro": "The bottles people buy most.",
         "collection": "best-sellers",
         "limit": 5,
         "per_row": 5,
@@ -237,6 +237,7 @@
     },
     "text_and_image_rKq3Y4": {
       "type": "text-and-image",
+      "disabled": true,
       "name": "t:sections.text-and-image.presets.image_with_text.name",
       "settings": {
         "image": "shopify://shop_images/kumova-dessert-overhead-2000x3000.jpg",
