@@ -236,7 +236,11 @@
     "tk_reviews": {
       "type": "tikves-reviews-row",
       "custom_css": [
-        ".jdgm-carousel-item__product{display:none}"
+        ".jdgm-carousel-item__product {display: none;}",
+        " .index-section{margin-top:40px;margin-bottom:40px}",
+        " .jdgm-carousel-wrapper{padding-top:0;padding-bottom:0}",
+        " .jdgm-carousel{margin-bottom:0}",
+        " .jdgm-carousel__item-container,.jdgm-carousel__item-wrapper,.jdgm-carousel-item{height:auto !important;min-height:0 !important}"
       ],
       "settings": {
         "heading": "What our customers say",
