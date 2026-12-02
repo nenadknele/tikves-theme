@@ -1,0 +1,48 @@
+{%- comment -%}
+  The Black Friday price on a product card. One copy, two callers:
+  snippets/product-grid-item (collections, search, the shelves) and
+  sections/tikves-singles (the homepage rows). Moved here from
+  product-grid-item on 2 Dec 2026 so the homepage cards print exactly what
+  the collection cards print. Before that, the homepage showed the shop
+  price alone through the weekend.
+
+  Crossed-out price, 8 Nov 2026, his word, confirmed 10 Nov: inside
+  the weekend window the card shows the price after the cut in
+  green and the shop price struck through. The cut is worked out
+  here from the depth setting; snippets/tl-dates says when, by the
+  html class tl-bf-price. Not on the gift card, a sale price, a
+  "from" price, or anything sold out or unpriced. On a copy it is
+  rendered whatever the switch says, so ?tl_now= can show it.
+  The cut rounds the half penny down, as checkout does (10 Nov 2026).
+
+  Takes:
+    product  the product
+    plain    the card's own price, already formatted. Shown outside the
+             weekend, and always where no cut applies.
+{%- endcomment -%}
+{%- liquid
+  assign tl_cw = false
+  assign tl_cw_d = 0
+  assign tl_cw_on_sale = false
+  if product.compare_at_price > product.price
+    assign tl_cw_on_sale = true
+  endif
+  if settings.tl_bf_price or theme.role != 'main'
+    if settings.tl_bf_depth != blank
+      assign tl_cw_d = settings.tl_bf_depth | plus: 0
+    endif
+  endif
+  assign tl_cw_int = tl_cw_d | floor
+  if tl_cw_int == tl_cw_d and tl_cw_d >= 1 and tl_cw_d <= 99
+    unless product.gift_card? or product.price_varies or tl_cw_on_sale
+      if product.available and product.price > 0
+        assign tl_cw = true
+        assign tl_cw_off = product.price | times: tl_cw_d | divided_by: 100.0 | floor
+      endif
+    endunless
+  endif
+-%}
+{%- if tl_cw -%}
+  <span class="tl-cw"><b class="tl-cw__now">{{ product.price | minus: tl_cw_off | money }}</b> <s class="tl-was"><span class="visually-hidden">Was </span>{{ product.price | money }}</s></span>
+{%- endif -%}
+<span{% if tl_cw %} data-tl-cw-alt{% endif %}>{{- plain -}}</span>
