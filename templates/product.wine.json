@@ -28,6 +28,36 @@
           "type": "price",
           "settings": {}
         },
+        "bb_glance": {
+          "type": "custom",
+          "settings": {
+            "code": "{% comment %} Buy box test, 7 Nov 2026. Logic and words live in snippets/tl-buybox.liquid. {% endcomment %}{% render 'tl-buybox', product: product, part: 'glance' %}"
+          }
+        },
+        "bb_bf": {
+          "type": "custom",
+          "settings": {
+            "code": "{% comment %} Buy box test, 7 Nov 2026. Logic and words live in snippets/tl-buybox.liquid. {% endcomment %}{% render 'tl-buybox', product: product, part: 'bf' %}"
+          }
+        },
+        "tasting_notes_tab": {
+          "type": "custom",
+          "settings": {
+            "code": "{% assign tn = product.metafields.wine.tasting_notes.value %}{% if tn != blank %}<div class=\"product-block product-block--tab\">{% capture tnc %}<p>{{ tn | newline_to_br }}</p>{% endcapture %}{% assign tnid = 'tasting-' | append: product.id %}{% render 'tab', id: tnid, title: 'Tasting notes', content: tnc %}</div>{% endif %}"
+          }
+        },
+        "food_occasion": {
+          "type": "custom",
+          "settings": {
+            "code": "{% assign fp = product.metafields.wine.food_pairing.value %}{% if fp != blank %}<div class=\"product-block product-block--tab\">{% capture fpc %}<p>{{ fp | newline_to_br }}</p>{% endcapture %}{% assign fpid = 'food-' | append: product.id %}{% render 'tab', id: fpid, title: 'Food and occasion', content: fpc %}</div>{% endif %}"
+          }
+        },
+        "awards": {
+          "type": "custom",
+          "settings": {
+            "code": "{% comment %} Awards dropdown, 18 Oct 2026, operator. Replaces the award card and its badge. Reads wine.award, the verified five-part text, word for word. The value is HTML, so no newline_to_br. The footer line is fixed and must not be edited. {% endcomment %}{% assign a = product.metafields.wine.award.value %}{% if a != blank %}<div class=\"product-block product-block--tab\">{% capture awc %}{{ a }}<p class=\"award-footer\" style=\"margin:14px 0 0;font-size:0.85em;opacity:0.75\">Medals belong to vintages, not to labels. We tell you which.</p>{% endcapture %}{% assign awid = 'awards-' | append: product.id %}{% render 'tab', id: awid, title: 'Awards', content: awc %}</div>{% endif %}"
+          }
+        },
         "quantity": {
           "type": "quantity_selector",
           "settings": {}
@@ -40,16 +70,28 @@
             "show_gift_card_recipient": false
           }
         },
+        "back_in_stock": {
+          "type": "custom",
+          "settings": {
+            "code": "{% comment %} Back in stock capture, 27 Aug 2026. All logic and copy live in snippets/tikves-back-in-stock.liquid. Renders only when the product is sold out and belongs to a group with a Klaviyo list behind it: tag Rakija or vendor Chateau de Gourdon. Do not duplicate the code here. {% endcomment %}{% render 'tikves-back-in-stock', product: product %}"
+          }
+        },
         "custom_gXHzAU": {
           "type": "custom",
           "settings": {
             "code": "{% if settings.tl_christmas_six and product.metafields.custom.christmas_six.value == true %}<p class=\"tl-pdp-six tl-six-timed\" style=\"margin:14px 0 0;font-size:14px;line-height:1.5\"><strong>Part of the Christmas Mix.</strong> Mix any of our wines. Buy 2 for 5% off, buy 4 or more for 10% off. Until Wednesday 16 December.</p>{% endif %}"
           }
         },
-        "back_in_stock": {
+        "bb_cases": {
           "type": "custom",
           "settings": {
-            "code": "{% comment %} Back in stock capture, 27 Aug 2026. All logic and copy live in snippets/tikves-back-in-stock.liquid. Renders only when the product is sold out and belongs to a group with a Klaviyo list behind it: tag Rakija or vendor Chateau de Gourdon. Do not duplicate the code here. {% endcomment %}{% render 'tikves-back-in-stock', product: product %}"
+            "code": "{% comment %} Buy box test, 7 Nov 2026. Logic and words live in snippets/tl-buybox.liquid. {% endcomment %}{% render 'tl-buybox', product: product, part: 'cases' %}"
+          }
+        },
+        "bb_assure": {
+          "type": "custom",
+          "settings": {
+            "code": "{% comment %} Buy box tidy, 12 Nov 2026. Stock, delivery, dates, guarantee, secure checkout and the finder line as one list. Logic and words live in snippets/tl-buybox.liquid. {% endcomment %}{% render 'tl-buybox', product: product, part: 'assure' %}"
           }
         },
         "mw_quote": {
@@ -74,62 +116,20 @@
             "code": "{% comment %} 12 Nov 2026, his word \"twice the same information\": Grape, Style and Serve are in the strip under the price, so they are not repeated here. {% endcomment %}<div class=\"wine-facts\" style=\"display:grid;grid-template-columns:1fr 1fr;column-gap:24px;border-top:1px solid rgba(0,0,0,0.08);margin-top:8px\">{% assign b = product.metafields.wine.body.value %}{% if b != blank %}<div class=\"fact\" style=\"padding:10px 0;border-bottom:1px solid rgba(0,0,0,0.08)\"><span style=\"display:block;font-size:0.8em;opacity:0.65\">Body</span>{{ b }}</div>{% endif %}{% assign ab = product.metafields.wine.abv.value %}{% if ab != blank %}<div class=\"fact\" style=\"padding:10px 0;border-bottom:1px solid rgba(0,0,0,0.08)\"><span style=\"display:block;font-size:0.8em;opacity:0.65\">ABV</span>{{ ab }}</div>{% endif %}{% assign cl = product.metafields.wine.cellaring.value %}{% if cl != blank %}<div class=\"fact\" style=\"padding:10px 0;border-bottom:1px solid rgba(0,0,0,0.08)\"><span style=\"display:block;font-size:0.8em;opacity:0.65\">Cellar</span>{{ cl }}</div>{% endif %}{% assign cs = product.metafields.wine.closure.value %}{% if cs != blank %}<div class=\"fact\" style=\"padding:10px 0;border-bottom:1px solid rgba(0,0,0,0.08)\"><span style=\"display:block;font-size:0.8em;opacity:0.65\">Closure</span>{{ cs }}</div>{% endif %}{% assign rg = product.metafields.wine.region.value %}{% if rg != blank %}<div class=\"fact\" style=\"padding:10px 0;border-bottom:1px solid rgba(0,0,0,0.08)\"><span style=\"display:block;font-size:0.8em;opacity:0.65\">Region</span>{{ rg }}</div>{% endif %}<div class=\"fact\" style=\"padding:10px 0;border-bottom:1px solid rgba(0,0,0,0.08)\"><span style=\"display:block;font-size:0.8em;opacity:0.65\">Bottle</span>750 ml</div></div>"
           }
         },
-        "tasting_notes_tab": {
-          "type": "custom",
-          "settings": {
-            "code": "{% assign tn = product.metafields.wine.tasting_notes.value %}{% if tn != blank %}<div class=\"product-block product-block--tab\">{% capture tnc %}<p>{{ tn | newline_to_br }}</p>{% endcapture %}{% assign tnid = 'tasting-' | append: product.id %}{% render 'tab', id: tnid, title: 'Tasting notes', content: tnc %}</div>{% endif %}"
-          }
-        },
-        "food_occasion": {
-          "type": "custom",
-          "settings": {
-            "code": "{% assign fp = product.metafields.wine.food_pairing.value %}{% if fp != blank %}<div class=\"product-block product-block--tab\">{% capture fpc %}<p>{{ fp | newline_to_br }}</p>{% endcapture %}{% assign fpid = 'food-' | append: product.id %}{% render 'tab', id: fpid, title: 'Food and occasion', content: fpc %}</div>{% endif %}"
-          }
-        },
-        "awards": {
-          "type": "custom",
-          "settings": {
-            "code": "{% comment %} Awards dropdown, 18 Oct 2026, operator. Replaces the award card and its badge. Reads wine.award, the verified five-part text, word for word. The value is HTML, so no newline_to_br. The footer line is fixed and must not be edited. {% endcomment %}{% assign a = product.metafields.wine.award.value %}{% if a != blank %}<div class=\"product-block product-block--tab\">{% capture awc %}{{ a }}<p class=\"award-footer\" style=\"margin:14px 0 0;font-size:0.85em;opacity:0.75\">Medals belong to vintages, not to labels. We tell you which.</p>{% endcapture %}{% assign awid = 'awards-' | append: product.id %}{% render 'tab', id: awid, title: 'Awards', content: awc %}</div>{% endif %}"
-          }
-        },
-        "separator-2": {
-          "type": "separator",
-          "settings": {}
-        },
-        "bb_glance": {
-          "type": "custom",
-          "settings": {
-            "code": "{% comment %} Buy box test, 7 Nov 2026. Logic and words live in snippets/tl-buybox.liquid. {% endcomment %}{% render 'tl-buybox', product: product, part: 'glance' %}"
-          }
-        },
-        "bb_bf": {
-          "type": "custom",
-          "settings": {
-            "code": "{% comment %} Buy box test, 7 Nov 2026. Logic and words live in snippets/tl-buybox.liquid. {% endcomment %}{% render 'tl-buybox', product: product, part: 'bf' %}"
-          }
-        },
-        "bb_cases": {
-          "type": "custom",
-          "settings": {
-            "code": "{% comment %} Buy box test, 7 Nov 2026. Logic and words live in snippets/tl-buybox.liquid. {% endcomment %}{% render 'tl-buybox', product: product, part: 'cases' %}"
-          }
-        },
-        "bb_sticky": {
-          "type": "custom",
-          "settings": {
-            "code": "{% comment %} Buy box test, 7 Nov 2026. Logic and words live in snippets/tl-buybox.liquid. {% endcomment %}{% render 'tl-buybox', product: product, part: 'sticky' %}"
-          }
-        },
         "bb_faq": {
           "type": "custom",
           "settings": {
             "code": "{% comment %} Buy box test, 7 Nov 2026. Logic and words live in snippets/tl-buybox.liquid. {% endcomment %}{% render 'tl-buybox', product: product, part: 'faq' %}"
           }
         },
-        "bb_assure": {
+        "separator-2": {
+          "type": "separator",
+          "settings": {}
+        },
+        "bb_sticky": {
           "type": "custom",
           "settings": {
-            "code": "{% comment %} Buy box tidy, 12 Nov 2026. Stock, delivery, dates, guarantee, secure checkout and the finder line as one list. Logic and words live in snippets/tl-buybox.liquid. {% endcomment %}{% render 'tl-buybox', product: product, part: 'assure' %}"
+            "code": "{% comment %} Buy box test, 7 Nov 2026. Logic and words live in snippets/tl-buybox.liquid. {% endcomment %}{% render 'tl-buybox', product: product, part: 'sticky' %}"
           }
         }
       },
@@ -180,6 +180,7 @@
         },
         "ask": {
           "type": "contact",
+          "disabled": true,
           "settings": {
             "title": "Ask a question",
             "phone": false
