@@ -72,6 +72,7 @@
             assign img = product.featured_media.preview_image
             assign line = product.metafields.custom.tile_line.value
             assign card_abv = product.metafields.wine.abv.value
+            assign tk_plain = product.price | money
           -%}
           <article class="tksg__card" data-product-handle="{{ product.handle }}">
             <a class="tksg__frame" href="{{ product.url | within: col }}">
@@ -113,7 +114,8 @@
                   {%- if card_abv != blank -%}{{ card_abv }} ABV{%- endif -%}
                 </div>
               {%- endif -%}
-              <div class="tksg__price">{{ product.price | money }}</div>
+              {%- comment -%} 2 Dec 2026, his word in chat: the Black Friday price on the homepage cards, the same snippet and the same sum as the collection cards. Turns itself off with the weekend, by the tl-bf-price class from snippets/tl-dates. {%- endcomment -%}
+              <div class="tksg__price">{%- render 'tl-card-price', product: product, plain: tk_plain -%}</div>
               {%- if product.available == false -%}
                 <button type="button" class="tksg__btn" disabled aria-disabled="true">{{ 'products.product.sold_out' | t }}</button>
               {%- elsif product.variants.size > 1 -%}
