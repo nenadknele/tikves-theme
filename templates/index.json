@@ -9,43 +9,6 @@
  */
 {
   "sections": {
-    "home_h1": {
-      "type": "tl-home-h1",
-      "settings": {
-        "heading": "Wine from Macedonia and the Rhône, delivered in Great Britain"
-      }
-    },
-    "early_bird_band": {
-      "type": "tl-early-bird-band",
-      "settings": {
-        "heading_tag": "h2",
-        "kicker": "Black Friday",
-        "heading": "Shop it",
-        "heading_em": "first.",
-        "text": "Join our Black Friday list and get first pick, a week before everyone else.",
-        "button_label": "Get first pick",
-        "page_handle": "early-bird",
-        "band_image": "shopify://shop_images/IMG_3515.jpg"
-      }
-    },
-    "bf_band": {
-      "type": "tl-bf-band",
-      "settings": {
-        "timed": true,
-        "page_handle": "black-friday",
-        "heading_tag": "h2",
-        "hide_key": "hero",
-        "show_picture": true,
-        "image_alt": "Black Friday. A bottle of Barovo Red on a deep red background.",
-        "heading": "Black Friday at Tikveš London.",
-        "line_1": "15% off every bottle, case and set.",
-        "line_2": "Until the end of Thursday 3 December.",
-        "after_text": "",
-        "button_label": "Shop Black Friday",
-        "button_link": "/pages/black-friday",
-        "jump_label": "Jump to a part of the range"
-      }
-    },
     "tk_design": {
       "type": "tikves-home-design",
       "settings": {
@@ -68,6 +31,31 @@
         "keys_all": "hero,ladder,best,education,region_image,singles,producer_text,mw_voices,trust,newsletter,tk_chips,tk_kumova,tile_precision,tile_checked,tile_start,video_band"
       }
     },
+    "home_h1": {
+      "type": "tl-home-h1",
+      "settings": {
+        "heading": "Wine from Macedonia and the Rhône, delivered in Great Britain"
+      }
+    },
+    "bf_band": {
+      "type": "tl-bf-band",
+      "settings": {
+        "timed": true,
+        "page_handle": "black-friday",
+        "hide_key": "hero",
+        "heading_tag": "h2",
+        "show_picture": true,
+        "image_alt": "Black Friday. A bottle of Barovo Red on a deep red background.",
+        "heading": "Black Friday at Tikveš London.",
+        "line_1": "15% off every bottle, case and set.",
+        "line_2": "Until the end of Thursday 3 December.",
+        "before_text": "Starts at midnight on Friday 27 November.",
+        "after_text": "",
+        "button_label": "Shop Black Friday",
+        "button_link": "/pages/black-friday",
+        "jump_label": "Jump to a part of the range"
+      }
+    },
     "hero": {
       "type": "tikves-hero",
       "settings": {
@@ -86,12 +74,12 @@
         "stack_mobile": true,
         "valign": "flex-end",
         "button_label": "Shop Barovo",
-        "proof_quote": "One of my absolute favourites is Barovo red.",
-        "proof_name": "Dr Caroline Gilby MW",
-        "proof_medal": "Barovo Red 2021. Gold, Mundus Vini Spring Tasting 2025.",
         "button_link": "shopify://products/barovo-red",
         "button_style": "solid",
         "button_size": "large",
+        "proof_quote": "One of my absolute favourites is Barovo red.",
+        "proof_name": "Dr Caroline Gilby MW",
+        "proof_medal": "Barovo Red 2021. Gold, Mundus Vini Spring Tasting 2025.",
         "text_width_mobile": 58,
         "text_width_desktop": 380,
         "title_size_mobile": 22,
@@ -102,6 +90,20 @@
         "ratio_desktop": "fixed",
         "height_desktop": 640,
         "scrim": 50
+      }
+    },
+    "early_bird_band": {
+      "type": "tl-early-bird-band",
+      "settings": {
+        "heading_tag": "h2",
+        "kicker": "Black Friday",
+        "heading": "Shop it",
+        "heading_em": "first.",
+        "text": "Join our Black Friday list and get first pick, a week before everyone else.",
+        "button_label": "Get first pick",
+        "button_link": "",
+        "page_handle": "early-bird",
+        "band_image": "shopify://shop_images/IMG_3515.jpg"
       }
     },
     "best": {
@@ -195,10 +197,6 @@
         "link_url": "shopify://pages/find-your-wine"
       }
     },
-    "tk_reviews": {
-      "type": "tikves-reviews-row",
-      "settings": {}
-    },
     "mw_voices": {
       "type": "tikves-voices",
       "blocks": {
@@ -233,6 +231,16 @@
         "credit": "",
         "color_background": "#f6eee8",
         "color_text": "#1f2328"
+      }
+    },
+    "tk_reviews": {
+      "type": "tikves-reviews-row",
+      "custom_css": [
+        ".jdgm-carousel-item__product{display:none}"
+      ],
+      "settings": {
+        "heading": "What our customers say",
+        "min_reviews": 5
       }
     },
     "text_and_image_rKq3Y4": {
@@ -293,6 +301,9 @@
         "button_link": "shopify://collections/all-wines",
         "button_style": "solid",
         "button_size": "medium",
+        "proof_quote": "",
+        "proof_name": "",
+        "proof_medal": "",
         "text_width_mobile": 66,
         "text_width_desktop": 380,
         "title_size_mobile": 22,
