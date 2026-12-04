@@ -9,7 +9,7 @@
   piece keeps its own place in the block order and can be moved in the editor:
     part: 'glance'    the at-a-glance strip under the price (tikves-pdp-copy)
     part: 'bf'        the Black Friday price, beside the button
-    part: 'stock'     "Only N left." from the live count, at 60 or fewer
+    part: 'stock'     "Only N left." from the live count, at 12 or fewer (was 60 until 4 Dec 2026, his word that day: only when stock is truly low)
     part: 'delivery'  the free delivery sentence and the Christmas line
     part: 'cases'     "Also in these cases", one tap each
     part: 'find'      "Find your wine" by the button, like their quiz prompt
@@ -177,10 +177,10 @@
 {%- when 'stock' -%}
   {%- comment -%}
     LIVE COUNT ONLY, REF · HORMOZI OFFER IN FULL v4 item L: "Only N left." at
-    60 or fewer, the store's own number when the page is built. Same words and
+    12 or fewer (was 60 until 4 Dec 2026), the store's own number when the page is built. Same words and
     threshold as the product cards and the cart. Never typed, never faked.
   {%- endcomment -%}
-  {%- if product.available and tl_v.inventory_management == 'shopify' and tl_v.inventory_quantity > 0 and tl_v.inventory_quantity <= 60 -%}
+  {%- if product.available and tl_v.inventory_management == 'shopify' and tl_v.inventory_quantity > 0 and tl_v.inventory_quantity <= 12 -%}
     <p class="tl-bb-stock">Only {{ tl_v.inventory_quantity }} left.</p>
   {%- endif -%}
 
@@ -237,7 +237,7 @@
           {%- else -%}
             <span class="tl-bb-case__price">{{ cv.price | money }}</span>
           {%- endif -%}
-          {%- if cv.inventory_management == 'shopify' and cv.inventory_quantity > 0 and cv.inventory_quantity <= 60 -%}
+          {%- if cv.inventory_management == 'shopify' and cv.inventory_quantity > 0 and cv.inventory_quantity <= 12 -%}
             <span class="tl-bb-case__left">Only {{ cv.inventory_quantity }} left.</span>
           {%- endif -%}
         </div>
@@ -301,7 +301,7 @@
   {%- unless product.gift_card? -%}
   {%- if product.available -%}
   {%- if tl_v.inventory_management == blank or tl_v.inventory_quantity > 0 -%}
-    <p class="tl-bb-stockline"><span class="tl-bb-dot" aria-hidden="true"></span><span>{{ 'products.product.in_stock_label' | t }}</span>{%- if tl_v.inventory_management == 'shopify' and tl_v.inventory_quantity > 0 and tl_v.inventory_quantity <= 60 -%}<span class="tl-bb-stockline__left">Only {{ tl_v.inventory_quantity }} left.</span>{%- endif -%}</p>
+    <p class="tl-bb-stockline"><span class="tl-bb-dot" aria-hidden="true"></span><span>{{ 'products.product.in_stock_label' | t }}</span>{%- if tl_v.inventory_management == 'shopify' and tl_v.inventory_quantity > 0 and tl_v.inventory_quantity <= 12 -%}<span class="tl-bb-stockline__left">Only {{ tl_v.inventory_quantity }} left.</span>{%- endif -%}</p>
   {%- endif -%}
   {%- endif -%}
   {%- endunless -%}

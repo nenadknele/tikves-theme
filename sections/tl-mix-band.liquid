@@ -1,0 +1,149 @@
+{%- comment -%}
+  TIKVES LONDON · CHRISTMAS MIX BAND · HOMEPAGE · 1 Dec 2026
+  Julian's ruling of 1 Dec: from midnight into Fri 4 Dec the Black Friday
+  band gives way to a Mix band that links to /collections/the-christmas-mix.
+
+  ON THE SITE CLOCK, no setting to flip. The dates live in snippets/tl-dates,
+  which sets html.tl-mix-live from Fri 4 Dec 00:00 to Wed 16 Dec 23:59 UK and
+  html.tl-mix-opener for the opening weekend, to Sun 6 Dec 23:59 UK. The
+  band is hidden by CSS without tl-mix-live, so a cached page never shows it
+  early or late. The weekend line shows under tl-mix-opener, the line from
+  Mon 7 Dec without it. After Wed 16 Dec nothing shows.
+
+  IT WAITS FOR THE PAGE IT LINKS TO: on the live theme the band renders
+  nothing while the Mix collection is unpublished, so it never links to a
+  page nobody can open. On a copy (theme.role not 'main') it renders anyway,
+  so the band can be looked at with ?tl_now= before the collection is
+  published. Its link may 404 on a copy until then.
+
+  WHILE IT SHOWS it hides the section named in "Section it stands in for"
+  (hero), as the Black Friday band did in its week. The hero comes back by
+  itself after Wed 16 Dec.
+
+  THE SAME SHAPE as the Black Friday band: words on cream, the picture first
+  on the phone, words left and picture right from 769px, the outlined
+  button, the picture shown whole, never cropped.
+
+  PICTURE: a setting. Julian sends the Christmas pictures separately; until
+  then the template uses the hero picture the Mix page already has
+  (IMG_3066, the fireplace toast). No AI-made bottle picture.
+
+  WORDS, drafts, Julian's word owed before merge. Never on it: sale, deal,
+  save, last chance, a stock count, a price, a carrier name.
+{%- endcomment -%}
+
+{%- liquid
+  assign s = section.settings
+  assign mb_show = false
+  assign mb_col = collections[s.collection_handle]
+  if mb_col != blank and mb_col.url != blank
+    assign mb_show = true
+  endif
+  if theme.role != 'main'
+    assign mb_show = true
+  endif
+  if settings.tl_mix_off
+    assign mb_show = false
+  endif
+  assign mb_link = s.button_link | default: '/collections/the-christmas-mix'
+  assign pic_d = s.image
+  assign pic_m = s.image_mobile | default: s.image
+-%}
+
+{%- if mb_show -%}
+  <div class="tl-mxb tl-mix-timed{% if pic_d == blank %} tl-mxb--nopic{% endif %}" data-tl-mxb>
+    <div class="mxb__stage">
+      {%- if pic_d != blank -%}
+        <picture class="mxb__pic">
+          <source
+            media="(min-width: 769px)"
+            srcset="{{ pic_d | image_url: width: 800 }} 800w, {{ pic_d | image_url: width: 1200 }} 1200w, {{ pic_d | image_url: width: 1600 }} 1600w, {{ pic_d | image_url: width: 2000 }} 2000w"
+            sizes="(min-width: 1800px) 1080px, 60vw"
+            width="{{ pic_d.width }}"
+            height="{{ pic_d.height }}">
+          <img
+            class="mxb__img"
+            src="{{ pic_m | image_url: width: 750 }}"
+            srcset="{{ pic_m | image_url: width: 480 }} 480w, {{ pic_m | image_url: width: 750 }} 750w, {{ pic_m | image_url: width: 1080 }} 1080w, {{ pic_m | image_url: width: 1500 }} 1500w"
+            sizes="100vw"
+            width="{{ pic_m.width }}"
+            height="{{ pic_m.height }}"
+            alt="{{ s.image_alt | escape }}"
+            loading="eager"
+            decoding="async">
+        </picture>
+      {%- endif -%}
+      <div class="mxb__words">
+        <h2 class="mxb__head">{{ s.heading }}</h2>
+        {%- if s.line_opener != blank -%}<p class="mxb__line tl-mix-opener-only">{{ s.line_opener }}</p>{%- endif -%}
+        {%- if s.line != blank -%}<p class="mxb__line tl-mix-after-opener">{{ s.line }}</p>{%- endif -%}
+        {%- render 'tl-countdown', variant: 'band' -%}
+        {%- if s.button_label != blank -%}
+          <a class="mxb__btn" href="{{ mb_link }}">{{ s.button_label }}</a>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+
+  {%- style -%}
+    .tl-mxb {
+      --mx-paper: #F5EFE7; --mx-ink: #1F2328; --mx-wine: #4A0D18;
+      background: var(--mx-paper); color: var(--mx-ink);
+    }
+    {%- if s.hide_key != blank %}
+    /* The Mix band stands in for the usual hero while the Mix runs. */
+    html.tl-mix-live [id^="shopify-section-"][id$="__{{ s.hide_key | strip }}"] { display: none !important; }
+    {%- endif %}
+    .tl-mxb h2, .tl-mxb p { text-transform: none; letter-spacing: 0; margin: 0; }
+    .mxb__stage { display: flex; flex-direction: column; }
+    .mxb__pic { display: block; width: 100%; }
+    .mxb__img { display: block; width: 100%; height: auto; }
+    .mxb__words { padding: 22px 20px 28px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+    .mxb__head { font-family: var(--typeHeaderPrimary), var(--typeHeaderFallback); font-weight: 600; font-size: 26px; line-height: 1.15; margin-bottom: 6px !important; }
+    .mxb__line { font-size: 15px; line-height: 1.45; }
+    .mxb__btn {
+      display: block; width: 100%; box-sizing: border-box; margin-top: 14px; padding: 15px 20px;
+      background: transparent; color: var(--mx-ink); border: 1.5px solid var(--mx-ink);
+      text-decoration: none; text-align: center;
+      font-size: 13px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; line-height: 1.25;
+    }
+    .mxb__btn:hover { background: var(--mx-ink); color: var(--mx-paper); }
+    .mxb__btn:focus-visible { outline: 2px solid var(--mx-ink); outline-offset: 3px; }
+    .tl-mxb--nopic .mxb__stage { background: var(--mx-wine); }
+    .tl-mxb--nopic .mxb__words { color: var(--mx-paper); padding: 56px 20px; }
+    .tl-mxb--nopic .mxb__btn { color: var(--mx-paper); border-color: var(--mx-paper); }
+    @media (min-width: 769px) {
+      .tl-mxb:not(.tl-mxb--nopic) .mxb__stage { flex-direction: row; align-items: center; justify-content: flex-end; }
+      .tl-mxb:not(.tl-mxb--nopic) .mxb__pic { order: 2; flex: 0 0 auto; width: 60%; max-width: 1080px; }
+      .tl-mxb:not(.tl-mxb--nopic) .mxb__words {
+        order: 1; flex: 1 1 0; min-width: 0; box-sizing: border-box; padding: 24px 4% 24px 7.6%;
+        text-align: left; align-items: flex-start; justify-content: center; gap: 4px;
+      }
+      .mxb__head { font-size: clamp(28px, 3.1vw, 50px); line-height: 1.1; margin-bottom: 12px !important; }
+      .mxb__line { font-size: clamp(15px, 1.25vw, 19px); }
+      .mxb__btn { display: inline-block; width: auto; margin-top: 22px; padding: 16px 34px; font-size: 14px; }
+      .tl-mxb--nopic .mxb__words { padding: 96px 24px; }
+    }
+  {%- endstyle -%}
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Christmas Mix band",
+  "tag": "section",
+  "settings": [
+    { "type": "paragraph", "content": "The homepage band for the Christmas Mix. It shows only from Fri 4 Dec 00:00 to Wed 16 Dec 23:59 UK, on the site clock, and only while the Mix collection is published. The dates live in snippets/tl-dates." },
+    { "type": "text", "id": "collection_handle", "label": "Collection it waits for", "default": "the-christmas-mix" },
+    { "type": "text", "id": "hide_key", "label": "Section it stands in for", "info": "The key of the section to hide while this band shows, as written in the template: hero. Leave empty to hide nothing." },
+    { "type": "image_picker", "id": "image", "label": "Picture", "info": "Shown whole, never cropped. Leave empty for a plain Wine band with Cream words." },
+    { "type": "image_picker", "id": "image_mobile", "label": "That picture, for the phone", "info": "Leave empty to use the one above on the phone too." },
+    { "type": "text", "id": "image_alt", "label": "Picture description" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "The Christmas Mix." },
+    { "type": "text", "id": "line_opener", "label": "Line for the opening weekend", "default": "Any six or more wines, 15% off until Sunday.", "info": "Fri 4 to Sun 6 Dec only." },
+    { "type": "text", "id": "line", "label": "Line from Monday 7 December", "default": "Buy 2 for 5% off. Buy 4 or more for 10% off." },
+    { "type": "text", "id": "button_label", "label": "Button", "default": "Build your Christmas Mix" },
+    { "type": "url", "id": "button_link", "label": "Button link" }
+  ],
+  "presets": [{ "name": "Christmas Mix band" }]
+}
+{% endschema %}

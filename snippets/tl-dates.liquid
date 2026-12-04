@@ -40,9 +40,26 @@
     and a countdown to the real end.
 
   HTML CLASSES IT SETS, for CSS hides: tl-ea, tl-bf-teaser, tl-bf-live,
-  tl-xmas-over, tl-gift. The Christmas Six lines carry the class tl-six-timed
-  and step aside during the Black Friday weekend and after the Christmas
-  cut-off, even if the theme switch is still on.
+  tl-xmas-over, tl-gift, tl-mix-live, tl-mix-opener.
+
+  THE CHRISTMAS MIX, 1 Dec 2026, Julian's ruling of 1 Dec: the Mix takes over
+  from Black Friday on the site clock, with nobody flipping a setting.
+  · mixStart, Fri 4 Dec 00:00 UK, the second after bfEnd.
+  · mixOpenerEnd, Sun 6 Dec 23:59:59 UK: the opening weekend, 15% off six
+    or more wines. Discount: DiscountAutomaticNode/2300307767641.
+  · mixEnd, Wed 16 Dec 23:59:59 UK. The same moment as xmasEnd, so it is
+    set from it and there is one date to move, not two. 5% off two or more:
+    DiscountAutomaticNode/2293244690777. 10% off four or more:
+    DiscountAutomaticNode/2293237612889.
+  html.tl-mix-live is set from mixStart to mixEnd, html.tl-mix-opener from
+  mixStart to mixOpenerEnd. Neither is set outside those times.
+  Anything that says the Mix carries tl-mix-timed and hides without
+  tl-mix-live. Weekend words carry tl-mix-opener-only, the words from Mon
+  7 Dec carry tl-mix-after-opener. A visitor without JavaScript sees no Mix
+  line at all.
+  The one off switch: theme settings, Cart, "Stop the Christmas Mix on the
+  site" (settings.tl_mix_off). Off by default. Tick it only if the Shopify
+  discounts are pulled; every Mix line, band, box and redirect then stops.
 
   OFFER WINDOWS AND THE CART DELIVERY BAR, 7 Nov 2026, Part 2a.
   TL.offer(t) says which offer window t is in: 'early', 'bf' or ''.
@@ -111,8 +128,13 @@
       bfStart: Date.UTC(2026, 10, 27, 0, 0, 0),
       bfEnd: Date.UTC(2026, 11, 3, 23, 59, 59),
       xmasEnd: Date.UTC(2026, 11, 16, 23, 59, 59),
+      mixStart: Date.UTC(2026, 11, 4, 0, 0, 0),
+      mixOpenerEnd: Date.UTC(2026, 11, 6, 23, 59, 59),
       giftEnd: Date.UTC(2026, 11, 24, 23, 59, 59)
     };
+    // The Mix ends at the Christmas order-by moment: one date, not two.
+    D.mixEnd = D.xmasEnd;
+    var MIX_OFF = {{ settings.tl_mix_off | default: false | json }};
     var DAY = 86400000, HOUR = 3600000;
     var fixed = null;
     {%- if theme.role != 'main' %}
@@ -131,7 +153,9 @@
         bfTeaser: t >= D.bfTeaser && t < D.bfStart,
         bfLive: t >= D.bfStart && t <= D.bfEnd,
         xmas: t <= D.xmasEnd,
-        gift: t > D.xmasEnd && t <= D.giftEnd
+        gift: t > D.xmasEnd && t <= D.giftEnd,
+        mixLive: !MIX_OFF && t >= D.mixStart && t <= D.mixEnd,
+        mixOpener: !MIX_OFF && t >= D.mixStart && t <= D.mixOpenerEnd
       };
     }
     function left(end, t) {
@@ -199,13 +223,24 @@
     if (p0.bfLive) root.classList.add('tl-bf-live');
     if (!p0.xmas) root.classList.add('tl-xmas-over');
     if (p0.gift) root.classList.add('tl-gift');
+    if (p0.mixLive) root.classList.add('tl-mix-live');
+    if (p0.mixOpener) root.classList.add('tl-mix-opener');
     if (bfDepth(t0)) root.classList.add('tl-bf-price');
     window.TL = { dates: D, phase: phase, offer: offer, deliveryTotal: deliveryTotal, left: left, texts: texts, bfDepth: bfDepth, bfPay: bfPay, now: now, pinned: fixed != null };
   })();
 </script>
 <style>
-  html.tl-bf-live .tl-six-timed,
-  html.tl-xmas-over .tl-six-timed { display: none !important; }
+  /* The Christmas Mix, on the site clock (see THE CHRISTMAS MIX above). */
+  html:not(.tl-mix-live) .tl-mix-timed,
+  html:not(.tl-mix-opener) .tl-mix-opener-only,
+  html.tl-mix-opener .tl-mix-after-opener { display: none !important; }
+  /* The Mix item in the main menu reads in the wine red while the Mix runs.
+     The item itself is a Shopify navigation change, not theme code. */
+  html.tl-mix-live a.site-nav__link[href*="/collections/the-christmas-mix"],
+  html.tl-mix-live a.mobile-nav__link[href*="/collections/the-christmas-mix"] {
+    color: #A64029 !important;
+    font-weight: 700;
+  }
   [data-tl-fill]:empty { display: none; }
   /* Crossed-out prices: the card's own price shows unless tl-bf-price is set. */
   .tl-cw { display: none; }
@@ -220,6 +255,79 @@
   html.tl-xmas-over [data-tl-fill="xmasLine"],
   html.tl-xmas-over [data-tl-fill="xmasCount"],
   html:not(.tl-gift) [data-tl-fill="gift"] { display: none !important; }
+</style>
+{%- comment -%}
+  THE COUNTDOWN CLOCK, 4 Dec 2026, his word "Countdown timers". Fills and
+  ticks every [data-tl-cd] on the page (snippets/tl-countdown). Rule K of
+  REF · HORMOZI OFFER IN FULL v6: real deadlines only, the same for every
+  visitor, never reset. In the opening weekend it counts to mixOpenerEnd,
+  after it to mixEnd. When a deadline passes while the page is open, the
+  html classes are corrected on that second, so the weekend words and the
+  Mix itself leave the page without a reload. On a copy with ?tl_now= the
+  clock starts from the set time and runs on from there.
+{%- endcomment -%}
+<script>
+  (function () {
+    if (!window.TL || TL.cd) return;
+    var base = TL.now(), loaded = Date.now();
+    function live() { return base + (Date.now() - loaded); }
+    function two(n) { return (n < 10 ? '0' : '') + n; }
+    function put(el, sel, v) { var n = el.querySelector(sel); if (n && n.textContent !== v) n.textContent = v; }
+    function tick() {
+      var t = live();
+      var p = TL.phase(t);
+      var root = document.documentElement;
+      root.classList.toggle('tl-mix-live', !!p.mixLive);
+      root.classList.toggle('tl-mix-opener', !!p.mixOpener);
+      var els = document.querySelectorAll('[data-tl-cd]');
+      if (!els.length || !p.mixLive) return;
+      var end = p.mixOpener ? TL.dates.mixOpenerEnd : TL.dates.mixEnd;
+      var label = p.mixOpener ? '15% off six or more ends in' : 'Christmas Mix ends in';
+      var sr = p.mixOpener
+        ? '15% off six or more ends on Sunday 6 December at 23:59, UK time.'
+        : 'The Christmas Mix ends on Wednesday 16 December at 23:59, UK time.';
+      var s = Math.max(0, Math.floor((end - t) / 1000));
+      var d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60), x = s % 60;
+      els.forEach(function (el) {
+        put(el, '[data-tl-cd-label]', label);
+        put(el, '[data-tl-cd-sr]', sr);
+        put(el, '[data-tl-cd-d]', String(d));
+        put(el, '[data-tl-cd-h]', two(h));
+        put(el, '[data-tl-cd-m]', two(m));
+        put(el, '[data-tl-cd-s]', two(x));
+        el.classList.toggle('tl-cd--nodays', d === 0);
+        el.setAttribute('data-tl-cd-on', '');
+      });
+    }
+    TL.cd = tick;
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', tick); else tick();
+    setInterval(tick, 1000);
+  })();
+</script>
+<style>
+  .tl-cd { margin: 0; }
+  .tl-cd:not([data-tl-cd-on]) { visibility: hidden; }
+  .tl-cd p.tl-cd__label { margin: 0 0 6px; font-size: 11px; line-height: 1.3; letter-spacing: .14em; text-transform: uppercase; font-weight: 600; }
+  .tl-cd__clock { display: inline-flex; gap: 6px; font-variant-numeric: tabular-nums; }
+  .tl-cd__u { display: flex; flex-direction: column; align-items: center; min-width: 46px; padding: 7px 4px 6px; background: #4A0D18; color: #F5EFE7; border-radius: 2px; }
+  .tl-cd__u b { font-size: 22px; line-height: 1; font-weight: 700; }
+  .tl-cd__u i { font-style: normal; font-size: 9px; line-height: 1; letter-spacing: .12em; text-transform: uppercase; margin-top: 4px; }
+  .tl-cd--nodays .tl-cd__u:first-child { display: none; }
+  .tl-cd--band { margin-top: 12px; }
+  .tl-cd--strip { background: #4A0D18; color: #F5EFE7; text-align: center; padding: 12px 16px 14px; }
+  .tl-cd--strip .tl-cd__u { background: #F5EFE7; color: #4A0D18; }
+  .tl-cd--line { margin-top: 10px; }
+  .tl-cd--line p.tl-cd__label { font-size: 10px; margin-bottom: 5px; }
+  .tl-cd--line .tl-cd__u { min-width: 40px; padding: 6px 3px 5px; }
+  .tl-cd--line .tl-cd__u b { font-size: 17px; }
+  .tl-cd--line .tl-cd__u i { font-size: 8px; }
+  @media (min-width: 769px) {
+    .tl-cd--band { margin-top: 18px; }
+    .tl-cd--band .tl-cd__u { min-width: 58px; padding: 10px 6px 8px; }
+    .tl-cd--band .tl-cd__u b { font-size: 28px; }
+    .tl-cd--strip .tl-cd__u { min-width: 58px; }
+    .tl-cd--strip .tl-cd__u b { font-size: 26px; }
+  }
 </style>
 {%- comment -%}
   EARLY BIRD BAND, 9 Nov 2026, from the design of 9 November, board 1.

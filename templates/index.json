@@ -56,6 +56,20 @@
         "jump_label": "Jump to a part of the range"
       }
     },
+    "mix_band": {
+      "type": "tl-mix-band",
+      "settings": {
+        "collection_handle": "the-christmas-mix",
+        "hide_key": "hero",
+        "image": "shopify://shop_images/IMG_3066.jpg",
+        "image_alt": "A Christmas toast by the fire, glasses of red wine raised over the roast.",
+        "heading": "The Christmas Mix.",
+        "line_opener": "Any six or more wines, 15% off until Sunday.",
+        "line": "Buy 2 for 5% off. Buy 4 or more for 10% off.",
+        "button_label": "Build your Christmas Mix",
+        "button_link": "/collections/the-christmas-mix"
+      }
+    },
     "hero": {
       "type": "tikves-hero",
       "settings": {
@@ -462,6 +476,7 @@
     "tk_design",
     "home_h1",
     "bf_band",
+    "mix_band",
     "hero",
     "early_bird_band",
     "best",

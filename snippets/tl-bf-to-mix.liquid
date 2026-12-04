@@ -1,0 +1,40 @@
+{%- comment -%}
+  BLACK FRIDAY PAGE TO THE CHRISTMAS MIX · 1 Dec 2026
+  Julian's ruling of 1 Dec: from midnight into Fri 4 Dec, /pages/black-friday
+  sends the visitor to /collections/the-christmas-mix, the same way
+  snippets/tl-eb-to-bf (pull request 124) sends the early bird pages on.
+  Rendered first in sections/tl-bf-band.liquid, only where that band is the
+  page's own top (the setting "Only in the Black Friday week" off), so the
+  homepage is never redirected.
+
+  While html.tl-mix-live is set (snippets/tl-dates, Fri 4 Dec 00:00 to Wed
+  16 Dec 23:59 UK, on the site clock) the page is hidden first, so the
+  finished Black Friday words never flash, and the visitor is sent on.
+  After Wed 16 Dec the class is gone and the page shows its "after" line
+  again. What follows the Mix is not ruled.
+
+  THE WAIT FOR THE PAGE: it only sends people on while the Mix collection
+  is published. Unpublished or missing means no redirect, on every theme,
+  the live one and every copy, so nobody lands on a 404.
+  snippets/tl-eb-to-bf and the early bird closed state are left alone: the
+  early bird pages only redirect inside the Black Friday week, so there is
+  no chain of two redirects.
+{%- endcomment -%}
+{%- liquid
+  assign bm_ready = false
+  assign bm_col = collections['the-christmas-mix']
+  if bm_col != blank and bm_col.url != blank
+    assign bm_ready = true
+  endif
+-%}
+{%- if bm_ready -%}
+  <script>
+    (function () {
+      var root = document.documentElement;
+      if (root.classList.contains('tl-mix-live')) {
+        root.style.visibility = 'hidden';
+        window.location.replace('/collections/the-christmas-mix');
+      }
+    })();
+  </script>
+{%- endif -%}

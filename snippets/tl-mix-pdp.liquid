@@ -1,0 +1,25 @@
+{%- comment -%}
+  THE CHRISTMAS MIX · WINE PAGE LINE · 1 Dec 2026
+  Rendered by the Custom liquid block under Inventory status in
+  templates/product.wine.json (block custom_gXHzAU), so the words live in the
+  repo, not in the editor. Only on wines with custom.christmas_six = true.
+
+  ON THE SITE CLOCK (snippets/tl-dates): nothing shows without
+  html.tl-mix-live (Fri 4 Dec 00:00 to Wed 16 Dec 23:59 UK). The weekend line
+  shows under html.tl-mix-opener (to Sun 6 Dec 23:59 UK), the 5 Nov line
+  from Mon 7 Dec. No setting to flip.
+
+  WORDS: the weekend line is a draft, Julian's word owed before merge. The
+  line from Mon 7 Dec is his ruling of 5 Nov 2026.
+{%- endcomment -%}
+{%- if product.metafields.custom.christmas_six.value == true -%}
+  <div class="tl-pdp-six tl-mix-timed">
+    <p class="tl-mix-opener-only"><strong>Part of the Christmas Mix.</strong> Mix any of our wines. Buy 6 or more for 15% off until Sunday 6 December. After that, buy 2 for 5% off, buy 4 or more for 10% off. Until Wednesday 16 December.</p>
+    <p class="tl-mix-after-opener"><strong>Part of the Christmas Mix.</strong> Mix any of our wines. Buy 2 for 5% off, buy 4 or more for 10% off. Until Wednesday 16 December.</p>
+    {%- render 'tl-countdown', variant: 'line' -%}
+  </div>
+  <style>
+    .tl-pdp-six{margin:14px 0 0;font-size:14px;line-height:1.5}
+    .tl-pdp-six p{margin:0}
+  </style>
+{%- endif -%}
