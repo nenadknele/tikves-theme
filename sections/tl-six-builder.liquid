@@ -284,6 +284,16 @@
     html .countdown-layout--hero .countdown__richtext ul{margin-top:20px;padding:10px 0 9px}
     html .countdown-layout--hero .countdown__richtext ul li strong{font-size:26px;margin:5px 0 4px}
   }
+  /* ONE LEFT EDGE ON THE PHONE, 4 Dec 2026, his word "everything needs to
+     look clean aligned". The six's lines, the tabs and the cards start at
+     the left edge; the six's total and its button were centred between
+     them. They now start at the same edge. Every card's name holds two
+     lines, so prices and buttons sit level across a row. Desktop unchanged. */
+  @media (max-width:768px){
+    .tl-sb .tl-sb__six{text-align:left}
+    .tl-sb .tl-sb__six-btn{align-self:flex-start}
+    .tl-sb__title{min-height:2.6em}
+  }
   .tl-sb__price s,.tl-sb__total s{font-weight:400;text-decoration:line-through;text-decoration-thickness:1px}
   .tl-sb__price s{margin-left:6px;color:#5c5a57}
   .tl-sb__total s{margin-left:6px;color:rgba(255,255,255,.72)}
