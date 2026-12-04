@@ -27,7 +27,9 @@
     15% off six or more (DiscountAutomaticNode/2300307767641). The bar
     gets a third mark at 6, the hero gets a fourth box in front, the
     green prices go to 15% at six. Both go on Mon 7 Dec by themselves.
-  · The marks are 2 and 4 always, 6 only in the weekend, then free delivery.
+  · The marks are 2 and 4 always, 6 only in the weekend. Since later on
+    4 Dec the bar counts bottles only and free delivery is said in the
+    line, not on the bar (see THE BUILDER'S OWN SHAPE in the styles).
   · Free delivery reads the total after the discount, as Shopify does.
   The hero countdown (sections/countdown, theme.js) runs to Wed 16 Dec
   23:59 UK for every visitor, and reads TL.now() so ?tl_now= works on a copy.
@@ -46,9 +48,6 @@
   .tl-sb__tabs{position:sticky;top:var(--tl-sb-top,0px);z-index:3;background:var(--colorBody,#f6efe8);display:flex;gap:8px;justify-content:center;padding:14px 0;margin:0 0 6px;overflow-x:auto;-webkit-overflow-scrolling:touch}
   .tl-sb__tab{flex:0 0 auto;border:1px solid currentColor;border-radius:999px;background:none;color:inherit;padding:9px 18px;font-size:13px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;cursor:pointer;min-height:40px}
   .tl-sb__tab[aria-pressed="true"]{background:#2b1a14;border-color:#2b1a14;color:#fff}
-  .tl-sb__how{list-style:none;margin:0 auto 18px;padding:0;max-width:960px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;counter-reset:tlhow}
-  .tl-sb__how li{counter-increment:tlhow;font-size:13px;line-height:1.35;text-align:center;padding:10px 6px;border:1px solid rgba(0,0,0,.12);border-radius:4px}
-  .tl-sb__how li::before{content:counter(tlhow);display:flex;margin:0 auto 6px;width:24px;height:24px;border-radius:50%;border:1px solid currentColor;align-items:center;justify-content:center;font-size:12px;font-weight:600}
   .tl-sb__wrap{display:block}
   .tl-sb__grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
   .tl-sb__card{display:flex;flex-direction:column;border:1px solid rgba(0,0,0,.12);border-radius:4px;overflow:hidden}
@@ -185,9 +184,6 @@
     .tl-sb{padding-left:16px;padding-right:16px}
     .tl-sb__tabs{margin-left:-16px;margin-right:-16px;padding-left:16px;padding-right:16px;justify-content:flex-start}
     .tl-sb__msg,.tl-sb__clear{display:none!important}
-    .tl-sb__how{gap:6px;margin-bottom:12px}
-    .tl-sb__how li{font-size:11px;line-height:1.25;padding:6px 4px}
-    .tl-sb__how li::before{width:18px;height:18px;font-size:10px;margin-bottom:3px}
     .tl-sb__tabs{padding-top:10px;padding-bottom:10px}
     .tl-sb__track{margin:14px 16px 44px}
     .tl-sb__mark--ship span{right:-6px}
@@ -199,8 +195,6 @@
     .tl-sb__mark span em{display:none}
     .tl-sb__track{margin:16px 18px 30px}
     .tl-sb__tabs{gap:12px;padding:18px 0}
-    .tl-sb__how{gap:16px;margin-bottom:24px}
-    .tl-sb__how li{font-size:14px;padding:14px}
     .tl-sb__wrap{display:grid;grid-template-columns:1fr 340px;gap:28px;align-items:start}
     .tl-sb__grid{grid-template-columns:repeat(3,1fr);gap:18px}
     .tl-sb__tray{position:sticky;top:calc(var(--tl-sb-top,0px) + 90px);left:auto;right:auto;bottom:auto;z-index:2;border:1px solid rgba(0,0,0,.15);border-radius:4px;padding:18px;box-shadow:none;transform:none;visibility:visible}
@@ -254,6 +248,45 @@
     .tl-sb .tl-sb__six{padding:0}
     .tl-sb .tl-sb__six-pic{margin:0 0 10px}
   }
+  /* THE BUILDER'S OWN SHAPE, 4 Dec 2026, his words "copy it all from overtone
+     and boom" and "copy the best of them check their website". Both builder
+     pages were read live at a phone width that afternoon
+     (overtone.co/pages/bundle-builder, boombeauty.com/pages/bundle-builder,
+     the same Zipify builder). What they share, and what is taken here:
+     · The phone bar is a white card with rounded top corners: the count, a
+       thin bar with its marks, the button. No sentence in it.
+     · The bar counts items only. No delivery mark on it. Ours: 2, 4 and, in
+       the weekend, 6, the last mark at the end of the bar. Outside the Mix
+       dates the bar is the delivery bar, as before.
+     · Once a step is reached, every card shows the new price in green with
+       the shop price struck through beside it, and the button carries the
+       total the same way ("ADD BUNDLE TO CART $53.20" with $56.00 struck).
+       Crossed-out prices are ruled for the Mix page (kept on his word of
+       5 Nov; the wine page handoff of 4 Dec says the same). Worked out
+       here from the live price, never a compare-at price.
+     · Nothing between the tabs and the products: the how-it-works boxes
+       went earlier the same day.
+     · The six's button is a quiet outline button, so the page has one dark
+       button, the basket one. Neither builder carries a starter bundle;
+       ours stays, on his word of 1 Dec. */
+  html.tl-mix-live .tl-sb__mark--ship{display:none}
+  .tl-sb .tl-sb__six-btn{width:auto;align-self:center;min-width:0;min-height:44px;margin-top:14px;padding:11px 26px;background:transparent!important;color:#1f2328!important;border:1.5px solid #1f2328!important;font-size:12px;letter-spacing:.14em}
+  .tl-sb .tl-sb__six-btn:hover{background:#1f2328!important;color:#fff!important}
+  @media (max-width:768px){
+    .tl-sb__track{margin:16px 18px 34px}
+    .tl-sb__tray{background:#fff;border-top:0;border-radius:16px 16px 0 0;box-shadow:0 -6px 22px rgba(31,35,40,.14);padding:14px 16px calc(12px + env(safe-area-inset-bottom))}
+  }
+  /* A slim banner on the phone, 4 Dec 2026, his pick, as Overtone's builder
+     banner: the picture and the steps stay, the air around them goes, so
+     the wines come sooner. Desktop unchanged. */
+  @media (max-width:768px){
+    .countdown-layout--hero .countdown__content{padding:26px 16px 18px!important}
+    html .countdown-layout--hero .countdown__richtext ul{margin-top:20px;padding:10px 0 9px}
+    html .countdown-layout--hero .countdown__richtext ul li strong{font-size:26px;margin:5px 0 4px}
+  }
+  .tl-sb__price s,.tl-sb__total s{font-weight:400;text-decoration:line-through;text-decoration-thickness:1px}
+  .tl-sb__price s{margin-left:6px;color:#5c5a57}
+  .tl-sb__total s{margin-left:6px;color:rgba(255,255,255,.72)}
 </style>
 
 {%- comment -%} Count the kinds so a tab only shows when it has wines. {%- endcomment -%}
@@ -286,8 +319,8 @@
       {%- assign six_ids = six_ids | append: sv.id | append: ',' -%}
       {%- assign six_n = six_n | plus: 1 -%}
       {%- assign six_full = six_full | plus: sv.price -%}
-      {%- assign six_off15 = sv.price | times: 15 | divided_by: 100.0 | round -%}
-      {%- assign six_off10 = sv.price | times: 10 | divided_by: 100.0 | round -%}
+      {%- assign six_off15 = sv.price | times: 15 | divided_by: 100.0 | floor -%}
+      {%- assign six_off10 = sv.price | times: 10 | divided_by: 100.0 | floor -%}
       {%- assign six_save15 = six_save15 | plus: six_off15 -%}
       {%- assign six_save10 = six_save10 | plus: six_off10 -%}
       {%- assign six_line = six_lines[forloop.index0] | strip -%}
@@ -317,8 +350,10 @@
       {%- comment -%}
         4 Dec 2026, his "fix the website" after the swipe file read: the six
         priced in pounds, as Boom and the UK wine merchants price a case.
-        Total, price a bottle and the saving, worked out here from the live
-        prices, each bottle's discount rounded as the checkout rounds it.
+        Total, price a bottle and what comes off, worked out here from the live
+        prices, each bottle's discount rounded down as the checkout rounds it.
+        Later on 4 Dec: "You save" became "£X off". Save is not a word for
+        the shop. Draft, his word owed.
         Shows only when all six can be added. "Free delivery" shows only when
         the total after the discount is £100 or more. Weekend line while
         html.tl-mix-opener is set, the other line after it.
@@ -326,8 +361,8 @@
       {%- if six_n == 6 -%}
         {%- assign six_now15 = six_full | minus: six_save15 -%}
         {%- assign six_now10 = six_full | minus: six_save10 -%}
-        <p class="tl-sb__six-money tl-mix-timed tl-mix-opener-only"><span class="tl-sb__six-total">Six bottles <strong>{{ six_now15 | money }}</strong> this weekend</span><span class="tl-sb__six-fine">About {{ six_now15 | divided_by: 6.0 | round | money }} a bottle · You save {{ six_save15 | money }}{% if six_now15 >= 10000 %} · Free delivery{% endif %} · No code needed</span></p>
-        <p class="tl-sb__six-money tl-sb__six-money--after tl-mix-timed"><span class="tl-sb__six-total">Six bottles <strong>{{ six_now10 | money }}</strong></span><span class="tl-sb__six-fine">About {{ six_now10 | divided_by: 6.0 | round | money }} a bottle · You save {{ six_save10 | money }}{% if six_now10 >= 10000 %} · Free delivery{% endif %} · No code needed</span></p>
+        <p class="tl-sb__six-money tl-mix-timed tl-mix-opener-only"><span class="tl-sb__six-total">Six bottles <strong>{{ six_now15 | money }}</strong> this weekend</span><span class="tl-sb__six-fine">About {{ six_now15 | divided_by: 6.0 | round | money }} a bottle · {{ six_save15 | money }} off{% if six_now15 >= 10000 %} · Free delivery{% endif %} · No code needed</span></p>
+        <p class="tl-sb__six-money tl-sb__six-money--after tl-mix-timed"><span class="tl-sb__six-total">Six bottles <strong>{{ six_now10 | money }}</strong></span><span class="tl-sb__six-fine">About {{ six_now10 | divided_by: 6.0 | round | money }} a bottle · {{ six_save10 | money }} off{% if six_now10 >= 10000 %} · Free delivery{% endif %} · No code needed</span></p>
       {%- endif -%}
       <p class="tl-sb__sr" aria-live="polite" data-tl-sb-said></p>
     </div>
@@ -339,12 +374,7 @@
     {%- if roses > 0 -%}<button type="button" class="tl-sb__tab" data-tl-sb-tab="rose" aria-pressed="false">Rosé</button>{%- endif -%}
   </div>
 
-  <ol class="tl-sb__how tl-mix-timed">
-    <li>Tap Add on any bottles. Mix them however you like.</li>
-    <li>The more you add, the more comes off. No code.</li>
-    <li>Put your mix in the basket in one tap.</li>
-  </ol>
-
+  {%- comment -%} 4 Dec 2026, his "i want this section clean", after a read of the Overtone and Boom bundle builders: the three numbered how-it-works boxes are gone. Neither builder carries a steps strip; the bar and its marks say the offer. The tabs now sit straight on the wines. {%- endcomment -%}
   <div class="tl-sb__wrap">
     <div class="tl-sb__grid">
       {%- for p in collection.products limit: 24 -%}
@@ -400,9 +430,9 @@
       <div class="tl-sb__slots" data-tl-sb-slots></div>
       <div class="tl-sb__track" aria-hidden="true">
         <i data-tl-sb-bar></i>
-        <div class="tl-sb__mark tl-mix-timed" data-at="2" style="left:33.33%"><b>5%</b><span>2<i> bottles</i></span></div>
-        <div class="tl-sb__mark tl-mix-timed" data-at="4" style="left:66.67%"><b>10%</b><span>4+<i> bottles</i></span></div>
-        <div class="tl-sb__mark tl-mix-opener-only" data-at="6" style="left:75%"><b>15%</b><span>6+<i> bottles</i></span></div>
+        <div class="tl-sb__mark tl-mix-timed" data-at="2" style="left:50%"><b>5%</b><span>2<i> bottles</i></span></div>
+        <div class="tl-sb__mark tl-mix-timed" data-at="4" style="left:100%"><b>10%</b><span>4+<i> bottles</i></span></div>
+        <div class="tl-sb__mark tl-mix-opener-only" data-at="6" style="left:100%"><b>15%</b><span>6+<i> bottles</i></span></div>
         <div class="tl-sb__mark tl-sb__mark--ship" data-at="ship" style="left:100%"><b>Free</b><span>£100+<i> free delivery</i></span></div>
       </div>
       <p class="tl-sb__msg" data-tl-sb-msg aria-live="polite"></p>
@@ -481,6 +511,11 @@
 
   function bottles(n) { return n + (n === 1 ? ' bottle' : ' bottles'); }
   function money(p) { return '£' + (p / 100).toFixed(2); }
+  // What a line comes to at pct: the cut rounded down to the penny, as Shopify
+  // does it (TL.bfPay in snippets/tl-dates, read from a draft order on 10 Nov
+  // 2026). 4 Dec 2026: this rounded to the nearest penny before, so a price
+  // could read a penny under the basket.
+  function pay(cents, pct) { return cents - Math.floor(cents * pct / 100 + 1e-6); }
   var totalEl = root.querySelector('[data-tl-sb-total]');
 
   function render() {
@@ -503,20 +538,23 @@
     // was dropped on his word of 4 Nov 2026. The Free mark lights at £100.
     var stepPct = stepFor(n), paidNow = 0;
     Object.keys(pick).forEach(function (id) {
-      paidNow += Math.round((+cards[id].dataset.price || 0) * pick[id] * (100 - stepPct) / 100);
+      paidNow += pay((+cards[id].dataset.price || 0) * pick[id], stepPct);
     });
     var freeDel = paidNow >= 10000;
     // Marks: 2 and 4 at a third and two thirds; in the weekend 2, 4 and 6
     // at a quarter, a half and three quarters. Free delivery at the end.
-    var top = opener ? 6 : 4, topAt = opener ? 75 : 66.67;
+    // 4 Dec 2026: while the Mix runs the bar counts bottles only, and the
+    // last mark is the top step. Free delivery is said in the line, not on
+    // the bar. Outside the Mix dates the bar is the delivery bar, as before.
+    var top = opener ? 6 : 4;
     if (!live) {
       bar.style.width = Math.min(100, Math.round(paidNow / 100)) + '%';
     } else {
-      bar.style.width = freeDel ? '100%' : Math.min(topAt, Math.round(n / top * topAt * 100) / 100) + '%';
+      bar.style.width = Math.min(100, Math.round(n / top * 10000) / 100) + '%';
     }
     marks.forEach(function (m) {
       var at = m.dataset.at;
-      if (opener && at !== 'ship') m.style.left = (+at / 6 * 75) + '%';
+      if (at !== 'ship') m.style.left = (+at / top * 100) + '%';
       m.classList.toggle('is-on', at === 'ship' ? freeDel : n >= +at);
     });
     count.textContent = n + ' / 12';
@@ -541,28 +579,28 @@
       msg.innerHTML = '<strong>10% off and free delivery are on.</strong>';
     }
     // Prices: once a step is reached, every bottle shows the price after
-    // that step's discount in green, and the button shows the total the same
-    // way. No struck full price beside it, his ruling of 4 Nov 2026: no
-    // crossed-out prices on the shop. Rounded per line, the way Shopify
-    // rounds a percentage discount.
+    // that step's discount in green with the shop price struck through, and
+    // the button shows the total the same way, as the Overtone and Boom
+    // builders do (read live, 4 Dec 2026). Until 4 Dec the green price stood
+    // alone. The cut is rounded down per line, the way Shopify rounds it.
     var pct = stepPct;
     var full = 0, paid = 0;
     Object.keys(pick).forEach(function (id) {
       var line = (+cards[id].dataset.price || 0) * pick[id];
       full += line;
-      paid += Math.round(line * (100 - pct) / 100);
+      paid += pay(line, pct);
     });
     Object.keys(cards).forEach(function (id) {
       var pe = cards[id].querySelector('[data-tl-sb-price]');
       var pr = +cards[id].dataset.price || 0;
       if (!pe) return;
       pe.innerHTML = pct
-        ? '<span class="is-off">' + money(Math.round(pr * (100 - pct) / 100)) + '</span>'
+        ? '<span class="is-off">' + money(pay(pr, pct)) + '</span><s><span class="tl-sb__sr">Was </span>' + money(pr) + '</s>'
         : money(pr);
     });
     go.classList.toggle('is-empty', n === 0);
     totalEl.innerHTML = n === 0 ? '' : (pct
-      ? '<span class="is-off">' + money(paid) + '</span>'
+      ? '<span class="is-off">' + money(paid) + '</span><s><span class="tl-sb__sr">Was </span>' + money(full) + '</s>'
       : money(full));
     clear.hidden = n === 0;
     Object.keys(cards).forEach(function (id) {
