@@ -27,7 +27,9 @@
     15% off six or more (DiscountAutomaticNode/2300307767641). The bar
     gets a third mark at 6, the hero gets a fourth box in front, the
     green prices go to 15% at six. Both go on Mon 7 Dec by themselves.
-  · The marks are 2 and 4 always, 6 only in the weekend, then free delivery.
+  · The marks are 2 and 4 always, 6 only in the weekend. Since later on
+    4 Dec the bar counts bottles only and free delivery is said in the
+    line, not on the bar (see THE BUILDER'S OWN SHAPE in the styles).
   · Free delivery reads the total after the discount, as Shopify does.
   The hero countdown (sections/countdown, theme.js) runs to Wed 16 Dec
   23:59 UK for every visitor, and reads TL.now() so ?tl_now= works on a copy.
@@ -246,6 +248,25 @@
     .tl-sb .tl-sb__six{padding:0}
     .tl-sb .tl-sb__six-pic{margin:0 0 10px}
   }
+  /* THE BUILDER'S OWN SHAPE, 4 Dec 2026, his word "copy it all from overtone
+     and boom", after a read of their bundle builders (the Zipify one both
+     run). Three things, taken as far as our rules allow:
+     · The offer lives in the bar. The bar counts bottles only: 2, 4 and, in
+       the weekend, 6, the last mark at the end of the bar. "Free £100+" is
+       off the bar while the Mix runs; free delivery is said in the line.
+     · One live line in the phone bar, the next step in a few words, as
+       their panel's "Add 2 more items to unlock 10% off". Drafts, his word
+       owed.
+     · The six's button is a quiet outline button, not a second big dark
+       pill above the basket button. The words are unchanged. */
+  html.tl-mix-live .tl-sb__mark--ship{display:none}
+  .tl-sb__short{display:none}
+  .tl-sb .tl-sb__six-btn{width:auto;align-self:center;min-width:0;min-height:44px;margin-top:14px;padding:11px 26px;background:transparent!important;color:#1f2328!important;border:1.5px solid #1f2328!important;font-size:12px;letter-spacing:.14em}
+  .tl-sb .tl-sb__six-btn:hover{background:#1f2328!important;color:#fff!important}
+  @media (max-width:768px){
+    .tl-sb__short{display:block;margin:0 0 8px;font-size:13px;line-height:1.3;font-weight:600;min-height:17px}
+    .tl-sb__track{margin:16px 18px 34px}
+  }
 </style>
 
 {%- comment -%} Count the kinds so a tab only shows when it has wines. {%- endcomment -%}
@@ -389,12 +410,14 @@
       <div class="tl-sb__slots" data-tl-sb-slots></div>
       <div class="tl-sb__track" aria-hidden="true">
         <i data-tl-sb-bar></i>
-        <div class="tl-sb__mark tl-mix-timed" data-at="2" style="left:33.33%"><b>5%</b><span>2<i> bottles</i></span></div>
-        <div class="tl-sb__mark tl-mix-timed" data-at="4" style="left:66.67%"><b>10%</b><span>4+<i> bottles</i></span></div>
-        <div class="tl-sb__mark tl-mix-opener-only" data-at="6" style="left:75%"><b>15%</b><span>6+<i> bottles</i></span></div>
+        <div class="tl-sb__mark tl-mix-timed" data-at="2" style="left:50%"><b>5%</b><span>2<i> bottles</i></span></div>
+        <div class="tl-sb__mark tl-mix-timed" data-at="4" style="left:100%"><b>10%</b><span>4+<i> bottles</i></span></div>
+        <div class="tl-sb__mark tl-mix-opener-only" data-at="6" style="left:100%"><b>15%</b><span>6+<i> bottles</i></span></div>
         <div class="tl-sb__mark tl-sb__mark--ship" data-at="ship" style="left:100%"><b>Free</b><span>£100+<i> free delivery</i></span></div>
       </div>
       <p class="tl-sb__msg" data-tl-sb-msg aria-live="polite"></p>
+      {%- comment -%} The phone bar's one live line (see THE BUILDER'S OWN SHAPE in the styles). Phone only; the desktop tray keeps the fuller line above. {%- endcomment -%}
+      <p class="tl-sb__short" data-tl-sb-short aria-live="polite"></p>
       <div class="tl-sb__row">
         <button type="button" class="btn tl-sb__go is-empty" data-tl-sb-go><span>Add To Basket</span><span class="tl-sb__total" data-tl-sb-total></span></button>
         <button type="button" class="tl-sb__clear" data-tl-sb-clear hidden>Start again</button>
@@ -433,6 +456,7 @@
   var marks = root.querySelectorAll('.tl-sb__mark');
   var count = root.querySelector('[data-tl-sb-count]');
   var msg = root.querySelector('[data-tl-sb-msg]');
+  var shortMsg = root.querySelector('[data-tl-sb-short]');
   var go = root.querySelector('[data-tl-sb-go]');
   var clear = root.querySelector('[data-tl-sb-clear]');
   var tray = root.querySelector('.tl-sb__tray');
@@ -502,15 +526,18 @@
     var freeDel = paidNow >= 10000;
     // Marks: 2 and 4 at a third and two thirds; in the weekend 2, 4 and 6
     // at a quarter, a half and three quarters. Free delivery at the end.
-    var top = opener ? 6 : 4, topAt = opener ? 75 : 66.67;
+    // 4 Dec 2026: while the Mix runs the bar counts bottles only, and the
+    // last mark is the top step. Free delivery is said in the line, not on
+    // the bar. Outside the Mix dates the bar is the delivery bar, as before.
+    var top = opener ? 6 : 4;
     if (!live) {
       bar.style.width = Math.min(100, Math.round(paidNow / 100)) + '%';
     } else {
-      bar.style.width = freeDel ? '100%' : Math.min(topAt, Math.round(n / top * topAt * 100) / 100) + '%';
+      bar.style.width = Math.min(100, Math.round(n / top * 10000) / 100) + '%';
     }
     marks.forEach(function (m) {
       var at = m.dataset.at;
-      if (opener && at !== 'ship') m.style.left = (+at / 6 * 75) + '%';
+      if (at !== 'ship') m.style.left = (+at / top * 100) + '%';
       m.classList.toggle('is-on', at === 'ship' ? freeDel : n >= +at);
     });
     count.textContent = n + ' / 12';
@@ -533,6 +560,17 @@
       msg.innerHTML = '<strong>10% off is on.</strong> ' + money(10000 - paidNow) + ' more for free delivery.';
     } else {
       msg.innerHTML = '<strong>10% off and free delivery are on.</strong>';
+    }
+    // The phone bar's one line: the next step, in a few words.
+    if (shortMsg) {
+      var k, words;
+      if (!live) words = freeDel ? 'Free delivery is on.' : 'Delivery is free on £100 or more.';
+      else if (n === 0) words = 'Add 2 bottles for 5% off.';
+      else if (n < 2) words = 'Add 1 more for 5% off.';
+      else if (n < 4) { k = 4 - n; words = 'Add ' + k + ' more for 10% off.'; }
+      else if (opener && n < 6) { k = 6 - n; words = 'Add ' + k + ' more for 15% off.'; }
+      else words = (opener ? '15' : '10') + '% off' + (freeDel ? ' and free delivery are on.' : ' is on. ' + money(10000 - paidNow) + ' more for free delivery.');
+      if (shortMsg.textContent !== words) shortMsg.textContent = words;
     }
     // Prices: once a step is reached, every bottle shows the price after
     // that step's discount in green, and the button shows the total the same
