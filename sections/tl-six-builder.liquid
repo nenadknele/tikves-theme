@@ -304,7 +304,12 @@
      the phone again, on his word. */
   @media (max-width:768px){
     html.tl-mix-tray-up body newsletter-reminder{display:none!important}
-    html.tl-mix-tray-up body #accessease-icon.accessease-icon{left:10px!important;bottom:calc(var(--tl-tray-h,0px) + 8px)!important}
+    html.tl-mix-tray-up body #accessease-icon.accessease-icon{left:10px!important;bottom:calc(var(--tl-tray-h,0px) + 14px)!important}
+    /* Later the same day, his word on a phone screenshot: "chat button same
+       high like accessibility". The chat button sat about 86px above the
+       bar; it comes down so its centre is level with the icon's, just above
+       the bar. Measured on his screenshot. */
+    html.tl-mix-tray-up body shopify-chat::part(activator){transform:translateY(calc(-1 * var(--tl-tray-h,0px) + 78px))}
   }
   .tl-sb__price s,.tl-sb__total s{font-weight:400;text-decoration:line-through;text-decoration-thickness:1px}
   .tl-sb__price s{margin-left:6px;color:#5c5a57}
