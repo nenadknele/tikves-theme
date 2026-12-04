@@ -1,0 +1,46 @@
+{%- comment -%}
+  THE CHRISTMAS MIX · THE ONE WAY OF COUNTING · 4 Dec 2026
+  One place says which bottles count towards the Mix and how a basket is
+  counted. The cart line (snippets/tl-christmas-six) and the wine page box
+  (snippets/tl-mix-pdp, assets/tl-mix-pdp.js) both ask it, so the cart and
+  the wine page can never disagree.
+
+  WHAT COUNTS: single bottles of wine with custom.christmas_six = true, the
+  same list the cart line has read since 1 Dec. Cases, sets, spirits and the
+  gift card never carry the field, so they never count. That field must
+  match the discounts' scope collection. Change one, change the other in the
+  same pass.
+
+  TL.mixIds          the product ids that count.
+  TL.mixCount(cart)  the number of Mix bottles in a /cart.js basket.
+  TL.mixStep(n)      the step in force for n bottles on the site clock:
+                     0, 5, 10, or 15 in the opening weekend at six or more.
+                     The same rule as the Mix page bar (sections/tl-six-builder).
+
+  Rendered more than once on a page (the cart drawer, the cart page, the
+  wine page box). The first one wins; the rest do nothing.
+{%- endcomment -%}
+{%- capture tl_mix_ids -%}
+  {%- for p in collections.all-wines.products -%}
+    {%- if p.metafields.custom.christmas_six.value == true -%}{{ p.id }},{%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+<script>
+  (function () {
+    if (!window.TL || TL.mixCount) return;
+    TL.mixIds = {{ tl_mix_ids | strip | json }}.split(',').filter(Boolean).map(Number);
+    TL.mixCount = function (cart) {
+      var n = 0;
+      ((cart && cart.items) || []).forEach(function (item) {
+        if (TL.mixIds.indexOf(item.product_id) > -1) n += item.quantity;
+      });
+      return n;
+    };
+    TL.mixStep = function (n) {
+      var c = document.documentElement.classList;
+      if (!c.contains('tl-mix-live')) return 0;
+      if (c.contains('tl-mix-opener') && n >= 6) return 15;
+      return n >= 4 ? 10 : (n >= 2 ? 5 : 0);
+    };
+  })();
+</script>

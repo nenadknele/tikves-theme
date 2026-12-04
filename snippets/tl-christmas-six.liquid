@@ -24,12 +24,9 @@
   tl-delivery-summary. No step progress is said here: the words for it were
   not ruled for the opening weekend. The Mix page bar says the steps.
 {% endcomment %}
-{%- capture tl_six_ids -%}
-  {%- for p in collections.all-wines.products -%}
-    {%- if p.metafields.custom.christmas_six.value == true -%}{{ p.id }},{%- endif -%}
-  {%- endfor -%}
-{%- endcapture -%}
-<div class="tl-six tl-mix-timed" data-tl-six data-ids="{{ tl_six_ids | strip }}" hidden>
+{%- comment -%} 4 Dec 2026: the list of bottles that count and the count itself moved to snippets/tl-mix-count, so the wine page box asks the same question the cart does. After every read the count is also handed on (TL.mixState and the event tl:mix), so the wine page box needs no cart read of its own. {%- endcomment -%}
+{%- render 'tl-mix-count' -%}
+<div class="tl-six tl-mix-timed" data-tl-six hidden>
   <p class="tl-six__line"><strong>Christmas Mix.</strong> The discount comes off in your basket. Free delivery is on £100 or more after the discount.</p>
   {%- comment -%} 4 Dec 2026, his "fix the website": the next step, said in the cart. How many more bottles reach the next discount. Counts Mix bottles only. The weekend step shows only while html.tl-mix-opener is set. {%- endcomment -%}
   <p class="tl-six__next" data-tl-six-next hidden></p>
@@ -49,11 +46,7 @@
   if (!roots.length) return;
   roots.forEach(function (r) { r.setAttribute('data-tl-six-done', ''); });
   function render(root, cart) {
-    var ids = (root.dataset.ids || '').split(',').filter(Boolean).map(Number);
-    var n = 0;
-    ((cart && cart.items) || []).forEach(function (item) {
-      if (ids.indexOf(item.product_id) > -1) n += item.quantity;
-    });
+    var n = (window.TL && TL.mixCount) ? TL.mixCount(cart) : 0;
     root.hidden = n === 0;
     var next = root.querySelector('[data-tl-six-next]');
     if (next) {
@@ -69,6 +62,10 @@
   }
   function all(cart) {
     document.querySelectorAll('[data-tl-six]').forEach(function (root) { render(root, cart); });
+    if (window.TL && TL.mixCount) {
+      TL.mixState = { cart: cart, n: TL.mixCount(cart) };
+      document.dispatchEvent(new CustomEvent('tl:mix', { detail: TL.mixState }));
+    }
   }
   function refresh() {
     fetch('/cart.js', { headers: { 'Accept': 'application/json' } })

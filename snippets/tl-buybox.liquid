@@ -370,6 +370,8 @@
       {%- else -%}
         <span>{{ tl_p | money }}</span>
       {%- endif -%}
+      {%- comment -%} 4 Dec 2026: while the Christmas Mix runs, her Mix count and the next step, in a few words. Mix wines only. Words and logic live in snippets/tl-mix-pdp and assets/tl-mix-pdp.js. Nothing else about the bar changes. {%- endcomment -%}
+      {%- render 'tl-mix-pdp', part: 'sticky' -%}
     </div>
     <form class="tl-bb-form" action="{{ routes.cart_add_url }}" method="post" data-tl-bb-add data-tl-bb-sticky-form>
       <input type="hidden" name="id" value="{{ tl_v.id }}">

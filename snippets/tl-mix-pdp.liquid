@@ -1,25 +1,232 @@
 {%- comment -%}
-  THE CHRISTMAS MIX · WINE PAGE LINE · 1 Dec 2026
-  Rendered by the Custom liquid block under Inventory status in
-  templates/product.wine.json (block custom_gXHzAU), so the words live in the
-  repo, not in the editor. Only on wines with custom.christmas_six = true.
+  THE CHRISTMAS MIX · WINE PAGE BOX · 4 Dec 2026 (was the one static line of 1 Dec)
+  Julian, 4 Dec: "i want everything dynamic interactive like a proper website
+  funnel all done correctly seo alt text". On every wine in the Mix she now
+  sees her Mix count and the next step, live, and can reach it without
+  leaving the page.
 
-  ON THE SITE CLOCK (snippets/tl-dates): nothing shows without
-  html.tl-mix-live (Fri 4 Dec 00:00 to Wed 16 Dec 23:59 UK). The weekend line
-  shows under html.tl-mix-opener (to Sun 6 Dec 23:59 UK), the 5 Nov line
-  from Mon 7 Dec. No setting to flip.
+  RENDERED IN PARTS from templates/product.wine.json and snippets/tl-buybox:
+    (no part)        the box and the row under it. The Custom liquid block
+                     custom_gXHzAU, under the buy buttons, where the line was.
+    part: 'picks'    the quantity quick picks, above the quantity selector
+                     (block mix_picks). They sit above the button so the box
+                     itself never pushes the button down on a phone.
+    part: 'sticky'   the few words in the phone bar (tl-buybox part 'sticky').
+    part: 'card'     one wine in the row. Used by this file only.
+  The script is assets/tl-mix-pdp.js.
 
-  WORDS: the weekend line is a draft, Julian's word owed before merge. The
-  line from Mon 7 Dec is his ruling of 5 Nov 2026.
+  ONLY on wines with custom.christmas_six = true, and only while
+  html.tl-mix-live is set by the site clock (snippets/tl-dates, Fri 4 Dec
+  00:00 to Wed 16 Dec 23:59 UK). Every "6" and every "15%" needs
+  html.tl-mix-opener (to Sun 6 Dec 23:59 UK). Without JavaScript there is no
+  clock class, so no box. If a deadline passes with the page open, tl-dates
+  corrects the classes on that second and the script follows them.
+
+  THE COUNT is the cart's own: snippets/tl-mix-count, the same list and the
+  same sum as the cart line (snippets/tl-christmas-six). One way of counting.
+
+  THE GREEN PRICE. No crossed-out price on the wine page: that is ruled for
+  the Mix page only. Nothing here sets a price, the Shopify discounts do.
+  Before an add it is worked out as Shopify does it, the cut on the line
+  rounded down to the penny (as TL.bfPay, read from a draft order on 10 Nov
+  2026). After an add it is the basket's own figure from /cart.js.
+
+  THE ROW: three other Mix wines. Theme settings, Cart, "Wines in the row on
+  a Mix wine page". Where that is empty or a wine is sold out, it fills from
+  /collections/the-christmas-mix, a different colour first. In stock only,
+  never the wine she is on.
+
+  NOT HERE, on purpose: a delivery line (the assure list and the cart carry
+  it), the stock line, a carrier name, a crossed-out price.
+
+  WORDS: drafts of 4 Dec from the chat session, Julian's word owed before
+  merge. "Mix any of our wines" and "Until Wednesday 16 December" are kept
+  from the line of 1 Dec, his ruling of 5 Nov. Never on it: sale, deal, save.
 {%- endcomment -%}
-{%- if product.metafields.custom.christmas_six.value == true -%}
-  <div class="tl-pdp-six tl-mix-timed">
-    <p class="tl-mix-opener-only"><strong>Part of the Christmas Mix.</strong> Mix any of our wines. Buy 6 or more for 15% off until Sunday 6 December. After that, buy 2 for 5% off, buy 4 or more for 10% off. Until Wednesday 16 December.</p>
-    <p class="tl-mix-after-opener"><strong>Part of the Christmas Mix.</strong> Mix any of our wines. Buy 2 for 5% off, buy 4 or more for 10% off. Until Wednesday 16 December.</p>
-    {%- render 'tl-countdown', variant: 'line' -%}
+{%- liquid
+  assign mx_part = part | default: 'box'
+  assign mx_on = false
+  if mx_part == 'card'
+    assign mx_on = true
+  elsif product.metafields.custom.christmas_six.value == true
+    unless settings.tl_mix_off
+      assign mx_on = true
+    endunless
+  endif
+-%}
+{%- if mx_on -%}
+{%- case mx_part -%}
+
+{%- when 'card' -%}
+  {%- assign cv = card.selected_or_first_available_variant -%}
+  <div class="tl-mixcard">
+    <a class="tl-mixcard__img" href="{{ card.url }}">
+      {{- card.featured_image | image_url: width: 400 | image_tag: loading: 'lazy', widths: '120,200,300,400', sizes: '(min-width: 769px) 150px, 30vw', alt: card_alt -}}
+    </a>
+    <a class="tl-mixcard__name" href="{{ card.url }}">{{ card.title }}</a>
+    <span class="tl-mixcard__price">{{ cv.price | money }}</span>
+    <button type="button" class="tl-mixcard__add" data-tl-mixrow-add data-id="{{ cv.id }}" aria-label="Add {{ card.title | escape }}">Add</button>
+  </div>
+
+{%- when 'sticky' -%}
+  <span class="tl-bb-sticky__mix tl-mix-timed" data-tl-mixbox-sticky></span>
+
+{%- when 'picks' -%}
+  {%- if product.available -%}
+  {%- liquid
+    assign mx_v = product.selected_or_first_available_variant
+    assign mx_max = 99
+    if mx_v.inventory_management != blank and mx_v.inventory_policy == 'deny'
+      assign mx_max = mx_v.inventory_quantity
+    endif
+    assign mx_picks = '1,2,4,6' | split: ','
+  -%}
+  <div class="tl-mixpicks tl-mix-timed" data-tl-mixpicks role="group" aria-label="{{ 'products.product.quantity' | t | escape }}">
+    {%- for q in mx_picks -%}
+      {%- assign qn = q | plus: 0 -%}
+      <button type="button" class="tl-mixpick{% if qn == 6 %} tl-mix-opener-only{% endif %}" data-tl-mixpick="{{ qn }}" aria-pressed="{% if qn == 1 %}true{% else %}false{% endif %}"{% if qn > mx_max %} disabled{% endif %}>
+        <b>{{ qn }}</b><span class="visually-hidden"> {% if qn == 1 %}bottle{% else %}bottles{% endif %}. </span><span class="tl-mixpick__gives" data-tl-mixpick-gives></span>
+      </button>
+    {%- endfor -%}
   </div>
   <style>
-    .tl-pdp-six{margin:14px 0 0;font-size:14px;line-height:1.5}
-    .tl-pdp-six p{margin:0}
+    .tl-mixpicks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0;text-align:center}
+    html.tl-mix-opener .tl-mixpicks{grid-template-columns:repeat(4,minmax(0,1fr))}
+    .tl-mixpick{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:2px;min-height:52px;margin:0;padding:7px 4px 6px;border:1px solid #B9AC9B;border-radius:10px;background:transparent;color:#1F2328;font:inherit;line-height:1.2;cursor:pointer}
+    .tl-mixpick b{font-size:17px;font-weight:700}
+    .tl-mixpick__gives{display:block;min-height:13px;font-size:11px;line-height:1.2;font-weight:600;color:#1f7a3a}
+    html.tl-mix-opener .tl-mixpick__gives{min-height:26px}
+    .tl-mixpick[aria-pressed="true"]{background:#1F2328;border-color:#1F2328;color:#F5EFE7}
+    .tl-mixpick[aria-pressed="true"] .tl-mixpick__gives{color:#F5EFE7}
+    .tl-mixpick[disabled]{opacity:.45;cursor:default}
+    .tl-mixpick:focus-visible{outline:2px solid #A64029;outline-offset:2px}
+    /* The picks sit close above the quantity row, and take their own gap from the dropdowns. */
+    html.tl-mix-live .product-single__meta .product-block:has(> [data-tl-mixpicks]){margin-top:18px;margin-bottom:0 !important}
+    html.tl-mix-live .product-single__meta .product-block:has(> [data-tl-mixpicks]) ~ .product-block:has(.product__quantity),
+    html.tl-mix-live .product-single__meta .product-block:has(> [data-tl-mixpicks]) ~ .product-block:has(.add-to-cart){margin-top:10px !important}
+    html:not(.tl-mix-live) .product-single__meta .product-block:has(> [data-tl-mixpicks]){display:none}
   </style>
+  {%- endif -%}
+
+{%- else -%}
+  {%- liquid
+    assign mx_v = product.selected_or_first_available_variant
+    assign mx_kind = 'other'
+    if product.tags contains 'type:red'
+      assign mx_kind = 'red'
+    elsif product.tags contains 'type:white'
+      assign mx_kind = 'white'
+    elsif product.tags contains 'type:rose'
+      assign mx_kind = 'rose'
+    endif
+    assign mx_seen = '|' | append: product.id | append: '|'
+    assign mx_n = 0
+    assign mx_pool = collections['the-christmas-mix'].products
+  -%}
+  {%- capture mx_cards -%}
+    {%- comment -%} 1. His three, from the setting, in his order. {%- endcomment -%}
+    {%- for p in settings.tl_mix_row -%}
+      {%- if mx_n >= 3 -%}{%- break -%}{%- endif -%}
+      {%- assign mx_key = '|' | append: p.id | append: '|' -%}
+      {%- if mx_seen contains mx_key -%}{%- continue -%}{%- endif -%}
+      {%- unless p.available and p.featured_image != blank and p.metafields.custom.christmas_six.value == true -%}{%- continue -%}{%- endunless -%}
+      {%- assign mx_alt = p.featured_image.alt | default: p.title -%}
+      {%- render 'tl-mix-pdp', part: 'card', card: p, card_alt: mx_alt -%}
+      {%- assign mx_seen = mx_seen | append: p.id | append: '|' -%}
+      {%- assign mx_n = mx_n | plus: 1 -%}
+    {%- endfor -%}
+    {%- comment -%} 2. Then the Mix collection: a different colour first, then any. {%- endcomment -%}
+    {%- for mx_pass in (1..2) -%}
+      {%- for p in mx_pool -%}
+        {%- if mx_n >= 3 -%}{%- break -%}{%- endif -%}
+        {%- assign mx_key = '|' | append: p.id | append: '|' -%}
+        {%- if mx_seen contains mx_key -%}{%- continue -%}{%- endif -%}
+        {%- unless p.available and p.featured_image != blank and p.metafields.custom.christmas_six.value == true -%}{%- continue -%}{%- endunless -%}
+        {%- if mx_pass == 1 -%}
+          {%- liquid
+            assign p_kind = 'other'
+            if p.tags contains 'type:red'
+              assign p_kind = 'red'
+            elsif p.tags contains 'type:white'
+              assign p_kind = 'white'
+            elsif p.tags contains 'type:rose'
+              assign p_kind = 'rose'
+            endif
+          -%}
+          {%- if p_kind == mx_kind -%}{%- continue -%}{%- endif -%}
+        {%- endif -%}
+        {%- assign mx_alt = p.featured_image.alt | default: p.title -%}
+        {%- render 'tl-mix-pdp', part: 'card', card: p, card_alt: mx_alt -%}
+        {%- assign mx_seen = mx_seen | append: p.id | append: '|' -%}
+        {%- assign mx_n = mx_n | plus: 1 -%}
+      {%- endfor -%}
+    {%- endfor -%}
+  {%- endcapture -%}
+
+  {%- render 'tl-mix-count' -%}
+  <div class="tl-mixbox tl-mix-timed" data-tl-mixbox data-product-id="{{ product.id }}" data-variant-id="{{ mx_v.id }}" data-price="{{ mx_v.price }}"{% unless product.available %} data-soldout{% endunless %}>
+    <div class="tl-mixbox__top">
+      <h3 class="tl-mixbox__head">Your Christmas Mix</h3>
+      <span class="tl-mixbox__n" data-tl-mixbox-n></span>
+    </div>
+    <p class="tl-mixbox__line" role="status" aria-live="polite" data-tl-mixbox-line></p>
+    <div class="tl-mixbox__track" aria-hidden="true">
+      <i data-tl-mixbox-bar></i>
+      <div class="tl-mixbox__mark" data-at="2"><b>5%</b><span>2</span></div>
+      <div class="tl-mixbox__mark" data-at="4"><b>10%</b><span>4+</span></div>
+      <div class="tl-mixbox__mark tl-mix-opener-only" data-at="6"><b>15%</b><span>6+</span></div>
+    </div>
+    <p class="tl-mixbox__price" data-tl-mixbox-price></p>
+    {%- render 'tl-countdown', variant: 'line' -%}
+    <p class="tl-mixbox__more"><a href="{{ routes.collections_url }}/the-christmas-mix">See the whole Mix</a></p>
+    <p class="tl-mixbox__foot">Mix any of our wines. Until Wednesday 16 December.</p>
+  </div>
+  {%- if mx_n > 0 -%}
+  <div class="tl-mixrow tl-mix-timed" data-tl-mixrow>
+    <h4 class="tl-mixrow__head">Add another to your Mix</h4>
+    <div class="tl-mixrow__grid">{{ mx_cards }}</div>
+    <p class="tl-mixrow__said" role="status" aria-live="polite" data-tl-mixrow-said></p>
+  </div>
+  {%- endif -%}
+  <style>
+    .tl-mixbox{margin:14px 0 0;padding:14px 14px 12px;border:1px solid #B9AC9B;border-radius:12px;background:#EAE3D9;color:#1F2328;text-align:left;font-size:14px;line-height:1.45}
+    .tl-mixbox p,.tl-mixrow p{margin:0}
+    .tl-mixbox__top{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+    .tl-mixbox h3.tl-mixbox__head{margin:0;font-size:16px;line-height:1.3;font-weight:600;letter-spacing:0;text-transform:none}
+    .tl-mixbox__n{flex:0 0 auto;min-height:19px;font-size:13px;font-weight:600;white-space:nowrap}
+    /* Heights are held before the script fills them, so nothing below moves. */
+    .tl-mixbox p.tl-mixbox__line{margin-top:4px;min-height:41px;font-weight:600}
+    .tl-mixbox__track{position:relative;height:6px;margin:20px 16px 34px 4px;background:rgba(31,35,40,.14);border-radius:6px}
+    .tl-mixbox__track i{position:absolute;left:0;top:0;bottom:0;width:0;background:#1F2328;border-radius:6px;transition:width .25s}
+    .tl-mixbox__mark{position:absolute;top:50%;transform:translate(-50%,-50%);text-align:center}
+    .tl-mixbox__mark[data-at="2"]{left:50%}
+    .tl-mixbox__mark[data-at="4"],.tl-mixbox__mark[data-at="6"]{left:100%}
+    html.tl-mix-opener .tl-mixbox__mark[data-at="2"]{left:33.33%}
+    html.tl-mix-opener .tl-mixbox__mark[data-at="4"]{left:66.67%}
+    .tl-mixbox__mark b{display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:#F5EFE7;border:1px solid rgba(31,35,40,.2);font-size:10px;font-weight:700}
+    .tl-mixbox__mark span{position:absolute;top:33px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:11px;opacity:.8}
+    .tl-mixbox__mark.is-on b{background:#1F2328;border-color:#1F2328;color:#F5EFE7}
+    .tl-mixbox p.tl-mixbox__price{min-height:21px;color:#1f7a3a;font-weight:700}
+    .tl-mixbox .tl-cd--line{margin-top:8px}
+    .tl-mixbox p.tl-mixbox__more{margin-top:10px}
+    .tl-mixbox__more a{color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+    .tl-mixbox p.tl-mixbox__foot{margin-top:6px;font-size:12px;opacity:.8}
+    .tl-mixrow{margin:16px 0 0;text-align:left;color:#1F2328}
+    .tl-mixrow h4.tl-mixrow__head{margin:0 0 8px;font-size:16px;line-height:1.3;font-weight:600;letter-spacing:0;text-transform:none}
+    .tl-mixrow__grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+    .tl-mixcard{display:flex;flex-direction:column;gap:4px;min-width:0;font-size:13px;line-height:1.3}
+    .tl-mixcard__img{display:block;border-radius:10px;overflow:hidden;background:#EAE3D9}
+    .tl-mixcard__img img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover}
+    .tl-mixcard__name{color:inherit;text-decoration:none;font-weight:600}
+    .tl-mixcard__price{margin-bottom:2px}
+    .tl-mixcard__add{margin-top:auto;width:100%;min-height:40px;padding:9px 6px;border:1px solid #1F2328;border-radius:999px;background:#1F2328;color:#F5EFE7;font:inherit;font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+    .tl-mixcard__add[disabled]{opacity:.6;cursor:default}
+    .tl-mixcard__add:focus-visible,.tl-mixbox__more a:focus-visible,.tl-mixcard a:focus-visible{outline:2px solid #A64029;outline-offset:2px}
+    .tl-mixrow p.tl-mixrow__said{margin-top:8px;min-height:20px;font-size:13px;font-weight:600}
+    .tl-bb-sticky__mix{font-size:12px;line-height:1.3}
+    .tl-bb-sticky__mix:empty{display:none}
+    html:not(.tl-mix-live) .product-single__meta .product-block:has(> [data-tl-mixbox]){display:none}
+  </style>
+  <script src="{{ 'tl-mix-pdp.js' | asset_url }}" defer></script>
+{%- endcase -%}
 {%- endif -%}
