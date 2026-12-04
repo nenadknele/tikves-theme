@@ -90,9 +90,17 @@
 {%- if request.page_type == 'page' and tl_offer_pages contains page.handle -%}
   {%- assign tl_hide_popup = true -%}
 {%- endif -%}
-{%- comment -%} The Christmas Mix page, 3 Nov 2026: the joining gift doesn't combine with the Mix, so it isn't offered on top of it. {%- endcomment -%}
+{%- comment -%}
+  The Christmas Mix page. 3 Nov 2026: the popup was kept off it, because the
+  10% code doesn't combine with the Mix steps. 4 Dec 2026, his word: "put
+  back the floating widget for 10% off". So on this page the round badge
+  shows from the start and opens the popup on a tap, and the popup never
+  opens by itself over the builder. The code still does not combine with the
+  Mix steps: the checkout gives whichever is worth more.
+{%- endcomment -%}
+{%- assign tl_badge_only = false -%}
 {%- if template.suffix == 'christmas-six' -%}
-  {%- assign tl_hide_popup = true -%}
+  {%- assign tl_badge_only = true -%}
 {%- endif -%}
 {%- comment -%} The cart page, 4 Dec 2026, from a phone walk of the Mix that morning: the popup opened over the Check out button as the age box was ticked. Nobody about to pay is asked to sign up first. His "all" to the Black Friday corrections, the phone path. {%- endcomment -%}
 {%- if template.name == 'cart' -%}
@@ -104,6 +112,15 @@
 {%- endif -%}
 
 {% unless tl_hide_popup %}
+{%- if tl_badge_only and request.design_mode == false -%}
+<script>
+  if (window.customElements && customElements.whenDefined) {
+    customElements.whenDefined('newsletter-reminder').then(function () {
+      document.dispatchEvent(new CustomEvent('newsletter:openReminder'));
+    });
+  }
+</script>
+{%- endif -%}
 
 {% for block in section.blocks %}
   {% if block.type == 'header' %}
@@ -120,6 +137,7 @@
   data-has-reminder="{{ has_reminder }}"
   data-delay-seconds="{{ section.settings.popup_seconds }}"
   {% if section.settings.popup_image != blank %}data-has-image{% endif %}
+  {% if tl_badge_only %}data-tl-badge-only="true"{% endif %}
   data-test-mode="{{ request.design_mode }}">
   <div class="modal__inner">
     <div class="modal__centered medium-up--text-center">
