@@ -288,6 +288,14 @@
   .tl-cd--tray .tl-cd__u:nth-child(2) i::after{content:"h"}
   .tl-cd--tray .tl-cd__u:nth-child(3) i::after{content:"m"}
   .tl-cd--tray .tl-cd__u:nth-child(4) i::after{content:"s"}
+  /* A slim banner on the phone, 4 Dec 2026, his pick, as Overtone's builder
+     banner: the picture and the steps stay, the air around them goes, so
+     the wines come sooner. Desktop unchanged. */
+  @media (max-width:768px){
+    .countdown-layout--hero .countdown__content{padding:26px 16px 18px!important}
+    html .countdown-layout--hero .countdown__richtext ul{margin-top:20px;padding:10px 0 9px}
+    html .countdown-layout--hero .countdown__richtext ul li strong{font-size:26px;margin:5px 0 4px}
+  }
   .tl-sb__price s,.tl-sb__total s{font-weight:400;text-decoration:line-through;text-decoration-thickness:1px}
   .tl-sb__price s{margin-left:6px;color:#5c5a57}
   .tl-sb__total s{margin-left:6px;color:rgba(255,255,255,.72)}
