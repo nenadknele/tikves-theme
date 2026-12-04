@@ -276,6 +276,18 @@
     .tl-sb__track{margin:16px 18px 34px}
     .tl-sb__tray{background:#fff;border-top:0;border-radius:16px 16px 0 0;box-shadow:0 -6px 22px rgba(31,35,40,.14);padding:14px 16px calc(12px + env(safe-area-inset-bottom))}
   }
+  .tl-cd.tl-cd--tray{display:flex;align-items:baseline;gap:6px;margin:0 0 0 auto;white-space:nowrap}
+  .tl-cd--tray::before{content:"Ends in";font-size:9px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;opacity:.75}
+  .tl-cd--tray p.tl-cd__label{display:none}
+  .tl-cd--tray .tl-cd__clock{gap:5px}
+  .tl-cd--tray .tl-cd__u{flex-direction:row;align-items:baseline;gap:1px;min-width:0;padding:0;background:none;color:inherit}
+  .tl-cd--tray .tl-cd__u b{font-size:13px;font-weight:700}
+  .tl-cd--tray .tl-cd__u i{margin:0;font-size:0}
+  .tl-cd--tray .tl-cd__u i::after{font-size:10px;letter-spacing:0;text-transform:none}
+  .tl-cd--tray .tl-cd__u:nth-child(1) i::after{content:"d"}
+  .tl-cd--tray .tl-cd__u:nth-child(2) i::after{content:"h"}
+  .tl-cd--tray .tl-cd__u:nth-child(3) i::after{content:"m"}
+  .tl-cd--tray .tl-cd__u:nth-child(4) i::after{content:"s"}
   .tl-sb__price s,.tl-sb__total s{font-weight:400;text-decoration:line-through;text-decoration-thickness:1px}
   .tl-sb__price s{margin-left:6px;color:#5c5a57}
   .tl-sb__total s{margin-left:6px;color:rgba(255,255,255,.72)}
@@ -369,9 +381,21 @@
   {%- comment -%} 4 Dec 2026, his "i want this section clean", after a read of the Overtone and Boom bundle builders: the three numbered how-it-works boxes are gone. Neither builder carries a steps strip; the bar and its marks say the offer. The tabs now sit straight on the wines. {%- endcomment -%}
   <div class="tl-sb__wrap">
     <div class="tl-sb__grid">
+      {%- comment -%} 4 Dec 2026, his word "scarcity and urgency", and his pick "Low-stock wines first": the wines that carry the real "Only N left" line come first, in the collection's own order, then the rest in the collection's own order. The rule for "low" is the line's own rule, below. Nothing is said that the count does not say. {%- endcomment -%}
+      {%- for sb_pass in (1..2) -%}
       {%- for p in collection.products limit: 24 -%}
         {%- liquid
           assign v = p.selected_or_first_available_variant
+          assign sb_low = false
+          if v.available and v.inventory_management != blank and v.inventory_quantity <= 12
+            assign sb_low = true
+          endif
+          if sb_pass == 1 and sb_low == false
+            continue
+          endif
+          if sb_pass == 2 and sb_low
+            continue
+          endif
           assign max = 99
           if v.inventory_management != blank and v.inventory_policy == 'deny'
             assign max = v.inventory_quantity
@@ -412,12 +436,15 @@
           </div>
         </div>
       {%- endfor -%}
+      {%- endfor -%}
     </div>
 
     <aside class="tl-sb__tray" aria-label="Your mix">
       <div class="tl-sb__trayhead">
         <h3>Your Mix</h3>
         <span class="tl-sb__count" data-tl-sb-count>0 / 12</span>
+        {%- comment -%} 4 Dec 2026, his word "scarcity and urgency", and his pick "Clock in the phone bar": the one real clock (snippets/tl-dates), small, beside the count, so the deadline is on screen while she builds. To Sun 6 Dec 23:59 UK in the weekend, to Wed 16 Dec 23:59 UK after. {%- endcomment -%}
+        {%- render 'tl-countdown', variant: 'tray' -%}
       </div>
       <div class="tl-sb__slots" data-tl-sb-slots></div>
       <div class="tl-sb__track" aria-hidden="true">
