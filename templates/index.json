@@ -9,57 +9,6 @@
  */
 {
   "sections": {
-    "home_h1": {
-      "type": "tl-home-h1",
-      "settings": {
-        "heading": "Wine from Macedonia and the Rhône, delivered in Great Britain"
-      }
-    },
-    "early_bird_band": {
-      "type": "tl-early-bird-band",
-      "settings": {
-        "heading_tag": "h2",
-        "kicker": "Black Friday",
-        "heading": "Shop it",
-        "heading_em": "first.",
-        "text": "Join our Black Friday list and get first pick, a week before everyone else.",
-        "button_label": "Get first pick",
-        "page_handle": "early-bird",
-        "band_image": "shopify://shop_images/IMG_3515.jpg"
-      }
-    },
-    "bf_band": {
-      "type": "tl-bf-band",
-      "settings": {
-        "timed": true,
-        "page_handle": "black-friday",
-        "heading_tag": "h2",
-        "hide_key": "hero",
-        "show_picture": true,
-        "image_alt": "Black Friday. A bottle of Barovo Red on a deep red background.",
-        "heading": "Black Friday at Tikveš London.",
-        "line_1": "15% off every bottle, case and set.",
-        "line_2": "Until the end of Thursday 3 December.",
-        "after_text": "",
-        "button_label": "Shop Black Friday",
-        "button_link": "/pages/black-friday",
-        "jump_label": "Jump to a part of the range"
-      }
-    },
-    "mix_band": {
-      "type": "tl-mix-band",
-      "settings": {
-        "collection_handle": "the-christmas-mix",
-        "hide_key": "hero",
-        "image": "shopify://shop_images/IMG_3066.jpg",
-        "image_alt": "A Christmas toast by the fire, glasses of red wine raised over the roast.",
-        "heading": "The Christmas Mix.",
-        "line_opener": "Any six or more wines, 15% off until Sunday.",
-        "line": "Buy 2 for 5% off. Buy 4 or more for 10% off.",
-        "button_label": "Build your Christmas Mix",
-        "button_link": "/collections/the-christmas-mix"
-      }
-    },
     "tk_design": {
       "type": "tikves-home-design",
       "settings": {
@@ -82,6 +31,45 @@
         "keys_all": "hero,ladder,best,education,region_image,singles,producer_text,mw_voices,trust,newsletter,tk_chips,tk_kumova,tile_precision,tile_checked,tile_start,video_band"
       }
     },
+    "home_h1": {
+      "type": "tl-home-h1",
+      "settings": {
+        "heading": "Wine from Macedonia and the Rhône, delivered in Great Britain"
+      }
+    },
+    "bf_band": {
+      "type": "tl-bf-band",
+      "settings": {
+        "timed": true,
+        "page_handle": "black-friday",
+        "hide_key": "hero",
+        "heading_tag": "h2",
+        "show_picture": true,
+        "image_alt": "Black Friday. A bottle of Barovo Red on a deep red background.",
+        "heading": "Black Friday at Tikveš London.",
+        "line_1": "15% off every bottle, case and set.",
+        "line_2": "Until the end of Thursday 3 December.",
+        "before_text": "Starts at midnight on Friday 27 November.",
+        "after_text": "",
+        "button_label": "Shop Black Friday",
+        "button_link": "/pages/black-friday",
+        "jump_label": "Jump to a part of the range"
+      }
+    },
+    "mix_band": {
+      "type": "tl-mix-band",
+      "settings": {
+        "collection_handle": "the-christmas-mix",
+        "hide_key": "hero",
+        "image": "shopify://shop_images/IMG_3066.jpg",
+        "image_alt": "A Christmas toast by the fire, glasses of red wine raised over the roast.",
+        "heading": "The Christmas Mix.",
+        "line_opener": "Any six or more wines, 15% off until Sunday.",
+        "line": "Buy 2 for 5% off. Buy 4 or more for 10% off.",
+        "button_label": "Build your Christmas Mix",
+        "button_link": "/collections/the-christmas-mix"
+      }
+    },
     "hero": {
       "type": "tikves-hero",
       "settings": {
@@ -100,12 +88,12 @@
         "stack_mobile": true,
         "valign": "flex-end",
         "button_label": "Shop Barovo",
-        "proof_quote": "One of my absolute favourites is Barovo red.",
-        "proof_name": "Dr Caroline Gilby MW",
-        "proof_medal": "Barovo Red 2021. Gold, Mundus Vini Spring Tasting 2025.",
         "button_link": "shopify://products/barovo-red",
         "button_style": "solid",
         "button_size": "large",
+        "proof_quote": "One of my absolute favourites is Barovo red.",
+        "proof_name": "Dr Caroline Gilby MW",
+        "proof_medal": "Barovo Red 2021. Gold, Mundus Vini Spring Tasting 2025.",
         "text_width_mobile": 58,
         "text_width_desktop": 380,
         "title_size_mobile": 22,
@@ -118,12 +106,26 @@
         "scrim": 50
       }
     },
+    "early_bird_band": {
+      "type": "tl-early-bird-band",
+      "settings": {
+        "heading_tag": "h2",
+        "kicker": "Black Friday",
+        "heading": "Shop it",
+        "heading_em": "first.",
+        "text": "Join our Black Friday list and get first pick, a week before everyone else.",
+        "button_label": "Get first pick",
+        "button_link": "",
+        "page_handle": "early-bird",
+        "band_image": "shopify://shop_images/IMG_3515.jpg"
+      }
+    },
     "best": {
       "type": "tikves-singles",
       "settings": {
         "title": "Best Sellers",
         "heading_size": "h3",
-        "intro": "The five bottles people buy most.",
+        "intro": "The bottles people buy most.",
         "collection": "best-sellers",
         "limit": 5,
         "per_row": 5,
@@ -209,10 +211,6 @@
         "link_url": "shopify://pages/find-your-wine"
       }
     },
-    "tk_reviews": {
-      "type": "tikves-reviews-row",
-      "settings": {}
-    },
     "mw_voices": {
       "type": "tikves-voices",
       "blocks": {
@@ -249,8 +247,24 @@
         "color_text": "#1f2328"
       }
     },
+    "tk_reviews": {
+      "type": "tikves-reviews-row",
+      "custom_css": [
+        ".jdgm-carousel-item__product {display: none;}",
+        ".index-section {margin-top: 40px; margin-bottom: 40px;}",
+        ".jdgm-carousel-wrapper {padding-top: 0; padding-bottom: 0;}",
+        ".jdgm-carousel {margin-bottom: 0;}",
+        ".jdgm-carousel__item-container,.jdgm-carousel__item-wrapper,.jdgm-carousel-item {height: auto !important; min-height: 0 !important;}",
+        ".jdgm-carousel-title {font-weight: 700; letter-spacing: 0.01em; font-size: clamp(26px, 22px + 1vw, 32px);}"
+      ],
+      "settings": {
+        "heading": "What Our Customers Say",
+        "min_reviews": 5
+      }
+    },
     "text_and_image_rKq3Y4": {
       "type": "text-and-image",
+      "disabled": true,
       "name": "t:sections.text-and-image.presets.image_with_text.name",
       "settings": {
         "image": "shopify://shop_images/kumova-dessert-overhead-2000x3000.jpg",
@@ -306,6 +320,9 @@
         "button_link": "shopify://collections/all-wines",
         "button_style": "solid",
         "button_size": "medium",
+        "proof_quote": "",
+        "proof_name": "",
+        "proof_medal": "",
         "text_width_mobile": 66,
         "text_width_desktop": 380,
         "title_size_mobile": 22,
