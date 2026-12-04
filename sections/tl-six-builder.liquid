@@ -328,6 +328,21 @@
   @media (min-width:769px){
     .tl-sb__track{margin:26px 18px 44px}
   }
+  /* THE FIRST SCREEN SELLS, 4 Dec 2026, his word on a phone screenshot: "i
+     find this section not very converting". Under the hero and the clock
+     the phone showed a picture of a glass and nothing to tap: no price, no
+     button, no wine. On the phone the six now leads with its total and its
+     button, straight under the clock, and the six lines follow. The button
+     is the solid dark one again, full width, because it is the first thing
+     she can tap. The picture over the six is off on the phone only; it had
+     gone in the same day on his word, and it stays on desktop. No word,
+     price or logic changes. */
+  @media (max-width:768px){
+    .tl-sb .tl-sb__six{margin-top:18px}
+    .tl-sb .tl-sb__six-pic{display:none}
+    .tl-sb .tl-sb__six-money{order:-2;margin-top:0;padding-top:0;border-top:0}
+    .tl-sb .tl-sb__six-btn{order:-1;align-self:stretch;width:100%;min-height:50px;margin:14px 0 8px;background:#1f2328!important;color:#fff!important;border-color:#1f2328!important}
+  }
   .tl-sb__price s,.tl-sb__total s{font-weight:400;text-decoration:line-through;text-decoration-thickness:1px}
   .tl-sb__price s{margin-left:6px;color:#5c5a57}
   .tl-sb__total s{margin-left:6px;color:rgba(255,255,255,.72)}
