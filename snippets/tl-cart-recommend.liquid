@@ -196,6 +196,16 @@
   });
   document.addEventListener('ajaxProduct:added', refresh);
   document.addEventListener('cart:build', refresh);
+  // When the site clock drops tl-mix-live at mixEnd with the page open, the
+  // list comes back without waiting for a cart change.
+  var wasMix = document.documentElement.classList.contains('tl-mix-live');
+  if (window.MutationObserver) {
+    new MutationObserver(function () {
+      var isMix = document.documentElement.classList.contains('tl-mix-live');
+      if (wasMix && !isMix) refresh();
+      wasMix = isMix;
+    }).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+  }
   refresh();
 })();
 </script>
