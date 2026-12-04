@@ -14,12 +14,13 @@
 
   WHAT IT IS: colour only. No word, price, picture or layout changes.
   · Pine green 1F3D2E where the site's charcoal sat as a background: the
-    top bar, the footer, the countdown tiles, and the small dark buttons
+    top bar, the countdown tiles, and the small dark buttons
     and marks of our own blocks.
   · The shop's own button red stays where it is (Add to cart) and is added
     to the homepage Mix band's button.
-  · Gold C8A45C as a hairline only: under the top bar, over the footer,
-    round the Mix box. And a small gold star each side of the top bar line.
+  · Gold C8A45C as a hairline only: under the top bar and round the Mix
+    box. And a small gold star each side of the top bar line.
+  The footer keeps its own cream. His word, 4 Dec: "the footer keep cream".
   Not here: snow, animation, a new picture, a new font. The burgundy he
   turned down on 4 Dec is not used.
 {%- endcomment -%}
@@ -36,9 +37,6 @@
     --tlx-gold: #C8A45C;
     --colorAnnouncement: #1F3D2E;
     --colorAnnouncementText: #F5EFE7;
-    --colorFooter: #1F3D2E;
-    --colorFooterText: #F5EFE7;
-    --colorFooterTextAlpha01: rgba(245, 239, 231, .1);
   }
   /* The top bar. */
   html.tl-xmas-look .announcement-bar { background: var(--tlx-pine); color: var(--tlx-cream); border-bottom: 1px solid var(--tlx-gold); }
@@ -47,19 +45,6 @@
   html.tl-xmas-look .announcement-bar .announcement-link-text { color: var(--tlx-cream); }
   html.tl-xmas-look .announcement-bar .announcement-text::before { content: "\2726\00a0\00a0"; color: var(--tlx-gold); }
   html.tl-xmas-look .announcement-bar .announcement-text::after { content: "\00a0\00a0\2726"; color: var(--tlx-gold); }
-  /* The footer. */
-  html.tl-xmas-look .site-footer { background: var(--tlx-pine); color: var(--tlx-cream); border-top: 1px solid var(--tlx-gold); }
-  html.tl-xmas-look .site-footer a,
-  html.tl-xmas-look .site-footer p,
-  html.tl-xmas-look .site-footer h2,
-  html.tl-xmas-look .site-footer .h4,
-  html.tl-xmas-look .site-footer label,
-  html.tl-xmas-look .site-footer button,
-  html.tl-xmas-look .site-footer .collapsible-trigger { color: var(--tlx-cream); }
-  html.tl-xmas-look .site-footer svg { color: var(--tlx-cream); }
-  html.tl-xmas-look .site-footer hr { border-color: rgba(245, 239, 231, .25); }
-  html.tl-xmas-look .site-footer input[type="email"] { background: transparent; color: var(--tlx-cream); border-color: rgba(245, 239, 231, .6); }
-  html.tl-xmas-look .site-footer input[type="email"]::placeholder { color: rgba(245, 239, 231, .7); }
   /* The countdown tiles, wherever the clock shows. */
   html.tl-xmas-look .tl-cd__u { background: var(--tlx-pine); color: var(--tlx-cream); }
   html.tl-xmas-look .tl-cd--strip { background: var(--tlx-pine); }
