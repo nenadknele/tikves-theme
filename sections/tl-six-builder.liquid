@@ -99,7 +99,7 @@
   /* Hero tier boxes. The list lives in the countdown section's text on this
      template; this section is only on this page, so the style rides here. */
   .countdown__richtext ul{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:18px auto 6px;padding:0;max-width:520px}
-  .countdown__richtext ul li{display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0;padding:10px 4px 9px;border:1.5px solid #fff;border-radius:2px;background:rgba(20,12,8,.45);text-align:center;font-size:10px;line-height:1.2;letter-spacing:.14em;text-transform:uppercase;font-weight:600}
+  .countdown__richtext ul li{display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0;padding:10px 4px 9px;border:1px solid rgba(255,255,255,.85);border-radius:3px;background:rgba(20,12,8,.62);text-align:center;font-size:10px;line-height:1.2;letter-spacing:.14em;text-transform:uppercase;font-weight:600}
   .countdown__richtext ul li::before{content:none}
   .countdown__richtext ul li strong{display:block;font-size:30px;line-height:1;letter-spacing:0;text-transform:none;margin:5px 0 4px;font-weight:700}
   .countdown__richtext p:empty{display:none}
@@ -113,14 +113,18 @@
   html:not(.tl-mix-live) .countdown__display{display:none!important}
   html.tl-mix-opener .countdown__display{display:none!important}
   html:not(.tl-mix-opener) .countdown__richtext ul li:has(> em){display:none}
-  .countdown__richtext ul li em{display:block;font-style:normal;font-size:9px;letter-spacing:.16em;margin:0 0 4px;padding:2px 6px;background:#fff;color:#4A0D18;border-radius:2px}
-  .countdown__richtext ul li:has(> em){background:rgba(74,13,24,.8)}
+  /* 4 Dec 2026, his "more clean": the kicker sits as a tab on the box's top
+     edge, so the four boxes carry the same three lines at the same height. */
+  .countdown__richtext ul li{position:relative}
+  .countdown__richtext ul li em{position:absolute;top:0;left:50%;transform:translate(-50%,-50%);white-space:nowrap;font-style:normal;font-size:9px;line-height:1;letter-spacing:.14em;margin:0;padding:4px 7px;background:#fff;color:#4A0D18;border-radius:2px}
+  .countdown__richtext ul li:has(> em){background:rgba(74,13,24,.88);border-color:#fff}
+  html.tl-mix-opener .countdown-layout--hero .countdown__richtext ul{margin-top:18px}
   html.tl-mix-opener .countdown__richtext ul{grid-template-columns:repeat(4,1fr);max-width:600px}
   @media (max-width:768px){
     html.tl-mix-opener .countdown__richtext ul{gap:6px}
     html.tl-mix-opener .countdown__richtext ul li{font-size:9px;letter-spacing:.1em;padding:8px 2px 7px}
     html.tl-mix-opener .countdown__richtext ul li strong{font-size:24px}
-    html.tl-mix-opener .countdown__richtext ul li em{font-size:8px;letter-spacing:.08em;padding:2px 4px}
+    html.tl-mix-opener .countdown__richtext ul li em{font-size:8px;letter-spacing:.08em;padding:3px 5px}
   }
   /* Four marks in the weekend: the labels shorten to 2, 4+, 6+ and £100+
      so 6+ and £100+ don't meet, on the phone and in the desktop tray. */
@@ -131,18 +135,24 @@
   }
 
   /* Start with our six, 1 Dec 2026. */
-  .tl-sb__six{text-align:center;margin:18px auto 4px;max-width:720px}
-  .tl-sb__six-btn{min-height:44px;padding:12px 26px;background:transparent!important;color:#1f2328!important;border:1.5px solid #1f2328!important;letter-spacing:.1em}
-  .tl-sb__six-btn:hover{background:#1f2328!important;color:#fff!important}
+  .tl-sb__six{display:flex;flex-direction:column;text-align:center;margin:18px auto 6px;max-width:720px;padding:6px 16px 16px;background:rgba(255,255,255,.6);border:1px solid rgba(0,0,0,.1);border-radius:6px}
+  .tl-sb__six-btn{order:3;width:100%;min-height:46px;margin-top:14px;padding:12px 20px;background:#1f2328!important;color:#fff!important;border:1.5px solid #1f2328!important;letter-spacing:.1em}
+  .tl-sb__six-btn:hover{background:#000!important;border-color:#000!important}
   .tl-sb__six-btn:focus-visible{outline:2px solid #1f2328;outline-offset:3px}
-  .tl-sb__six-lines{list-style:none;margin:12px auto 0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:4px 18px;font-size:13px;line-height:1.4;text-align:left}
-  .tl-sb__six-lines li{margin:0}
-  .tl-sb__six-money{margin:12px 0 0;font-size:15px;line-height:1.45}
+  .tl-sb__six-lines{order:1;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr;font-size:14px;line-height:1.4;text-align:left}
+  .tl-sb__six-lines li{margin:0;padding:9px 0;border-bottom:1px solid rgba(0,0,0,.08)}
+  .tl-sb__six-lines li b{font-weight:700;margin-right:6px}
+  .tl-sb__six-lines li span{opacity:.72}
+  .tl-sb__six-money{order:2;margin:14px 0 0;line-height:1.35}
+  .tl-sb__six-total{display:block;font-size:17px}
+  .tl-sb__six-total strong{font-size:22px;font-weight:700}
+  .tl-sb__six-fine{display:block;margin-top:4px;font-size:12.5px;opacity:.72}
   html.tl-mix-opener .tl-sb__six-money--after{display:none!important}
   .tl-sb__sr{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
   @media (min-width:769px){
-    .tl-sb__six{margin-top:28px}
-    .tl-sb__six-lines{grid-template-columns:repeat(3,1fr);font-size:14px}
+    .tl-sb__six{margin-top:28px;padding:10px 24px 22px}
+    .tl-sb__six-lines{grid-template-columns:repeat(2,1fr);column-gap:28px;font-size:15px}
+    .tl-sb__six-btn{width:auto;align-self:center;min-width:280px}
   }
   @media (min-width:769px){
     .countdown__richtext ul{gap:14px;max-width:600px}
@@ -232,7 +242,16 @@
       {%- assign six_save15 = six_save15 | plus: six_off15 -%}
       {%- assign six_save10 = six_save10 | plus: six_off10 -%}
       {%- assign six_line = six_lines[forloop.index0] | strip -%}
-      {%- if six_line != blank -%}<li>{{ six_line }}</li>{%- endif -%}
+      {%- if six_line != blank -%}
+        {%- assign six_bits = six_line | split: '. ' -%}
+        {%- if six_bits.size > 1 -%}
+          {%- assign six_name = six_bits | first -%}
+          {%- assign six_cut = six_name | append: '. ' -%}
+          <li><b>{{ six_name }}</b><span>{{ six_line | remove_first: six_cut }}</span></li>
+        {%- else -%}
+          <li>{{ six_line }}</li>
+        {%- endif -%}
+      {%- endif -%}
     {%- endif -%}
   {%- endfor -%}
 {%- endcapture -%}
@@ -255,8 +274,8 @@
       {%- if six_n == 6 -%}
         {%- assign six_now15 = six_full | minus: six_save15 -%}
         {%- assign six_now10 = six_full | minus: six_save10 -%}
-        <p class="tl-sb__six-money tl-mix-timed tl-mix-opener-only">Six bottles <strong>{{ six_now15 | money }}</strong> this weekend, about {{ six_now15 | divided_by: 6.0 | round | money }} a bottle. You save {{ six_save15 | money }}.{% if six_now15 >= 10000 %} Free delivery.{% endif %} No code needed.</p>
-        <p class="tl-sb__six-money tl-sb__six-money--after tl-mix-timed">Six bottles <strong>{{ six_now10 | money }}</strong>, about {{ six_now10 | divided_by: 6.0 | round | money }} a bottle. You save {{ six_save10 | money }}.{% if six_now10 >= 10000 %} Free delivery.{% endif %} No code needed.</p>
+        <p class="tl-sb__six-money tl-mix-timed tl-mix-opener-only"><span class="tl-sb__six-total">Six bottles <strong>{{ six_now15 | money }}</strong> this weekend</span><span class="tl-sb__six-fine">About {{ six_now15 | divided_by: 6.0 | round | money }} a bottle · You save {{ six_save15 | money }}{% if six_now15 >= 10000 %} · Free delivery{% endif %} · No code needed</span></p>
+        <p class="tl-sb__six-money tl-sb__six-money--after tl-mix-timed"><span class="tl-sb__six-total">Six bottles <strong>{{ six_now10 | money }}</strong></span><span class="tl-sb__six-fine">About {{ six_now10 | divided_by: 6.0 | round | money }} a bottle · You save {{ six_save10 | money }}{% if six_now10 >= 10000 %} · Free delivery{% endif %} · No code needed</span></p>
       {%- endif -%}
       <p class="tl-sb__sr" aria-live="polite" data-tl-sb-said></p>
     </div>
