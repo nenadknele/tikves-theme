@@ -211,6 +211,42 @@
     .tl-sb__slot.is-full{border-style:solid;opacity:1}
     .tl-sb__row{flex-direction:column;align-items:stretch}
   }
+  /* PREMIUM PASS, 4 Dec 2026, his word on a phone screenshot: "we have to
+     make this to look premium". Design north star: restraint. The coupon
+     boxes, the clock tiles and the card frame go. The steps become one quiet
+     row between two hairlines, numerals in the heading serif. The clock
+     becomes one slim line. The six sit on the page, not in a box.
+     Colour and layout only: no words, prices or logic change. */
+  .countdown-layout--hero .countdown__content{padding:46px 20px 30px!important}
+  html .countdown-layout--hero .countdown__richtext ul{display:flex;justify-content:center;gap:0;max-width:560px;margin:28px auto 4px;padding:14px 0 12px;border-top:1px solid rgba(255,255,255,.38);border-bottom:1px solid rgba(255,255,255,.38)}
+  html .countdown-layout--hero .countdown__richtext ul li{flex:1 1 0;padding:0 4px;border:0;border-left:1px solid rgba(255,255,255,.28);border-radius:0;background:none;color:#fff;font-size:9px;letter-spacing:.18em;font-weight:500}
+  html .countdown-layout--hero .countdown__richtext ul li:first-child{border-left:0}
+  html .countdown-layout--hero .countdown__richtext ul li strong{font-family:var(--typeHeaderPrimary),var(--typeHeaderFallback);font-weight:400;font-size:30px;margin:7px 0 6px}
+  html .countdown-layout--hero .countdown__richtext ul li:has(> em){background:none;border-color:transparent;color:#fff}
+  html .countdown-layout--hero .countdown__richtext ul li em{top:-14px;padding:4px 9px;background:#F5EFE7;color:#1F2328;border-radius:999px;font-size:8px;letter-spacing:.16em}
+  .tl-cd.tl-cd--strip{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;gap:4px 14px;padding:12px 16px 11px;background:#1F2328;color:#F5EFE7}
+  .tl-cd.tl-cd--strip p.tl-cd__label{margin:0;font-size:10px;letter-spacing:.2em;font-weight:500;opacity:.82}
+  .tl-cd.tl-cd--strip .tl-cd__clock{gap:10px}
+  .tl-cd.tl-cd--strip .tl-cd__u{flex-direction:row;align-items:baseline;gap:4px;min-width:0;padding:0;background:none;color:inherit}
+  .tl-cd.tl-cd--strip .tl-cd__u b{font-size:15px;font-weight:600}
+  .tl-cd.tl-cd--strip .tl-cd__u i{margin:0;font-size:9px;opacity:.7}
+  .tl-sb .tl-sb__six{margin-top:26px;padding:0;background:none;border:0;border-radius:0;overflow:visible}
+  .tl-sb .tl-sb__six-pic{margin:0 0 6px}
+  .tl-sb .tl-sb__six-pic img{border-radius:2px}
+  .tl-sb .tl-sb__six-lines li{padding:11px 0;border-bottom-color:rgba(0,0,0,.1)}
+  .tl-sb .tl-sb__six-lines li b{font-family:var(--typeHeaderPrimary),var(--typeHeaderFallback);font-weight:400;font-size:16px;margin-right:8px}
+  .tl-sb .tl-sb__six-money{margin-top:18px;padding-top:16px;border-top:1px solid #1F2328}
+  .tl-sb .tl-sb__six-total strong{font-family:var(--typeHeaderPrimary),var(--typeHeaderFallback);font-weight:400;font-size:26px}
+  .tl-sb .tl-sb__six-btn{margin-top:16px;min-height:50px;font-size:12px;letter-spacing:.18em}
+  @media (min-width:769px){
+    .countdown-layout--hero .countdown__content{padding:72px 24px 52px!important}
+    html .countdown-layout--hero .countdown__richtext ul{max-width:680px;padding:18px 0 16px}
+    html .countdown-layout--hero .countdown__richtext ul li{font-size:11px}
+    html .countdown-layout--hero .countdown__richtext ul li strong{font-size:42px}
+    html .countdown-layout--hero .countdown__richtext ul li em{top:-18px;font-size:9px}
+    .tl-sb .tl-sb__six{padding:0}
+    .tl-sb .tl-sb__six-pic{margin:0 0 10px}
+  }
 </style>
 
 {%- comment -%} Count the kinds so a tab only shows when it has wines. {%- endcomment -%}
