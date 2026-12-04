@@ -26,6 +26,10 @@
  * the reds, because reds carried Black Friday. Four reds and two whites.
  * At the shop prices read that morning the six comes to just over the free
  * delivery line after the weekend discount. If a price moves, check it.
+ *
+ * 4 Dec 2026, midday, his "more clean" and "maybe another image": the hero
+ * picture is the candlelit Christmas table with the tree behind, a darker and
+ * quieter ground for the boxes than the fireplace toast.
  */
 
 {
@@ -64,8 +68,8 @@
         "full_width": true,
         "text_color": "#ffffff",
         "background_color": "#2b1a14",
-        "background_image": "shopify://shop_images/IMG_3066.jpg",
-        "mobile_image": "shopify://shop_images/IMG_3066.jpg",
+        "background_image": "shopify://shop_images/bf26-christmas-dinner-table.jpg",
+        "mobile_image": "shopify://shop_images/bf26-christmas-dinner-table.jpg",
         "overlay_color": "#000000",
         "overlay_opacity": 34
       }
