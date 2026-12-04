@@ -1,83 +1,205 @@
 {% comment %}
-  THE CHRISTMAS MIX · CART LINE · 1 Dec 2026 (was the Christmas Six, REF v3).
-  Rendered in the cart drawer and on the cart page. One line, Julian's word
-  owed before merge:
-  "Christmas Mix. The discount comes off in your basket. Free delivery is on
-  £100 or more after the discount."
-  The second sentence matters: free delivery reads the total after the
-  discount, so a six that comes to between £100 and about £117 at full price
-  drops under £100 at 15% off and pays delivery. The basket must never
-  promise free delivery it will not give.
+  THE CHRISTMAS MIX · IN THE CART · 4 Dec 2026 (was the cart line of 1 Dec)
+  Reworked after the read of the live Overtone and Boom pages, 4 Dec: the
+  offer's progress lives in the cart, where she decides how many to take.
+  The wine page carries one offer line (snippets/tl-mix-pdp), the deadline is
+  in the top bar only (snippets/tl-urgency). No date and no clock here.
 
-  ON THE SITE CLOCK: the line carries tl-mix-timed and shows only while
-  html.tl-mix-live is set (snippets/tl-dates, Fri 4 Dec 00:00 to Wed 16 Dec
-  23:59 UK). Nobody switches it on. The old setting "The Christmas Mix is
-  running" is gone; the one off switch is "Stop the Christmas Mix on the
-  site" (settings.tl_mix_off), which stops the clock class itself.
+  RENDERED IN PARTS, in the cart drawer and on the cart page:
+    part: 'bar'  the Mix bar, its marks and one status line. Top of the
+                 drawer, under the free delivery block. The script lives here.
+    part: 'row'  "Add to your Mix": up to three other Mix wines, under the
+                 bottles, each with a one-tap Add.
+  While the Mix runs, the row stands in for "Recommended for you"
+  (snippets/tl-cart-recommend), so the cart carries one row, not two.
 
-  WHEN IT SHOWS: only once the basket holds at least one bottle that counts,
-  products with custom.christmas_six = true. That field must match the
-  discounts' scope collection. Change one, change the other in the same pass.
+  ON THE SITE CLOCK: both parts carry tl-mix-timed and show only while
+  html.tl-mix-live is set (snippets/tl-dates). The mark at 6 carries
+  tl-mix-opener-only. The one off switch is settings.tl_mix_off.
 
-  WHY JAVASCRIPT: theme.js does not re-render this snippet when the cart
-  changes, so the count is re-read from /cart.js, the same pattern as
-  tl-delivery-summary. No step progress is said here: the words for it were
-  not ruled for the opening weekend. The Mix page bar says the steps.
+  THE COUNT: snippets/tl-mix-count, the one way of counting. Single bottles
+  with custom.christmas_six = true, the same 15 wines as the discounts' scope
+  collection (offer-scope-any-six, read live 4 Dec 2026). Cases, sets,
+  spirits and the gift card never carry the field, so they never count.
+  The step rule, TL.mixStep, is the Mix page bar's.
+
+  NO EXTRA CALL ON LOAD: the first state is drawn from the basket Shopify
+  renders into the page. /cart.js is read only after the basket changes
+  (cart:updated, ajaxProduct:added, cart:build). The bar's height is held in
+  CSS, so nothing below it moves when the line is filled.
+
+  WORDS, approved by Julian on 4 Dec 2026, word for word. The sentence
+  "Free delivery is on £100 or more after the discount." is the delivery line
+  of 1 Dec, kept word for word: delivery words are not ours to change.
 {% endcomment %}
-{%- comment -%} 4 Dec 2026: the list of bottles that count and the count itself moved to snippets/tl-mix-count, so the wine page box asks the same question the cart does. After every read the count is also handed on (TL.mixState and the event tl:mix), so the wine page box needs no cart read of its own. {%- endcomment -%}
-{%- render 'tl-mix-count' -%}
-<div class="tl-six tl-mix-timed" data-tl-six hidden>
-  <p class="tl-six__line"><strong>Christmas Mix.</strong> The discount comes off in your basket. Free delivery is on £100 or more after the discount.</p>
-  {%- comment -%} 4 Dec 2026, his "fix the website": the next step, said in the cart. How many more bottles reach the next discount. Counts Mix bottles only. The weekend step shows only while html.tl-mix-opener is set. {%- endcomment -%}
-  <p class="tl-six__next" data-tl-six-next hidden></p>
-  {%- render 'tl-countdown', variant: 'line' -%}
-</div>
-<style>
-  .tl-six{border-top:1px solid #B9AC9B;margin-top:14px;padding-top:12px;font-size:13px;line-height:1.5}
-  .tl-six[hidden]{display:none}
-  .tl-six p{margin:0}
-  .tl-six p.tl-six__next{margin-top:4px;font-weight:600}
-  .tl-six__next[hidden]{display:none}
-</style>
-<script>
-(function () {
-  if (!document.documentElement.classList.contains('tl-mix-live')) return;
-  var roots = document.querySelectorAll('[data-tl-six]:not([data-tl-six-done])');
-  if (!roots.length) return;
-  roots.forEach(function (r) { r.setAttribute('data-tl-six-done', ''); });
-  function render(root, cart) {
-    var n = (window.TL && TL.mixCount) ? TL.mixCount(cart) : 0;
-    root.hidden = n === 0;
-    var next = root.querySelector('[data-tl-six-next]');
-    if (next) {
-      var opener = document.documentElement.classList.contains('tl-mix-opener');
-      var words = '';
-      function more(k) { return 'Add ' + k + ' more ' + (k === 1 ? 'bottle' : 'bottles'); }
-      if (n === 1) words = more(1) + ' for 5% off.';
-      else if (n === 2 || n === 3) words = more(4 - n) + ' for 10% off.';
-      else if (opener && (n === 4 || n === 5)) words = more(6 - n) + ' for 15% off, until Sunday night.';
-      next.textContent = words;
-      next.hidden = !words;
+{%- liquid
+  assign mxc_part = part | default: 'bar'
+  assign mxc_on = true
+  if settings.tl_mix_off
+    assign mxc_on = false
+  endif
+-%}
+{%- if mxc_on -%}
+{%- case mxc_part -%}
+
+{%- when 'row' -%}
+  <div class="tl-mixrow tl-mix-timed" data-tl-mixrow hidden>
+    <p class="tl-mixrow__head">Add to your Mix</p>
+    <div class="tl-mixrow__list">
+      {%- for p in collections['the-christmas-mix'].products -%}
+        {%- unless p.available and p.featured_image != blank and p.metafields.custom.christmas_six.value == true -%}{%- continue -%}{%- endunless -%}
+        {%- assign v = p.selected_or_first_available_variant -%}
+        {%- assign alt = p.featured_image.alt | default: p.title -%}
+        <div class="tl-mixrow__item" data-tl-mixrow-item data-pid="{{ p.id }}" hidden>
+          <a class="tl-mixrow__img" href="{{ p.url }}" tabindex="-1">
+            {{- p.featured_image | image_url: width: 120 | image_tag: width: 56, height: 56, loading: 'lazy', widths: '56,112', sizes: '56px', alt: alt -}}
+          </a>
+          <a class="tl-mixrow__info" href="{{ p.url }}">
+            <span class="tl-mixrow__name">{{ p.title }}</span>
+            <span class="tl-mixrow__price">{{ v.price | money }}</span>
+          </a>
+          <button type="button" class="tl-mixrow__add" data-tl-mixrow-add data-vid="{{ v.id }}" aria-label="Add {{ p.title | escape }}">Add</button>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+  <script>window.tlMixCart && tlMixCart.paint();</script>
+
+{%- else -%}
+  {%- render 'tl-mix-count' -%}
+  {%- capture mxc_cart -%}{"items":[{%- for i in cart.items -%}{"product_id":{{ i.product_id }},"quantity":{{ i.quantity }}}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}]}{%- endcapture -%}
+  <div class="tl-mixcart tl-mix-timed" data-tl-mixcart data-cart="{{ mxc_cart | escape }}">
+    <div class="tl-mixcart__track" aria-hidden="true">
+      <i data-tl-mixcart-fill></i>
+      <div class="tl-mixcart__mark" data-at="2"><b>5%</b><span>2</span></div>
+      <div class="tl-mixcart__mark" data-at="4"><b>10%</b><span>4+</span></div>
+      <div class="tl-mixcart__mark tl-mix-opener-only" data-at="6"><b>15%</b><span>6+</span></div>
+    </div>
+    <p class="tl-mixcart__line" role="status" aria-live="polite" data-tl-mixcart-line></p>
+    <p class="tl-mixcart__note">Free delivery is on £100 or more after the discount.</p>
+  </div>
+  <style>
+    /* The Mix page bar (sections/tl-six-builder), smaller: pine track fill and lit marks. */
+    .tl-mixcart{border-top:1px solid #B9AC9B;margin-top:14px;padding-top:12px;font-size:13px;line-height:1.45;color:#1F2328}
+    .tl-mixcart p{margin:0}
+    .tl-mixcart__track{position:relative;height:5px;margin:12px 13px 26px 0;background:rgba(0,0,0,.1);border-radius:5px}
+    .tl-mixcart__track i{position:absolute;left:0;top:0;bottom:0;width:0;background:#1F3D2E;border-radius:5px;transition:width .25s}
+    .tl-mixcart__mark{position:absolute;top:50%;transform:translate(-50%,-50%);text-align:center}
+    .tl-mixcart__mark[data-at="2"]{left:50%}
+    .tl-mixcart__mark[data-at="4"],.tl-mixcart__mark[data-at="6"]{left:100%}
+    html.tl-mix-opener .tl-mixcart__mark[data-at="2"]{left:33.33%}
+    html.tl-mix-opener .tl-mixcart__mark[data-at="4"]{left:66.67%}
+    .tl-mixcart__mark b{display:flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:#efe6dc;border:1px solid rgba(0,0,0,.15);font-size:9px;font-weight:700}
+    .tl-mixcart__mark span{position:absolute;top:29px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:10px;opacity:.75}
+    .tl-mixcart__mark.is-on b{background:#1F3D2E;border-color:#1F3D2E;color:#fff}
+    /* Height held before the script fills the line, so nothing below moves. */
+    .tl-mixcart p.tl-mixcart__line{min-height:19px;font-weight:600}
+    .tl-mixcart p.tl-mixcart__note{margin-top:2px;font-size:12px;opacity:.8}
+    .tl-mixrow{border-top:1px solid #B9AC9B;margin-top:18px;padding-top:16px}
+    .tl-mixrow[hidden],.tl-mixrow__item[hidden]{display:none}
+    .tl-mixrow p.tl-mixrow__head{margin:0 0 12px;font-size:12px;letter-spacing:.16em;text-transform:uppercase}
+    .tl-mixrow__item{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid rgba(0,0,0,.08)}
+    .tl-mixrow__item:last-child{border-bottom:0}
+    .tl-mixrow__img{flex:0 0 64px;width:64px;height:64px;background:#EAE3D9;display:flex;align-items:center;justify-content:center}
+    .tl-mixrow__img img{width:56px;height:56px;object-fit:contain;display:block}
+    .tl-mixrow__info{flex:1 1 auto;min-width:0;text-decoration:none;color:inherit}
+    .tl-mixrow__name{display:block;font-size:14px;line-height:1.3}
+    .tl-mixrow__price{display:block;font-size:13px;margin-top:2px}
+    .tl-mixrow__add{flex:0 0 auto;min-width:84px;min-height:40px;padding:9px 18px;border:0;border-radius:999px;background:#1F2328;color:#fff;font:inherit;font-size:13px;font-weight:500;cursor:pointer}
+    .tl-mixrow__add[aria-disabled="true"]{opacity:.6;cursor:default}
+    .tl-mixrow__add:focus-visible,.tl-mixrow a:focus-visible{outline:2px solid #A64029;outline-offset:2px}
+  </style>
+  <script>
+  (function () {
+    if (window.tlMixCart || !window.TL || !TL.mixCount) return;
+    var html = document.documentElement;
+    var first = document.querySelector('[data-tl-mixcart]');
+    var cart = { items: [] };
+    try { cart = JSON.parse(first.getAttribute('data-cart')) || cart; } catch (e) {}
+    var held = {};   // product ids added from the row since the drawer last opened
+    function live() { return html.classList.contains('tl-mix-live'); }
+    function opener() { return live() && html.classList.contains('tl-mix-opener'); }
+    function put(el, t) { if (el && el.textContent !== t) el.textContent = t; }
+    function words(n) {
+      var op = opener();
+      if (n === 0) return 'Add 2 wines for 5% off.';
+      if (n === 1) return 'Add 1 more for 5% off.';
+      if (n < 4) return '5% off. Add ' + (4 - n) + ' more for 10%.';
+      if (op && n < 6) return '10% off. Add ' + (6 - n) + ' more for 15%.';
+      if (op) return '15% off.';
+      return '10% off.';
     }
-  }
-  function all(cart) {
-    document.querySelectorAll('[data-tl-six]').forEach(function (root) { render(root, cart); });
-    if (window.TL && TL.mixCount) {
-      TL.mixState = { cart: cart, n: TL.mixCount(cart) };
-      document.dispatchEvent(new CustomEvent('tl:mix', { detail: TL.mixState }));
+    function paint() {
+      if (!live()) return;
+      var n = TL.mixCount(cart), top = opener() ? 6 : 4;
+      document.querySelectorAll('[data-tl-mixcart]').forEach(function (root) {
+        put(root.querySelector('[data-tl-mixcart-line]'), words(n));
+        var fill = root.querySelector('[data-tl-mixcart-fill]');
+        if (fill) fill.style.width = Math.min(100, Math.round(n / top * 10000) / 100) + '%';
+        root.querySelectorAll('.tl-mixcart__mark').forEach(function (m) {
+          m.classList.toggle('is-on', n >= parseInt(m.getAttribute('data-at'), 10));
+        });
+      });
+      var inCart = {};
+      (cart.items || []).forEach(function (i) { inCart[i.product_id] = true; });
+      document.querySelectorAll('[data-tl-mixrow]').forEach(function (row) {
+        var shown = 0;
+        row.querySelectorAll('[data-tl-mixrow-item]').forEach(function (it) {
+          var pid = +it.getAttribute('data-pid');
+          var show = shown < 3 && (held[pid] || !inCart[pid]);
+          it.hidden = !show;
+          if (show) shown++;
+        });
+        row.hidden = shown === 0;
+      });
     }
-  }
-  function refresh() {
-    fetch('/cart.js', { headers: { 'Accept': 'application/json' } })
-      .then(function (r) { return r.json(); })
-      .then(all)
-      .catch(function () {});
-  }
-  document.addEventListener('cart:updated', function (evt) {
-    if (evt.detail && evt.detail.cart && evt.detail.cart.items) { all(evt.detail.cart); } else { refresh(); }
-  });
-  document.addEventListener('ajaxProduct:added', refresh);
-  document.addEventListener('cart:build', refresh);
-  refresh();
-})();
-</script>
+    function take(c) { if (c && c.items) { cart = c; paint(); } }
+    function read() {
+      return fetch('/cart.js', { headers: { 'Accept': 'application/json' } })
+        .then(function (r) { return r.json(); })
+        .then(function (c) { take(c); return c; });
+    }
+    window.tlMixCart = { paint: paint };
+    document.addEventListener('cart:updated', function (e) {
+      if (e.detail && e.detail.cart && e.detail.cart.items) take(e.detail.cart); else read().catch(function () {});
+    });
+    document.addEventListener('ajaxProduct:added', function () { read().catch(function () {}); });
+    document.addEventListener('cart:build', function () { read().catch(function () {}); });
+    // A fresh look each time the drawer opens: wines added last time drop out.
+    document.addEventListener('drawerOpen', function () { held = {}; paint(); });
+    // The clock: when the weekend or the Mix ends with the page open.
+    var was = live() + '|' + opener();
+    if ('MutationObserver' in window) {
+      new MutationObserver(function () {
+        var is = live() + '|' + opener();
+        if (is !== was) { was = is; paint(); }
+      }).observe(html, { attributes: true, attributeFilter: ['class'] });
+    }
+    // Add, from the row. Focus stays on the button she tapped; the status
+    // line above says the new step in its polite live region.
+    document.addEventListener('click', function (e) {
+      var btn = e.target.closest ? e.target.closest('[data-tl-mixrow-add]') : null;
+      if (!btn || btn.getAttribute('aria-disabled') === 'true') return;
+      var item = btn.closest('[data-tl-mixrow-item]');
+      btn.setAttribute('aria-disabled', 'true');
+      fetch('/cart/add.js', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({ items: [{ id: +btn.getAttribute('data-vid'), quantity: 1 }] })
+      })
+        .then(function (r) { if (!r.ok) throw new Error('add'); return read(); })
+        .then(function (c) {
+          if (item) held[+item.getAttribute('data-pid')] = true;
+          put(btn, 'Added.');
+          paint();
+          document.dispatchEvent(new CustomEvent('cart:build'));
+          document.dispatchEvent(new CustomEvent('cart:updated', { detail: { cart: c } }));
+        })
+        .catch(function () { btn.removeAttribute('aria-disabled'); });
+    });
+    paint();
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', paint);
+  })();
+  </script>
+{%- endcase -%}
+{%- endif -%}

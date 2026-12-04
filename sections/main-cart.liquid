@@ -21,6 +21,8 @@
           {%- endfor -%}
         </div>
         <div class="cart__page-col">
+          {% comment %} 4 Dec 2026: the Christmas Mix bar, first in this column, so on a phone it sits straight under the bottles. {% endcomment %}
+          {% render 'tl-christmas-six', part: 'bar' %}
           {% comment %} Safe place field. No signature model, operator ruling 26 Jul 2026 implemented 24 Aug 2026. The bolded at-your-risk line is the fence against abuse: chosen safe place plus delivery record counts as delivered. {% endcomment %}
           {% if settings.cart_notes_enable %}
             {% comment %} 24 Nov 2026, his word in chat: on a phone this block pushed the Check out button a full screen down. It now opens on a tap, as the same field already does in the cart drawer. The words are unchanged. Open by itself when a note is already saved. {% endcomment %}
@@ -32,7 +34,6 @@
             </details>
           {% endif %}
 
-          {% render 'tl-christmas-six' %}
           {% comment %} THE CHRISTMAS SIX gift message, 2 Nov 2026, REF v3. A cart attribute, NOT the cart note: the note is the safe-place field and its wording is with the solicitor. Shows on the order under Additional details. {% endcomment %}
           {% comment %} 1 Dec 2026: on the site clock with the Mix (html.tl-mix-live, snippets/tl-dates), no longer behind the old setting. {% endcomment %}
           <details class="tl-note tl-gift tl-mix-timed"{% if cart.attributes['Gift message'] != blank %} open{% endif %}>
@@ -102,6 +103,7 @@
           </div>
 
           {% render 'tl-delivery-summary' %}
+          {% render 'tl-christmas-six', part: 'row' %}
           {% render 'tl-cart-recommend' %}
         </div>
       </div>

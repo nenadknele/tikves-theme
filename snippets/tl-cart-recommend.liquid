@@ -144,6 +144,9 @@
   var seq = 0;
   function render(cart) {
     var mine = ++seq;
+    // 4 Dec 2026: while the Christmas Mix runs, "Add to your Mix"
+    // (snippets/tl-christmas-six, part 'row') takes this place. One row, not two.
+    if (document.documentElement.classList.contains('tl-mix-live')) { roots.forEach(function (r) { r.hidden = true; }); return; }
     var items = ((cart && cart.items) || []).filter(function (i) { return !i.gift_card; });
     if (!items.length) { roots.forEach(function (r) { r.hidden = true; }); return; }
 
@@ -180,6 +183,7 @@
   }
 
   function refresh() {
+    if (document.documentElement.classList.contains('tl-mix-live')) return render(null);
     fetch('/cart.js', { headers: { 'Accept': 'application/json' } })
       .then(function (r) { return r.json(); })
       .then(render)
@@ -192,6 +196,16 @@
   });
   document.addEventListener('ajaxProduct:added', refresh);
   document.addEventListener('cart:build', refresh);
+  // When the site clock drops tl-mix-live at mixEnd with the page open, the
+  // list comes back without waiting for a cart change.
+  var wasMix = document.documentElement.classList.contains('tl-mix-live');
+  if (window.MutationObserver) {
+    new MutationObserver(function () {
+      var isMix = document.documentElement.classList.contains('tl-mix-live');
+      if (wasMix && !isMix) refresh();
+      wasMix = isMix;
+    }).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+  }
   refresh();
 })();
 </script>

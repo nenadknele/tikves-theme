@@ -61,10 +61,11 @@
     assign tl_show_gift = true
   endif
   comment
-    1 Dec 2026: the Christmas slide and band point at the Mix page while the
-    Mix runs on the site clock (html.tl-mix-live, snippets/tl-dates), and at
-    Gifts otherwise. The Mix link is only offered while the Mix collection is
-    published, so nothing ever links to a page nobody can open.
+    1 Dec 2026: the band points at the Mix page while the Mix runs on the
+    site clock (html.tl-mix-live, snippets/tl-dates). 4 Dec 2026: the bar has
+    its own Mix slide, and the Christmas slide links to Gifts again. Mix links
+    are only offered while the Mix collection is published, so nothing ever
+    links to a page nobody can open.
   endcomment
   assign tl_xmas_link = '/collections/gifts'
   assign tl_xmas_link_text = 'Gifts'
@@ -78,6 +79,22 @@
 {%- case mode -%}
 
   {%- when 'bar' -%}
+    {%- comment -%}
+      4 Dec 2026, Julian: the Mix deadline on wine pages goes in the
+      "Announcement bar only". One slide, site-wide, first in the bar, while
+      html.tl-mix-live is set; the weekend words under tl-mix-opener, the
+      words from Monday 7 December after it. The only place the Mix date
+      shows outside the Mix page. Words approved by Julian, 4 Dec 2026.
+      It replaces the Christmas slide's swap to "The Christmas Mix" (1 Dec),
+      so the bar carries one Mix line, not two.
+    {%- endcomment -%}
+    {%- if tl_mix_ready -%}
+      <div class="announcement-slider__slide tl-mix-timed" data-tl-mix-slide>
+        <a class="announcement-link" href="{{ routes.collections_url }}/the-christmas-mix">
+          <span class="announcement-text"><span class="tl-mix-opener-only">Mix any 6 wines, 15% off until Sunday.</span><span class="tl-mix-after-opener">Mix any 4 wines, 10% off until 16 December.</span></span>
+        </a>
+      </div>
+    {%- endif -%}
     {%- if tl_show_ea -%}
       <div class="announcement-slider__slide" data-tl-slide="ea">
         <a class="announcement-link" href="/pages/early-bird">
@@ -96,7 +113,7 @@
     {%- endif -%}
     {%- if tl_show_xmas -%}
       <div class="announcement-slider__slide" data-tl-slide="xmas">
-        <a class="announcement-link" href="{{ tl_xmas_link }}"{% if tl_mix_ready %} data-tl-mix-href="/collections/the-christmas-mix" data-tl-mix-text="The Christmas Mix"{% endif %}>
+        <a class="announcement-link" href="{{ tl_xmas_link }}">
           <span class="announcement-text" data-tl-fill="xmasCount">Order by Wednesday 16 December</span>
           <span class="announcement-link-text">{{ tl_xmas_link_text }}</span>
         </a>
@@ -149,13 +166,9 @@
             }
           }
         });
-        // 1 Dec 2026: while the Mix runs, the Christmas slide links to it.
-        if (p.mixLive) {
-          bar.querySelectorAll('a[data-tl-mix-href]').forEach(function (a) {
-            a.setAttribute('href', a.getAttribute('data-tl-mix-href'));
-            var lt = a.querySelector('.announcement-link-text');
-            if (lt) lt.textContent = a.getAttribute('data-tl-mix-text');
-          });
+        // 4 Dec 2026: the Mix slide leaves the bar outside the Mix dates.
+        if (!p.mixLive) {
+          bar.querySelectorAll('[data-tl-mix-slide]').forEach(function (s) { s.parentNode.removeChild(s); });
         }
         var slides = bar.querySelectorAll('.announcement-slider__slide');
         slides.forEach(function (s, i) { s.setAttribute('data-index', i); });
