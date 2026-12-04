@@ -116,8 +116,9 @@
   /* 4 Dec 2026, his "more clean": the kicker sits as a tab on the box's top
      edge, so the four boxes carry the same three lines at the same height. */
   .countdown__richtext ul li{position:relative}
-  .countdown__richtext ul li em{position:absolute;top:0;left:50%;transform:translate(-50%,-50%);white-space:nowrap;font-style:normal;font-size:9px;line-height:1;letter-spacing:.14em;margin:0;padding:4px 7px;background:#fff;color:#4A0D18;border-radius:2px}
-  .countdown__richtext ul li:has(> em){background:rgba(74,13,24,.88);border-color:#fff}
+  .countdown__richtext ul li em{position:absolute;top:0;left:50%;transform:translate(-50%,-50%);white-space:nowrap;font-style:normal;font-size:9px;line-height:1;letter-spacing:.14em;margin:0;padding:4px 7px;background:#1F2328;color:#fff;border-radius:2px}
+  /* 4 Dec 2026, his word: no burgundy. The weekend box is the light one. */
+  .countdown__richtext ul li:has(> em){background:#F5EFE7;border-color:#F5EFE7;color:#1F2328}
   html.tl-mix-opener .countdown-layout--hero .countdown__richtext ul{margin-top:18px}
   html.tl-mix-opener .countdown__richtext ul{grid-template-columns:repeat(4,1fr);max-width:600px}
   @media (max-width:768px){
