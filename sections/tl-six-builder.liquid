@@ -294,6 +294,18 @@
     .tl-sb .tl-sb__six-btn{align-self:flex-start}
     .tl-sb__title{min-height:2.6em}
   }
+  /* NOTHING ON THE WINES, 4 Dec 2026, his "fix it" on a phone look: the 10%
+     badge and the accessibility icon sat on the left card's name and price
+     while the Mix bar was up. On the phone, on this page only: the badge is
+     off while the bar is up (neither Overtone nor Boom shows one on its
+     builder), and the icon sits just above the bar's corner, where the
+     badge was. Desktop and every other page unchanged. The badge had come
+     back to this page earlier the same day on his word; this takes it off
+     the phone again, on his word. */
+  @media (max-width:768px){
+    html.tl-mix-tray-up body newsletter-reminder{display:none!important}
+    html.tl-mix-tray-up body #accessease-icon.accessease-icon{left:10px!important;bottom:calc(var(--tl-tray-h,0px) + 8px)!important}
+  }
   .tl-sb__price s,.tl-sb__total s{font-weight:400;text-decoration:line-through;text-decoration-thickness:1px}
   .tl-sb__price s{margin-left:6px;color:#5c5a57}
   .tl-sb__total s{margin-left:6px;color:rgba(255,255,255,.72)}
