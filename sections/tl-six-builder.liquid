@@ -346,6 +346,24 @@
   .tl-sb__price s,.tl-sb__total s{font-weight:400;text-decoration:line-through;text-decoration-thickness:1px}
   .tl-sb__price s{margin-left:6px;color:#5c5a57}
   .tl-sb__total s{margin-left:6px;color:rgba(255,255,255,.72)}
+  /* CHRISTMAS COLOURS, 4 Dec 2026, his word on a phone screenshot, "i see too
+     much black how can we make it more christmas alike", and his pick of
+     the four put to him: pine green with the red button. On this page only.
+     · Pine green 1F3D2E where the charcoal was: the countdown strip, the
+       pressed tab, the bar's fill and lit marks, and "Add to your mix".
+     · The shop's own button red (the theme's primary button colour, the one
+       on Add to cart) on the two buttons that move her on: "Start with our
+       six" and the basket button. Not the burgundy he turned down that day.
+     Colour only. No word, price or layout changes. */
+  .tl-cd.tl-cd--strip{background:#1F3D2E}
+  .tl-sb__tab[aria-pressed="true"]{background:#1F3D2E;border-color:#1F3D2E}
+  .tl-sb__track i{background:#1F3D2E}
+  .tl-sb__mark.is-on b{background:#1F3D2E;border-color:#1F3D2E}
+  .tl-sb__add{background:#1F3D2E!important;border-color:#1F3D2E!important}
+  .tl-sb .tl-sb__six-btn,.tl-sb .tl-sb__six-btn:hover,.tl-sb__go:not(.is-empty){background:var(--colorBtnPrimary,#A64029)!important;border-color:var(--colorBtnPrimary,#A64029)!important;color:var(--colorBtnPrimaryText,#fff)!important}
+  .tl-sb .tl-sb__six-btn:hover{filter:brightness(.93)}
+  .tl-sb .tl-sb__six-btn:focus-visible{outline-color:#1F3D2E}
+  .tl-sb__go:not(.is-empty) .tl-sb__total .is-off{color:inherit}
 </style>
 
 {%- comment -%} Count the kinds so a tab only shows when it has wines. {%- endcomment -%}
