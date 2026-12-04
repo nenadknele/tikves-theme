@@ -47,7 +47,7 @@
   .tl-sb{padding-top:0;padding-bottom:150px}
   .tl-sb__tabs{position:sticky;top:var(--tl-sb-top,0px);z-index:3;background:var(--colorBody,#f6efe8);display:flex;gap:8px;justify-content:center;padding:14px 0;margin:0 0 6px;overflow-x:auto;-webkit-overflow-scrolling:touch}
   .tl-sb__tab{flex:0 0 auto;border:1px solid currentColor;border-radius:999px;background:none;color:inherit;padding:9px 18px;font-size:13px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;cursor:pointer;min-height:40px}
-  .tl-sb__tab[aria-pressed="true"]{background:#2b1a14;border-color:#2b1a14;color:#fff}
+  .tl-sb__tab[aria-pressed="true"]{background:#1f2328;border-color:#1f2328;color:#fff}
   .tl-sb__wrap{display:block}
   .tl-sb__grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
   .tl-sb__card{display:flex;flex-direction:column;border:1px solid rgba(0,0,0,.12);border-radius:4px;overflow:hidden}
@@ -77,14 +77,14 @@
   .tl-sb__count{font-weight:600;font-size:15px}
   .tl-sb__slots{display:none}
   .tl-sb__track{position:relative;height:6px;background:rgba(0,0,0,.1);border-radius:6px;margin:14px 14px 30px}
-  .tl-sb__track i{position:absolute;left:0;top:0;bottom:0;width:0;background:#2b1a14;border-radius:6px;transition:width .25s}
+  .tl-sb__track i{position:absolute;left:0;top:0;bottom:0;width:0;background:#1f2328;border-radius:6px;transition:width .25s}
   .tl-sb__mark{position:absolute;top:50%;transform:translate(-50%,-50%);text-align:center}
   .tl-sb__mark b{display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:#efe6dc;border:1px solid rgba(0,0,0,.15);font-size:12px}
   .tl-sb__mark span em{font-style:normal}
   .tl-sb__mark span{position:absolute;top:38px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:11px;opacity:.75}
   .tl-sb__mark--ship b{font-size:10px}
   .tl-sb__mark--ship span{left:auto;right:-14px;transform:none}
-  .tl-sb__mark.is-on b{background:#2b1a14;border-color:#2b1a14;color:#fff}
+  .tl-sb__mark.is-on b{background:#1f2328;border-color:#1f2328;color:#fff}
   .tl-sb__msg{font-size:13px;line-height:1.35;margin:0 0 10px}
   .tl-sb__row{display:flex;gap:12px;align-items:center}
   .tl-sb__go{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;background:#1f2328!important;border:1.5px solid #1f2328!important;color:#fff!important;opacity:1!important;min-height:42px;padding:9px 16px!important;font-size:12px!important;letter-spacing:.12em!important;transition:background-color .25s,color .25s}
@@ -284,9 +284,86 @@
     html .countdown-layout--hero .countdown__richtext ul{margin-top:20px;padding:10px 0 9px}
     html .countdown-layout--hero .countdown__richtext ul li strong{font-size:26px;margin:5px 0 4px}
   }
+  /* ONE LEFT EDGE ON THE PHONE, 4 Dec 2026, his word "everything needs to
+     look clean aligned". The six's lines, the tabs and the cards start at
+     the left edge; the six's total and its button were centred between
+     them. They now start at the same edge. Every card's name holds two
+     lines, so prices and buttons sit level across a row. Desktop unchanged. */
+  @media (max-width:768px){
+    .tl-sb .tl-sb__six{text-align:left}
+    .tl-sb .tl-sb__six-btn{align-self:flex-start}
+    .tl-sb__title{min-height:2.6em}
+  }
+  /* NOTHING ON THE WINES, 4 Dec 2026, his "fix it" on a phone look: the 10%
+     badge and the accessibility icon sat on the left card's name and price
+     while the Mix bar was up. On the phone, on this page only: the badge is
+     off while the bar is up (neither Overtone nor Boom shows one on its
+     builder), and the icon sits just above the bar's corner, where the
+     badge was. Desktop and every other page unchanged. The badge had come
+     back to this page earlier the same day on his word; this takes it off
+     the phone again, on his word. */
+  @media (max-width:768px){
+    html.tl-mix-tray-up body newsletter-reminder{display:none!important}
+    html.tl-mix-tray-up body #accessease-icon.accessease-icon{left:10px!important;bottom:calc(var(--tl-tray-h,0px) + 14px)!important}
+    /* Later the same day, his word on a phone screenshot: "chat button same
+       high like accessibility". The chat button sat about 86px above the
+       bar; it comes down so its centre is level with the icon's, just above
+       the bar. Corrected the same afternoon from his next two screenshots:
+       the first figure was measured with Shopify's preview bar showing,
+       which lifts the chat button by itself, so on a plain phone the button
+       sat on the bar. Without the preview bar the button rests about 21px
+       off the bottom; 13px less than the bar's height puts its centre level
+       with the icon's. The bar's height is also read again whenever it
+       changes (the script below), because the phone's own toolbar folding
+       away changes it. */
+    html.tl-mix-tray-up body shopify-chat::part(activator){transform:translateY(calc(-1 * var(--tl-tray-h,0px) + 13px))}
+  }
+  /* One dark on the page, 4 Dec 2026, his question on a phone screenshot,
+     "what colour is that all button": the pressed tab, the bar's fill and
+     its lit marks were a dark brown, 2b1a14, beside the site ink, 1F2328, of
+     every other button. All are the site ink now. */
+  /* Desktop tray, 4 Dec 2026, seen on the test theme: the marks sat on the
+     slots above them and their labels ran into the line below. More room
+     above and below the bar. */
+  @media (min-width:769px){
+    .tl-sb__track{margin:26px 18px 44px}
+  }
+  /* THE FIRST SCREEN SELLS, 4 Dec 2026, his word on a phone screenshot: "i
+     find this section not very converting". Under the hero and the clock
+     the phone showed a picture of a glass and nothing to tap: no price, no
+     button, no wine. On the phone the six now leads with its total and its
+     button, straight under the clock, and the six lines follow. The button
+     is the solid dark one again, full width, because it is the first thing
+     she can tap. The picture over the six is off on the phone only; it had
+     gone in the same day on his word, and it stays on desktop. No word,
+     price or logic changes. */
+  @media (max-width:768px){
+    .tl-sb .tl-sb__six{margin-top:18px}
+    .tl-sb .tl-sb__six-pic{display:none}
+    .tl-sb .tl-sb__six-money{order:-2;margin-top:0;padding-top:0;border-top:0}
+    .tl-sb .tl-sb__six-btn{order:-1;align-self:stretch;width:100%;min-height:50px;margin:14px 0 8px;background:#1f2328!important;color:#fff!important;border-color:#1f2328!important}
+  }
   .tl-sb__price s,.tl-sb__total s{font-weight:400;text-decoration:line-through;text-decoration-thickness:1px}
   .tl-sb__price s{margin-left:6px;color:#5c5a57}
   .tl-sb__total s{margin-left:6px;color:rgba(255,255,255,.72)}
+  /* CHRISTMAS COLOURS, 4 Dec 2026, his word on a phone screenshot, "i see too
+     much black how can we make it more christmas alike", and his pick of
+     the four put to him: pine green with the red button. On this page only.
+     · Pine green 1F3D2E where the charcoal was: the countdown strip, the
+       pressed tab, the bar's fill and lit marks, and "Add to your mix".
+     · The shop's own button red (the theme's primary button colour, the one
+       on Add to cart) on the two buttons that move her on: "Start with our
+       six" and the basket button. Not the burgundy he turned down that day.
+     Colour only. No word, price or layout changes. */
+  .tl-cd.tl-cd--strip{background:#1F3D2E}
+  .tl-sb__tab[aria-pressed="true"]{background:#1F3D2E;border-color:#1F3D2E}
+  .tl-sb__track i{background:#1F3D2E}
+  .tl-sb__mark.is-on b{background:#1F3D2E;border-color:#1F3D2E}
+  .tl-sb__add{background:#1F3D2E!important;border-color:#1F3D2E!important}
+  .tl-sb .tl-sb__six-btn,.tl-sb .tl-sb__six-btn:hover,.tl-sb__go:not(.is-empty){background:var(--colorBtnPrimary,#A64029)!important;border-color:var(--colorBtnPrimary,#A64029)!important;color:var(--colorBtnPrimaryText,#fff)!important}
+  .tl-sb .tl-sb__six-btn:hover{filter:brightness(.93)}
+  .tl-sb .tl-sb__six-btn:focus-visible{outline-color:#1F3D2E}
+  .tl-sb__go:not(.is-empty) .tl-sb__total .is-off{color:inherit}
 </style>
 
 {%- comment -%} Count the kinds so a tab only shows when it has wines. {%- endcomment -%}
@@ -502,6 +579,12 @@
     document.documentElement.style.setProperty('--tl-tray-h', (up && phone ? tray.offsetHeight : 0) + 'px');
     document.documentElement.classList.toggle('tl-mix-tray-up', up && phone);
   }
+  // The bar's height moves when the phone's toolbar folds away or a label
+  // wraps. Read it again each time, so the chat button and the icon stay
+  // just above the bar and never on it.
+  window.addEventListener('resize', lift);
+  if (window.visualViewport) window.visualViewport.addEventListener('resize', lift);
+  if ('ResizeObserver' in window) new ResizeObserver(lift).observe(tray);
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(function (es) {
       es.forEach(function (e) { gridSeen = e.isIntersecting; });

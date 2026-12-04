@@ -1,0 +1,63 @@
+{%- comment -%}
+  TIKVES LONDON · THE CHRISTMAS LOOK · 4 Dec 2026
+  Julian, 4 Dec: "i see too much black how can we make it more christmas
+  alike", then, told the theme has no Christmas mode of its own, "no we have
+  to make it from scratch", and his pick: a Christmas look for the site,
+  on the test theme first.
+
+  ONE FILE, ON THE SITE CLOCK. Rendered once in the head of
+  layout/theme.liquid, straight after snippets/tl-dates. It sets
+  html.tl-xmas-look while the clock is on or before the last order day for
+  Christmas (TL.dates.xmasEnd, Wed 16 Dec 23:59 UK). After that the class is
+  never set and the shop is back to its own colours with nobody touching a
+  setting. No JavaScript, no look. To stop it early, delete the render line.
+
+  WHAT IT IS: colour only. No word, price, picture or layout changes.
+  · Pine green 1F3D2E where the site's charcoal sat as a background: the
+    top bar, the countdown tiles, and the small dark buttons
+    and marks of our own blocks.
+  · The shop's own button red stays where it is (Add to cart) and is added
+    to the homepage Mix band's button.
+  · Gold C8A45C as a hairline only: under the top bar and round the Mix
+    box. And a small gold star each side of the top bar line.
+  The footer keeps its own cream. His word, 4 Dec: "the footer keep cream".
+  Not here: snow, animation, a new picture, a new font. The burgundy he
+  turned down on 4 Dec is not used.
+{%- endcomment -%}
+<script>
+  (function () {
+    if (!window.TL || !TL.phase) return;
+    if (TL.phase(TL.now()).xmas) document.documentElement.classList.add('tl-xmas-look');
+  })();
+</script>
+<style>
+  html.tl-xmas-look {
+    --tlx-pine: #1F3D2E;
+    --tlx-cream: #F5EFE7;
+    --tlx-gold: #C8A45C;
+    --colorAnnouncement: #1F3D2E;
+    --colorAnnouncementText: #F5EFE7;
+  }
+  /* The top bar. */
+  html.tl-xmas-look .announcement-bar { background: var(--tlx-pine); color: var(--tlx-cream); border-bottom: 1px solid var(--tlx-gold); }
+  html.tl-xmas-look .announcement-bar a,
+  html.tl-xmas-look .announcement-bar .announcement-text,
+  html.tl-xmas-look .announcement-bar .announcement-link-text { color: var(--tlx-cream); }
+  html.tl-xmas-look .announcement-bar .announcement-text::before { content: "\2726\00a0\00a0"; color: var(--tlx-gold); }
+  html.tl-xmas-look .announcement-bar .announcement-text::after { content: "\00a0\00a0\2726"; color: var(--tlx-gold); }
+  /* The countdown tiles, wherever the clock shows. */
+  html.tl-xmas-look .tl-cd__u { background: var(--tlx-pine); color: var(--tlx-cream); }
+  html.tl-xmas-look .tl-cd--strip { background: var(--tlx-pine); }
+  /* The wine page: the Mix box and the small dark buttons. */
+  html.tl-xmas-look .tl-mixbox { border-color: var(--tlx-gold); }
+  html.tl-xmas-look .tl-mixpick[aria-pressed="true"] { background: var(--tlx-pine); border-color: var(--tlx-pine); }
+  html.tl-xmas-look .tl-mixbox__track i { background: var(--tlx-pine); }
+  html.tl-xmas-look .tl-mixbox__mark.is-on b { background: var(--tlx-pine); border-color: var(--tlx-pine); }
+  html.tl-xmas-look .tl-mixcard__add,
+  html.tl-xmas-look .tl-bb-findbox__btn,
+  html.tl-xmas-look .product-single__meta .tl-bb-case__add,
+  html.tl-xmas-look .tl-rec__add { background: var(--tlx-pine); border-color: var(--tlx-pine); color: var(--tlx-cream) !important; }
+  /* The homepage Mix band: its button in the shop's red. */
+  html.tl-xmas-look .tl-mxb .mxb__btn { background: var(--colorBtnPrimary, #A64029); border-color: var(--colorBtnPrimary, #A64029); color: var(--colorBtnPrimaryText, #fff); }
+  html.tl-xmas-look .tl-mxb .mxb__btn:hover { filter: brightness(.93); }
+</style>
