@@ -77,6 +77,7 @@
         <h2 class="mxb__head">{{ s.heading }}</h2>
         {%- if s.line_opener != blank -%}<p class="mxb__line tl-mix-opener-only">{{ s.line_opener }}</p>{%- endif -%}
         {%- if s.line != blank -%}<p class="mxb__line tl-mix-after-opener">{{ s.line }}</p>{%- endif -%}
+        {%- render 'tl-countdown', variant: 'band' -%}
         {%- if s.button_label != blank -%}
           <a class="mxb__btn" href="{{ mb_link }}">{{ s.button_label }}</a>
         {%- endif -%}

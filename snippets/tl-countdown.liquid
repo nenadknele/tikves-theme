@@ -1,0 +1,35 @@
+{%- comment -%}
+  TIKVES LONDON · THE COUNTDOWN CLOCK · 4 Dec 2026
+  Julian's word of 4 Dec: "Countdown timers", with the urgency of the offer.
+  REF · HORMOZI OFFER IN FULL v6, rule K: countdowns to real deadlines only,
+  never reset per visitor. This clock has two targets and both are real, read
+  from the one clock in snippets/tl-dates:
+  · in the opening weekend, TL.dates.mixOpenerEnd, Sun 6 Dec 23:59:59 UK,
+    the moment the 15% on six or more ends in Shopify;
+  · from Mon 7 Dec, TL.dates.mixEnd, Wed 16 Dec 23:59:59 UK, the moment the
+    Mix discounts end and the last order day for Christmas delivery.
+  It is the same for every visitor. Nothing is stored and nothing restarts.
+
+  The markup carries tl-mix-timed, so it shows only while html.tl-mix-live
+  is set, and never without JavaScript. The script that fills and ticks it
+  lives in snippets/tl-dates, once, so a cart drawer that re-renders this
+  markup is picked up on the next second.
+
+  Parameters:
+  · variant: 'band' (homepage band), 'strip' (full-width strip on the Mix
+    page), 'line' (small, under the wine page line and in the cart).
+  · only: 'opener' to show it in the opening weekend only.
+
+  WORDS, drafts of 4 Dec, in the script in tl-dates:
+  "15% off six or more ends in" and "Christmas Mix ends in".
+{%- endcomment -%}
+<div class="tl-cd tl-cd--{{ variant | default: 'line' }} tl-mix-timed{% if only == 'opener' %} tl-mix-opener-only{% endif %}" data-tl-cd>
+  <p class="tl-cd__label" data-tl-cd-label></p>
+  <div class="tl-cd__clock" aria-hidden="true">
+    <span class="tl-cd__u"><b data-tl-cd-d>0</b><i>days</i></span>
+    <span class="tl-cd__u"><b data-tl-cd-h>00</b><i>hours</i></span>
+    <span class="tl-cd__u"><b data-tl-cd-m>00</b><i>mins</i></span>
+    <span class="tl-cd__u"><b data-tl-cd-s>00</b><i>secs</i></span>
+  </div>
+  <p class="visually-hidden" data-tl-cd-sr></p>
+</div>

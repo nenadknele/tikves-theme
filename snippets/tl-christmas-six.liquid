@@ -31,6 +31,7 @@
 {%- endcapture -%}
 <div class="tl-six tl-mix-timed" data-tl-six data-ids="{{ tl_six_ids | strip }}" hidden>
   <p class="tl-six__line"><strong>Christmas Mix.</strong> The discount comes off in your basket. Free delivery is on £100 or more after the discount.</p>
+  {%- render 'tl-countdown', variant: 'line' -%}
 </div>
 <style>
   .tl-six{border-top:1px solid #B9AC9B;margin-top:14px;padding-top:12px;font-size:13px;line-height:1.5}

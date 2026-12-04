@@ -257,6 +257,79 @@
   html:not(.tl-gift) [data-tl-fill="gift"] { display: none !important; }
 </style>
 {%- comment -%}
+  THE COUNTDOWN CLOCK, 4 Dec 2026, his word "Countdown timers". Fills and
+  ticks every [data-tl-cd] on the page (snippets/tl-countdown). Rule K of
+  REF · HORMOZI OFFER IN FULL v6: real deadlines only, the same for every
+  visitor, never reset. In the opening weekend it counts to mixOpenerEnd,
+  after it to mixEnd. When a deadline passes while the page is open, the
+  html classes are corrected on that second, so the weekend words and the
+  Mix itself leave the page without a reload. On a copy with ?tl_now= the
+  clock starts from the set time and runs on from there.
+{%- endcomment -%}
+<script>
+  (function () {
+    if (!window.TL || TL.cd) return;
+    var base = TL.now(), loaded = Date.now();
+    function live() { return base + (Date.now() - loaded); }
+    function two(n) { return (n < 10 ? '0' : '') + n; }
+    function put(el, sel, v) { var n = el.querySelector(sel); if (n && n.textContent !== v) n.textContent = v; }
+    function tick() {
+      var t = live();
+      var p = TL.phase(t);
+      var root = document.documentElement;
+      root.classList.toggle('tl-mix-live', !!p.mixLive);
+      root.classList.toggle('tl-mix-opener', !!p.mixOpener);
+      var els = document.querySelectorAll('[data-tl-cd]');
+      if (!els.length || !p.mixLive) return;
+      var end = p.mixOpener ? TL.dates.mixOpenerEnd : TL.dates.mixEnd;
+      var label = p.mixOpener ? '15% off six or more ends in' : 'Christmas Mix ends in';
+      var sr = p.mixOpener
+        ? '15% off six or more ends on Sunday 6 December at 23:59, UK time.'
+        : 'The Christmas Mix ends on Wednesday 16 December at 23:59, UK time.';
+      var s = Math.max(0, Math.floor((end - t) / 1000));
+      var d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60), x = s % 60;
+      els.forEach(function (el) {
+        put(el, '[data-tl-cd-label]', label);
+        put(el, '[data-tl-cd-sr]', sr);
+        put(el, '[data-tl-cd-d]', String(d));
+        put(el, '[data-tl-cd-h]', two(h));
+        put(el, '[data-tl-cd-m]', two(m));
+        put(el, '[data-tl-cd-s]', two(x));
+        el.classList.toggle('tl-cd--nodays', d === 0);
+        el.setAttribute('data-tl-cd-on', '');
+      });
+    }
+    TL.cd = tick;
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', tick); else tick();
+    setInterval(tick, 1000);
+  })();
+</script>
+<style>
+  .tl-cd { margin: 0; }
+  .tl-cd:not([data-tl-cd-on]) { visibility: hidden; }
+  .tl-cd p.tl-cd__label { margin: 0 0 6px; font-size: 11px; line-height: 1.3; letter-spacing: .14em; text-transform: uppercase; font-weight: 600; }
+  .tl-cd__clock { display: inline-flex; gap: 6px; font-variant-numeric: tabular-nums; }
+  .tl-cd__u { display: flex; flex-direction: column; align-items: center; min-width: 46px; padding: 7px 4px 6px; background: #4A0D18; color: #F5EFE7; border-radius: 2px; }
+  .tl-cd__u b { font-size: 22px; line-height: 1; font-weight: 700; }
+  .tl-cd__u i { font-style: normal; font-size: 9px; line-height: 1; letter-spacing: .12em; text-transform: uppercase; margin-top: 4px; }
+  .tl-cd--nodays .tl-cd__u:first-child { display: none; }
+  .tl-cd--band { margin-top: 12px; }
+  .tl-cd--strip { background: #4A0D18; color: #F5EFE7; text-align: center; padding: 12px 16px 14px; }
+  .tl-cd--strip .tl-cd__u { background: #F5EFE7; color: #4A0D18; }
+  .tl-cd--line { margin-top: 10px; }
+  .tl-cd--line p.tl-cd__label { font-size: 10px; margin-bottom: 5px; }
+  .tl-cd--line .tl-cd__u { min-width: 40px; padding: 6px 3px 5px; }
+  .tl-cd--line .tl-cd__u b { font-size: 17px; }
+  .tl-cd--line .tl-cd__u i { font-size: 8px; }
+  @media (min-width: 769px) {
+    .tl-cd--band { margin-top: 18px; }
+    .tl-cd--band .tl-cd__u { min-width: 58px; padding: 10px 6px 8px; }
+    .tl-cd--band .tl-cd__u b { font-size: 28px; }
+    .tl-cd--strip .tl-cd__u { min-width: 58px; }
+    .tl-cd--strip .tl-cd__u b { font-size: 26px; }
+  }
+</style>
+{%- comment -%}
   EARLY BIRD BAND, 9 Nov 2026, from the design of 9 November, board 1.
   The homepage band "Shop it first." shows from the day the early bird page
   goes live until the end of Monday 23 November UK, then hides.

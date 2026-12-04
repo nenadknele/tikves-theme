@@ -111,6 +111,7 @@
      no box shows at all, and no countdown. */
   html:not(.tl-mix-live) .countdown__richtext ul,
   html:not(.tl-mix-live) .countdown__display{display:none!important}
+  html.tl-mix-opener .countdown__display{display:none!important}
   html:not(.tl-mix-opener) .countdown__richtext ul li:has(> em){display:none}
   .countdown__richtext ul li em{display:block;font-style:normal;font-size:9px;letter-spacing:.16em;margin:0 0 4px;padding:2px 6px;background:#fff;color:#4A0D18;border-radius:2px}
   .countdown__richtext ul li:has(> em){background:rgba(74,13,24,.8)}
@@ -223,6 +224,8 @@
     {%- endif -%}
   {%- endfor -%}
 {%- endcapture -%}
+{%- comment -%} 4 Dec 2026: the weekend clock, to Sun 6 Dec 23:59 UK. The hero's own clock, to Wed 16 Dec, rests while this one shows, so the page never runs two. {%- endcomment -%}
+{%- render 'tl-countdown', variant: 'strip', only: 'opener' -%}
 <div class="page-width tl-sb" id="tl-build" data-tl-sb>
   {%- if six_ids != blank -%}
     <div class="tl-sb__six">
