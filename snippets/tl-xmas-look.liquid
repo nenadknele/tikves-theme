@@ -60,4 +60,16 @@
   /* The homepage Mix band: its button in the shop's red. */
   html.tl-xmas-look .tl-mxb .mxb__btn { background: var(--colorBtnPrimary, #A64029); border-color: var(--colorBtnPrimary, #A64029); color: var(--colorBtnPrimaryText, #fff); }
   html.tl-xmas-look .tl-mxb .mxb__btn:hover { filter: brightness(.93); }
+  /* The finer look, 4 Dec 2026, his word: "see if you can make it to look
+     premium". Still colour and line only. The offer boxes over the Mix page
+     picture sit on a soft green glass panel with a gold hairline, so the
+     numbers read cleanly without darkening the whole picture (he found it
+     too dark on 4 Dec). The weekend tag turns gold. The clock tiles and the
+     green strip get a gold hairline. */
+  html.tl-xmas-look .countdown-layout--hero .countdown__richtext ul { border: 1px solid rgba(200, 164, 92, .8); border-radius: 6px; background: rgba(20, 34, 27, .46); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); padding-left: 6px; padding-right: 6px; }
+  html.tl-xmas-look .countdown-layout--hero .countdown__richtext ul li { border-left-color: rgba(200, 164, 92, .4); text-shadow: none; }
+  html.tl-xmas-look .countdown-layout--hero .countdown__richtext ul li:has(> em) { border-color: transparent; }
+  html.tl-xmas-look .countdown-layout--hero .countdown__richtext ul li em { background: var(--tlx-gold); color: #1F2328; }
+  html.tl-xmas-look .tl-cd:not(.tl-cd--strip) .tl-cd__u { box-shadow: inset 0 0 0 1px rgba(200, 164, 92, .6); border-radius: 3px; }
+  html.tl-xmas-look .tl-cd--strip { border-top: 1px solid var(--tlx-gold); border-bottom: 1px solid var(--tlx-gold); }
 </style>
