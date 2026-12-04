@@ -874,6 +874,13 @@
         "default": false
       },
       {
+        "type": "product_list",
+        "id": "tl_mix_row",
+        "label": "Wines in the row on a Mix wine page",
+        "info": "Up to three wines shown under the Christmas Mix box on every Mix wine page, in this order. Leave it empty and the row fills itself from the Christmas Mix collection, a different colour first. A wine that is sold out, or is the page she is on, is skipped and the next one takes its place.",
+        "limit": 6
+      },
+      {
         "type": "checkbox",
         "id": "tl_bf_price",
         "label": "Black Friday price on the shop",

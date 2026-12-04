@@ -58,6 +58,12 @@
             "code": "{% comment %} Awards dropdown, 18 Oct 2026, operator. Replaces the award card and its badge. Reads wine.award, the verified five-part text, word for word. The value is HTML, so no newline_to_br. The footer line is fixed and must not be edited. {% endcomment %}{% assign a = product.metafields.wine.award.value %}{% if a != blank %}<div class=\"product-block product-block--tab\">{% capture awc %}{{ a }}<p class=\"award-footer\" style=\"margin:14px 0 0;font-size:0.85em;opacity:0.75\">Medals belong to vintages, not to labels. We tell you which.</p>{% endcapture %}{% assign awid = 'awards-' | append: product.id %}{% render 'tab', id: awid, title: 'Awards', content: awc %}</div>{% endif %}"
           }
         },
+        "mix_picks": {
+          "type": "custom",
+          "settings": {
+            "code": "{% comment %} The Christmas Mix quantity picks, 4 Dec 2026. Words and logic live in snippets/tl-mix-pdp.liquid, on the site clock. Keep this block just above Quantity. {% endcomment %}{% render 'tl-mix-pdp', part: 'picks' %}"
+          }
+        },
         "quantity": {
           "type": "quantity_selector",
           "settings": {}
@@ -79,7 +85,7 @@
         "custom_gXHzAU": {
           "type": "custom",
           "settings": {
-            "code": "{% comment %} The Christmas Mix line, 1 Dec 2026. Words and dates live in snippets/tl-mix-pdp.liquid, on the site clock. {% endcomment %}{% render 'tl-mix-pdp' %}"
+            "code": "{% comment %} The Christmas Mix box, 4 Dec 2026 (was the line of 1 Dec). Words and dates live in snippets/tl-mix-pdp.liquid, on the site clock. {% endcomment %}{% render 'tl-mix-pdp' %}"
           }
         },
         "bb_cases": {
@@ -142,6 +148,7 @@
         "tasting_notes_tab",
         "food_occasion",
         "awards",
+        "mix_picks",
         "quantity",
         "buy_buttons",
         "back_in_stock",
