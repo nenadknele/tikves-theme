@@ -137,7 +137,8 @@
   data-has-reminder="{{ has_reminder }}"
   data-delay-seconds="{{ section.settings.popup_seconds }}"
   {% if section.settings.popup_image != blank %}data-has-image{% endif %}
-  data-test-mode="{% if tl_badge_only %}true{% else %}{{ request.design_mode }}{% endif %}">
+  {% if tl_badge_only %}data-tl-badge-only="true"{% endif %}
+  data-test-mode="{{ request.design_mode }}">
   <div class="modal__inner">
     <div class="modal__centered medium-up--text-center">
       <div class="modal__centered-content {% if section.settings.popup_image != blank %}newsletter--has-image{% endif %}">

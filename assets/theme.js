@@ -5000,7 +5000,9 @@ theme.recentlyViewed = {
   
       document.addEventListener('modalClose.' + container.id, this.closePopup.bind(this));
   
-      if (!this.cookie) {
+      // 4 Dec 2026: on the Christmas Mix page the badge shows and the popup
+      // opens only on a tap (sections/newsletter-popup.liquid).
+      if (!this.cookie && container.dataset.tlBadgeOnly !== 'true') {
         this.initPopupDelay();
       }
   
