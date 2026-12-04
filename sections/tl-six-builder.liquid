@@ -135,7 +135,9 @@
   }
 
   /* Start with our six, 1 Dec 2026. */
-  .tl-sb__six{display:flex;flex-direction:column;text-align:center;margin:18px auto 6px;max-width:720px;padding:6px 16px 16px;background:rgba(255,255,255,.6);border:1px solid rgba(0,0,0,.1);border-radius:6px}
+  .tl-sb__six{display:flex;flex-direction:column;text-align:center;margin:18px auto 6px;max-width:720px;padding:6px 16px 16px;background:rgba(255,255,255,.6);border:1px solid rgba(0,0,0,.1);border-radius:6px;overflow:hidden}
+  .tl-sb__six-pic{order:0;margin:-6px -16px 6px}
+  .tl-sb__six-pic img{display:block;width:100%;height:auto;aspect-ratio:2/1;object-fit:cover;object-position:50% 42%}
   .tl-sb__six-btn{order:3;width:100%;min-height:46px;margin-top:14px;padding:12px 20px;background:#1f2328!important;color:#fff!important;border:1.5px solid #1f2328!important;letter-spacing:.1em}
   .tl-sb__six-btn:hover{background:#000!important;border-color:#000!important}
   .tl-sb__six-btn:focus-visible{outline:2px solid #1f2328;outline-offset:3px}
@@ -152,6 +154,8 @@
   .tl-sb__sr{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
   @media (min-width:769px){
     .tl-sb__six{margin-top:28px;padding:10px 24px 22px}
+    .tl-sb__six-pic{margin:-10px -24px 10px}
+    .tl-sb__six-pic img{aspect-ratio:3/1}
     .tl-sb__six-lines{grid-template-columns:repeat(2,1fr);column-gap:28px;font-size:15px}
     .tl-sb__six-btn{width:auto;align-self:center;min-width:280px}
   }
@@ -261,6 +265,9 @@
 <div class="page-width tl-sb" id="tl-build" data-tl-sb>
   {%- if six_ids != blank -%}
     <div class="tl-sb__six">
+      {%- if section.settings.six_image != blank -%}
+        <div class="tl-sb__six-pic">{{ section.settings.six_image | image_url: width: 1440 | image_tag: loading: 'eager', widths: '400,720,1080,1440', sizes: '(min-width: 769px) 720px, 100vw', alt: section.settings.six_image.alt }}</div>
+      {%- endif -%}
       <button type="button" class="btn tl-sb__six-btn" data-tl-sb-six="{{ six_ids | remove_last: ',' }}"{% if six_list != blank %} aria-describedby="tl-sb-six-lines"{% endif %}>{{ section.settings.six_label | default: 'Start with our six' }}</button>
       {%- if six_list != blank -%}<ul class="tl-sb__six-lines" id="tl-sb-six-lines">{{ six_list }}</ul>{%- endif -%}
       {%- comment -%}
@@ -627,7 +634,8 @@
     { "type": "header", "content": "Start with our six" },
     { "type": "text", "id": "six_label", "label": "Button", "default": "Start with our six" },
     { "type": "product_list", "id": "six", "label": "The six, in order", "limit": 6, "info": "Fills the Mix bar with one of each. Sold-out or unpublished wines are skipped. Only wines that are on this page can be added." },
-    { "type": "textarea", "id": "six_lines", "label": "One line per wine", "info": "One line each, in the same order as the six above. A line shows only while its wine can be added." }
+    { "type": "textarea", "id": "six_lines", "label": "One line per wine", "info": "One line each, in the same order as the six above. A line shows only while its wine can be added." },
+    { "type": "image_picker", "id": "six_image", "label": "Picture over the six", "info": "A wide band across the top of the card. Leave empty for no picture." }
   ],
   "enabled_on": { "templates": ["collection"] }
 }
