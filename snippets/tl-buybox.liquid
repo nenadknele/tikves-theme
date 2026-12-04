@@ -387,7 +387,9 @@
   {%- endcomment -%}
   <style>
     @media (max-width: 768px){
-      .template-product .product-single__meta .product-block:has(.product__quantity):has(+ .product-block .add-to-cart){float:none;margin:0 0 10px !important}
+      .template-product .product-single__meta .product-block:has(.product__quantity):has(+ .product-block .add-to-cart){float:none;margin-right:0;margin-bottom:8px !important}
+      .template-product .product-single__meta .product-block:has(.product__quantity) .js-qty__num{min-height:44px !important}
+      .template-product .product-single__meta .product-block:has(.product__quantity) + .product-block:has(.add-to-cart){margin-top:8px !important}
       .template-product .product-single__meta .product-block:has(.product__quantity) + .product-block:has(.add-to-cart) .add-to-cart{width:100%}
       .template-product .product-single__meta .product-block:has(.product__quantity) + .product-block:has(.add-to-cart) .shopify-payment-terms{margin:10px 0 0}
     }

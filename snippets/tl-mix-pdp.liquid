@@ -41,7 +41,12 @@
     <a href="{{ routes.collections_url }}/the-christmas-mix">Build your Mix</a>
   </p>
   <style>
-    .tl-mixline{margin:0;font-size:15px;line-height:1.45;color:#1F2328;text-align:left}
+    .tl-mixline{margin:0;font-size:15px;line-height:1.4;color:#1F2328;text-align:left}
+    /* Spacing, phone first: a little air under the dropdowns, then the
+       quantity close under the line. Together with the quantity row (snippets/
+       tl-buybox) the button sits no lower on a phone than with the picks. */
+    html.tl-mix-live .product-single__meta .product-block:has(> .tl-mixline){margin:10px 0 8px !important}
+    html.tl-mix-live .product-single__meta .product-block:has(> .tl-mixline) + .product-block:has(.product__quantity){margin-top:0 !important}
     .tl-mixline a{color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
     .tl-mixline a:focus-visible{outline:2px solid #A64029;outline-offset:2px}
     html:not(.tl-mix-live) .product-single__meta .product-block:has(> .tl-mixline){display:none}
