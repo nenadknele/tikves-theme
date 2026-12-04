@@ -29,7 +29,8 @@
  *
  * 4 Dec 2026, midday, his "more clean" and "maybe another image": the hero
  * picture is the candlelit Christmas table with the tree behind, a darker and
- * quieter ground for the boxes than the fireplace toast.
+ * quieter ground for the boxes than the fireplace toast. One more picture,
+ * his word: the glass with red candles as a band across the top of the six.
  */
 
 {
@@ -78,6 +79,7 @@
       "type": "tl-six-builder",
       "settings": {
         "six_label": "Start with our six",
+        "six_image": "shopify://shop_images/bf26-red-candles-glass.jpg",
         "six": [
           "kratosija",
           "babuna-red",
