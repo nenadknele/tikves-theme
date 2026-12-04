@@ -137,6 +137,8 @@
   .tl-sb__six-btn:focus-visible{outline:2px solid #1f2328;outline-offset:3px}
   .tl-sb__six-lines{list-style:none;margin:12px auto 0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:4px 18px;font-size:13px;line-height:1.4;text-align:left}
   .tl-sb__six-lines li{margin:0}
+  .tl-sb__six-money{margin:12px 0 0;font-size:15px;line-height:1.45}
+  html.tl-mix-opener .tl-sb__six-money--after{display:none!important}
   .tl-sb__sr{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
   @media (min-width:769px){
     .tl-sb__six{margin-top:28px}
@@ -212,6 +214,10 @@
 -%}
 {%- liquid
   assign six_ids = ''
+  assign six_n = 0
+  assign six_full = 0
+  assign six_save15 = 0
+  assign six_save10 = 0
   assign six_lines = section.settings.six_lines | newline_to_br | split: '<br />'
 -%}
 {%- capture six_list -%}
@@ -219,6 +225,12 @@
     {%- assign sv = p.selected_or_first_available_variant -%}
     {%- if p.available and sv.available -%}
       {%- assign six_ids = six_ids | append: sv.id | append: ',' -%}
+      {%- assign six_n = six_n | plus: 1 -%}
+      {%- assign six_full = six_full | plus: sv.price -%}
+      {%- assign six_off15 = sv.price | times: 15 | divided_by: 100.0 | round -%}
+      {%- assign six_off10 = sv.price | times: 10 | divided_by: 100.0 | round -%}
+      {%- assign six_save15 = six_save15 | plus: six_off15 -%}
+      {%- assign six_save10 = six_save10 | plus: six_off10 -%}
       {%- assign six_line = six_lines[forloop.index0] | strip -%}
       {%- if six_line != blank -%}<li>{{ six_line }}</li>{%- endif -%}
     {%- endif -%}
@@ -231,6 +243,21 @@
     <div class="tl-sb__six">
       <button type="button" class="btn tl-sb__six-btn" data-tl-sb-six="{{ six_ids | remove_last: ',' }}"{% if six_list != blank %} aria-describedby="tl-sb-six-lines"{% endif %}>{{ section.settings.six_label | default: 'Start with our six' }}</button>
       {%- if six_list != blank -%}<ul class="tl-sb__six-lines" id="tl-sb-six-lines">{{ six_list }}</ul>{%- endif -%}
+      {%- comment -%}
+        4 Dec 2026, his "fix the website" after the swipe file read: the six
+        priced in pounds, as Boom and the UK wine merchants price a case.
+        Total, price a bottle and the saving, worked out here from the live
+        prices, each bottle's discount rounded as the checkout rounds it.
+        Shows only when all six can be added. "Free delivery" shows only when
+        the total after the discount is £100 or more. Weekend line while
+        html.tl-mix-opener is set, the other line after it.
+      {%- endcomment -%}
+      {%- if six_n == 6 -%}
+        {%- assign six_now15 = six_full | minus: six_save15 -%}
+        {%- assign six_now10 = six_full | minus: six_save10 -%}
+        <p class="tl-sb__six-money tl-mix-timed tl-mix-opener-only">Six bottles <strong>{{ six_now15 | money }}</strong> this weekend, about {{ six_now15 | divided_by: 6.0 | round | money }} a bottle. You save {{ six_save15 | money }}.{% if six_now15 >= 10000 %} Free delivery.{% endif %} No code needed.</p>
+        <p class="tl-sb__six-money tl-sb__six-money--after tl-mix-timed">Six bottles <strong>{{ six_now10 | money }}</strong>, about {{ six_now10 | divided_by: 6.0 | round | money }} a bottle. You save {{ six_save10 | money }}.{% if six_now10 >= 10000 %} Free delivery.{% endif %} No code needed.</p>
+      {%- endif -%}
       <p class="tl-sb__sr" aria-live="polite" data-tl-sb-said></p>
     </div>
   {%- endif -%}

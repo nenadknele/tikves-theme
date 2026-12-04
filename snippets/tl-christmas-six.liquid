@@ -31,12 +31,16 @@
 {%- endcapture -%}
 <div class="tl-six tl-mix-timed" data-tl-six data-ids="{{ tl_six_ids | strip }}" hidden>
   <p class="tl-six__line"><strong>Christmas Mix.</strong> The discount comes off in your basket. Free delivery is on £100 or more after the discount.</p>
+  {%- comment -%} 4 Dec 2026, his "fix the website": the next step, said in the cart. How many more bottles reach the next discount. Counts Mix bottles only. The weekend step shows only while html.tl-mix-opener is set. {%- endcomment -%}
+  <p class="tl-six__next" data-tl-six-next hidden></p>
   {%- render 'tl-countdown', variant: 'line' -%}
 </div>
 <style>
   .tl-six{border-top:1px solid #B9AC9B;margin-top:14px;padding-top:12px;font-size:13px;line-height:1.5}
   .tl-six[hidden]{display:none}
   .tl-six p{margin:0}
+  .tl-six p.tl-six__next{margin-top:4px;font-weight:600}
+  .tl-six__next[hidden]{display:none}
 </style>
 <script>
 (function () {
@@ -51,6 +55,17 @@
       if (ids.indexOf(item.product_id) > -1) n += item.quantity;
     });
     root.hidden = n === 0;
+    var next = root.querySelector('[data-tl-six-next]');
+    if (next) {
+      var opener = document.documentElement.classList.contains('tl-mix-opener');
+      var words = '';
+      function more(k) { return 'Add ' + k + ' more ' + (k === 1 ? 'bottle' : 'bottles'); }
+      if (n === 1) words = more(1) + ' for 5% off.';
+      else if (n === 2 || n === 3) words = more(4 - n) + ' for 10% off.';
+      else if (opener && (n === 4 || n === 5)) words = more(6 - n) + ' for 15% off, until Sunday night.';
+      next.textContent = words;
+      next.hidden = !words;
+    }
   }
   function all(cart) {
     document.querySelectorAll('[data-tl-six]').forEach(function (root) { render(root, cart); });
