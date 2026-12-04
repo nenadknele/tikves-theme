@@ -27,9 +27,12 @@
             moved twice.
           {% endcomment %}
           {% render 'tl-delivery-summary' %}
-          {% render 'tl-christmas-six' %}
+          {% render 'tl-christmas-six', part: 'bar' %}
 
           <div data-products class="appear-animation appear-delay-2"></div>
+
+          {% comment %} 4 Dec 2026: while the Christmas Mix runs, "Add to your Mix" stands in for "Recommended for you". {% endcomment %}
+          {% render 'tl-christmas-six', part: 'row' %}
 
           {% comment %} 7 Nov 2026: Overtone's "Recommended for you" list, under the bottles. {% endcomment %}
           {% render 'tl-cart-recommend' %}

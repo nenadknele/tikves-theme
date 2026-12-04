@@ -1,9 +1,9 @@
 {%- comment -%}
   THE CHRISTMAS MIX · THE ONE WAY OF COUNTING · 4 Dec 2026
   One place says which bottles count towards the Mix and how a basket is
-  counted. The cart line (snippets/tl-christmas-six) and the wine page box
-  (snippets/tl-mix-pdp, assets/tl-mix-pdp.js) both ask it, so the cart and
-  the wine page can never disagree.
+  counted. The cart bar (snippets/tl-christmas-six) asks it. The Mix page
+  bar (sections/tl-six-builder) counts the bottles picked on that page with
+  the same step rule.
 
   WHAT COUNTS: single bottles of wine with custom.christmas_six = true, the
   same list the cart line has read since 1 Dec. Cases, sets, spirits and the
@@ -17,8 +17,8 @@
                      0, 5, 10, or 15 in the opening weekend at six or more.
                      The same rule as the Mix page bar (sections/tl-six-builder).
 
-  Rendered more than once on a page (the cart drawer, the cart page, the
-  wine page box). The first one wins; the rest do nothing.
+  Rendered more than once on a page (the cart drawer, the cart page). The
+  first one wins; the rest do nothing.
 {%- endcomment -%}
 {%- capture tl_mix_ids -%}
   {%- for p in collections.all-wines.products -%}

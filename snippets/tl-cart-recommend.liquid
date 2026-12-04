@@ -144,6 +144,9 @@
   var seq = 0;
   function render(cart) {
     var mine = ++seq;
+    // 4 Dec 2026: while the Christmas Mix runs, "Add to your Mix"
+    // (snippets/tl-christmas-six, part 'row') takes this place. One row, not two.
+    if (document.documentElement.classList.contains('tl-mix-live')) { roots.forEach(function (r) { r.hidden = true; }); return; }
     var items = ((cart && cart.items) || []).filter(function (i) { return !i.gift_card; });
     if (!items.length) { roots.forEach(function (r) { r.hidden = true; }); return; }
 
@@ -180,6 +183,7 @@
   }
 
   function refresh() {
+    if (document.documentElement.classList.contains('tl-mix-live')) return render(null);
     fetch('/cart.js', { headers: { 'Accept': 'application/json' } })
       .then(function (r) { return r.json(); })
       .then(render)
