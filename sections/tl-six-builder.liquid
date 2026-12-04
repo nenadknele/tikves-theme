@@ -274,7 +274,7 @@
           <div class="tl-sb__body">
             <p class="tl-sb__title"><a href="{{ p.url }}">{{ p.title }}</a></p>
             <p class="tl-sb__price" data-tl-sb-price>{{ v.price | money }}</p>
-            {%- if v.available and v.inventory_management != blank and v.inventory_quantity <= 60 -%}
+            {%- if v.available and v.inventory_management != blank and v.inventory_quantity <= 12 -%}
               <p class="tl-sb__left">Only {{ v.inventory_quantity }} left.</p>
             {%- endif -%}
             <div class="tl-sb__ctrl">

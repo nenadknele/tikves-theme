@@ -21,6 +21,11 @@
  * Sun 6 Dec (html.tl-mix-opener, snippets/tl-dates). Keep it first and keep
  * its <em>. The boxes and the countdown show only while the Mix runs. The
  * builder carries "Start with our six" (the six and their lines below).
+ *
+ * 4 Dec 2026, his "all" to the Black Friday corrections: the six leads with
+ * the reds, because reds carried Black Friday. Four reds and two whites.
+ * At the shop prices read that morning the six comes to just over the free
+ * delivery line after the weekend discount. If a price moves, check it.
  */
 
 {
@@ -70,14 +75,14 @@
       "settings": {
         "six_label": "Start with our six",
         "six": [
-          "temjanika-luda-mara",
-          "smederevka",
-          "babuna-white",
           "kratosija",
           "babuna-red",
-          "tga-za-jug"
+          "alexandria-classic-red",
+          "tga-za-jug",
+          "smederevka",
+          "babuna-white"
         ],
-        "six_lines": "Temjanika Luda Mara. The one to open first.\nSmederevka. The fridge-door white, for whoever turns up.\nBabuna White. The white for cream sauces.\nKratošija. The everyday red.\nBabuna Red. The dark one.\nT'ga za Jug. The soft one for after dinner."
+        "six_lines": "Kratošija. The everyday red.\nBabuna Red. The dark one.\nAlexandria Classic Red. The easy one for any night.\nT'ga za Jug. The soft one for after dinner.\nSmederevka. The fridge-door white, for whoever turns up.\nBabuna White. The white for cream sauces."
       }
     }
   },
