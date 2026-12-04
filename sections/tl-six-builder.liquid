@@ -311,6 +311,12 @@
        the bar. Measured on his screenshot. */
     html.tl-mix-tray-up body shopify-chat::part(activator){transform:translateY(calc(-1 * var(--tl-tray-h,0px) + 78px))}
   }
+  /* Desktop tray, 4 Dec 2026, seen on the test theme: the marks sat on the
+     slots above them and their labels ran into the line below. More room
+     above and below the bar. */
+  @media (min-width:769px){
+    .tl-sb__track{margin:26px 18px 44px}
+  }
   .tl-sb__price s,.tl-sb__total s{font-weight:400;text-decoration:line-through;text-decoration-thickness:1px}
   .tl-sb__price s{margin-left:6px;color:#5c5a57}
   .tl-sb__total s{margin-left:6px;color:rgba(255,255,255,.72)}
