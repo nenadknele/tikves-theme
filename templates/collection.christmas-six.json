@@ -31,6 +31,11 @@
  * picture is the candlelit Christmas table with the tree behind, a darker and
  * quieter ground for the boxes than the fireplace toast. One more picture,
  * his word: the glass with red candles as a band across the top of the six.
+ *
+ * 6 Dec 2026, his ruling of that morning: T'ga za Jug is down to its last
+ * bottles, so it leaves the six and Temjanika Luda Mara takes its place.
+ * Three reds and three whites. Read the six's total against the free
+ * delivery line again if a price moves.
  */
 
 {
@@ -84,11 +89,11 @@
           "kratosija",
           "babuna-red",
           "alexandria-classic-red",
-          "tga-za-jug",
+          "temjanika-luda-mara",
           "smederevka",
           "babuna-white"
         ],
-        "six_lines": "Kratošija. The everyday red.\nBabuna Red. The dark one.\nAlexandria Classic Red. The easy one for any night.\nT'ga za Jug. The soft one for after dinner.\nSmederevka. The fridge-door white, for whoever turns up.\nBabuna White. The white for cream sauces."
+        "six_lines": "Kratošija. The everyday red.\nBabuna Red. The dark one.\nAlexandria Classic Red. The easy one for any night.\nTemjanika Luda Mara. The aromatic white, for the aperitif.\nSmederevka. The fridge-door white, for whoever turns up.\nBabuna White. The white for cream sauces."
       }
     }
   },
