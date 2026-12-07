@@ -76,6 +76,7 @@
     "cart_icon": "bag-minimal",
     "cart_additional_buttons": true,
     "cart_notes_enable": true,
+    "tl_mix_off": true,
     "cart_terms_conditions_enable": true,
     "search_enable": true,
     "predictive_search_show_price": false,
