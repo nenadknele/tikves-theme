@@ -1,0 +1,115 @@
+{%- comment -%}
+  KUMOVA ŽOLTA · SIX BOTTLES, 10% OFF · 7 Dec 2026
+  Julian, 7 Dec 2026: the Christmas Mix is closed, Kumova Žolta is the push.
+  He picked the offer in chat: six or more bottles of Kumova Žolta, 10% off,
+  until it is sold out. Shopify: DiscountAutomaticNode/2301844914521,
+  automatic, no end date.
+
+  ONE SWITCH: theme settings, Cart, "Kumova Žolta six-bottle offer is
+  running" (settings.tl_zolta_six). Turn it off the moment the Shopify
+  discount is switched off. The announcement bar line and the homepage
+  sentence are plain text in sections/header-group.json and
+  templates/index.json: take them out in the same pass.
+
+  IT HIDES ITSELF when fewer than six bottles are left, because the offer
+  can no longer be reached. Sold out stays up; this line does not.
+
+  PARTS
+  · 'line'  the product page, above the button. One line and one link that
+            puts six in the basket. No clock: there is no end date.
+  · 'bar'   the cart drawer and the cart page. Shows only when Kumova Žolta
+            is in the basket. Says how many more for the 10%.
+
+  WORDS: what comes off, and the price after it in green, on its own. Never
+  on it: sale, deal, save, a crossed-out price, a date. The price is worked
+  out the way Shopify does it, the cut rounded down to the penny.
+{%- endcomment -%}
+{%- liquid
+  assign zs_part = part | default: 'line'
+  assign zs_p = all_products['kumova-zolta']
+  assign zs_on = false
+  if settings.tl_zolta_six and zs_p != blank and zs_p.available
+    assign zs_v = zs_p.selected_or_first_available_variant
+    if zs_v.inventory_management == blank or zs_v.inventory_quantity >= 6
+      assign zs_on = true
+    endif
+  endif
+  if zs_part == 'line' and product.handle != 'kumova-zolta'
+    assign zs_on = false
+  endif
+-%}
+{%- if zs_on -%}
+{%- liquid
+  assign zs_full = zs_v.price | times: 6
+  assign zs_off = zs_full | times: 10 | divided_by: 100 | floor
+  assign zs_pay = zs_full | minus: zs_off
+-%}
+{%- case zs_part -%}
+
+{%- when 'line' -%}
+  <p class="tl-zsix">
+    Buy six and 10% comes off. <b class="tl-zsix__pay">{{ zs_pay | money }}</b> for six.
+    <a href="{{ routes.cart_add_url }}?id={{ zs_v.id }}&quantity=6&return_to={{ routes.cart_url }}" rel="nofollow">Add six</a>
+  </p>
+  <style>
+    .tl-zsix{margin:0;font-size:15px;line-height:1.4;color:#1F2328;text-align:left}
+    .product-single__meta .product-block:has(> .tl-zsix){margin:10px 0 8px !important}
+    .tl-zsix__pay{color:#1f7a3a;font-weight:700}
+    .tl-zsix a{color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+    .tl-zsix a:focus-visible{outline:2px solid #A64029;outline-offset:2px}
+  </style>
+
+{%- else -%}
+  {%- capture zs_cart -%}{"items":[{%- for i in cart.items -%}{"product_id":{{ i.product_id }},"quantity":{{ i.quantity }}}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}]}{%- endcapture -%}
+  <div class="tl-zsixcart" data-tl-zsix data-pid="{{ zs_p.id }}" data-cart="{{ zs_cart | escape }}" hidden>
+    <p class="tl-zsixcart__line" role="status" aria-live="polite" data-tl-zsix-line></p>
+  </div>
+  <style>
+    .tl-zsixcart{border-top:1px solid #B9AC9B;margin-top:14px;padding-top:12px;font-size:13px;line-height:1.45;color:#1F2328}
+    .tl-zsixcart[hidden]{display:none}
+    .tl-zsixcart p{margin:0;font-weight:600}
+  </style>
+  <script>
+  (function () {
+    if (window.tlZoltaSix) return;
+    window.tlZoltaSix = true;
+    var first = document.querySelector('[data-tl-zsix]');
+    if (!first) return;
+    var pid = +first.getAttribute('data-pid');
+    var cart = { items: [] };
+    try { cart = JSON.parse(first.getAttribute('data-cart')) || cart; } catch (e) {}
+    function count() {
+      var n = 0;
+      (cart.items || []).forEach(function (i) { if (i.product_id === pid) n += i.quantity; });
+      return n;
+    }
+    function words(n) {
+      if (n >= 6) return '10% is off your Kumova Žolta.';
+      return 'Add ' + (6 - n) + ' more Kumova Žolta and 10% comes off.';
+    }
+    function paint() {
+      var n = count();
+      document.querySelectorAll('[data-tl-zsix]').forEach(function (root) {
+        root.hidden = n === 0;
+        var line = root.querySelector('[data-tl-zsix-line]');
+        var t = n === 0 ? '' : words(n);
+        if (line && line.textContent !== t) line.textContent = t;
+      });
+    }
+    function take(c) { if (c && c.items) { cart = c; paint(); } }
+    function read() {
+      return fetch('/cart.js', { headers: { 'Accept': 'application/json' } })
+        .then(function (r) { return r.json(); })
+        .then(take);
+    }
+    document.addEventListener('cart:updated', function (e) {
+      if (e.detail && e.detail.cart && e.detail.cart.items) take(e.detail.cart); else read().catch(function () {});
+    });
+    document.addEventListener('ajaxProduct:added', function () { read().catch(function () {}); });
+    document.addEventListener('cart:build', function () { read().catch(function () {}); });
+    paint();
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', paint);
+  })();
+  </script>
+{%- endcase -%}
+{%- endif -%}

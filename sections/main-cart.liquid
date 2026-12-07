@@ -23,6 +23,8 @@
         <div class="cart__page-col">
           {% comment %} 4 Dec 2026: the Christmas Mix bar, first in this column, so on a phone it sits straight under the bottles. {% endcomment %}
           {% render 'tl-christmas-six', part: 'bar' %}
+          {% comment %} 7 Dec 2026: Kumova Žolta, six for 10% off. Shows only with Žolta in the basket. Words and switch in snippets/tl-zolta-six. {% endcomment %}
+          {% render 'tl-zolta-six', part: 'bar' %}
           {% comment %} Safe place field. No signature model, operator ruling 26 Jul 2026 implemented 24 Aug 2026. The bolded at-your-risk line is the fence against abuse: chosen safe place plus delivery record counts as delivered. {% endcomment %}
           {% if settings.cart_notes_enable %}
             {% comment %} 24 Nov 2026, his word in chat: on a phone this block pushed the Check out button a full screen down. It now opens on a tap, as the same field already does in the cart drawer. The words are unchanged. Open by itself when a note is already saved. {% endcomment %}
