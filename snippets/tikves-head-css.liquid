@@ -104,6 +104,14 @@
   html:has(age-verification-popup.modal--is-active) #shopify-pc__banner {
     display: none !important;
   }
+  /* 7 Dec 2026: the operator saw the cookie popup twice again. Shopify's own
+     banner is now hidden from the first paint, not from the moment the cookie
+     bar's script runs (sections/tl-gate-consent), so it can never show ahead
+     of ours. It comes back only if that script gives up on the consent API
+     and sets tl-cc-off. */
+  html:not(.tl-cc-off) #shopify-pc__banner {
+    display: none !important;
+  }
 {% endstyle %}
 
 {%- comment -%}

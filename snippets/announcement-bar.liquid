@@ -28,6 +28,8 @@
           data-compact="{{ section.settings.announcement_compact }}"
           data-block-count="{{ announcement_block_count }}">
           {%- comment -%} Countdown slides, 2 Nov 2026, REF v4. Rendered in code, not as blocks, because the section allows three blocks and all three are used. {%- endcomment -%}
+          {%- comment -%} 7 Dec 2026: Kumova Žolta, two for 10% off. First slide while the offer runs. Words and switch in snippets/tl-zolta-six. {%- endcomment -%}
+          {%- render 'tl-zolta-six', part: 'slide' -%}
           {%- render 'tl-urgency', mode: 'bar' -%}
           {%- assign slide_index = 0 -%}
           {%- for block in section.blocks -%}

@@ -870,7 +870,7 @@
         "type": "checkbox",
         "id": "tl_zolta_six",
         "label": "Kumova Žolta two-bottle offer is running",
-        "info": "Shows the offer line on the Kumova Žolta page and the progress line in the cart. On since 7 Dec 2026, his word: two or more bottles, 10% off, until sold out. Turn it off the moment the Shopify discount is switched off. The lines hide themselves when fewer than two bottles are left. The announcement bar line and the homepage sentence are plain text and come out separately.",
+        "info": "Shows the offer line on the Kumova Žolta page, the progress line in the cart and the first line of the top bar. On since 7 Dec 2026, his word: two or more bottles, 10% off, until sold out. Turn it off the moment the Shopify discount is switched off. The lines hide themselves when fewer than two bottles are left. The homepage sentence is plain text and comes out separately.",
         "default": false
       },
       {
