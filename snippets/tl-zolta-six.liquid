@@ -16,8 +16,8 @@
   can no longer be reached. Sold out stays up; this line does not.
 
   PARTS
-  · 'line'  the product page, above the button. One line and one link that
-            puts two in the basket. No clock: there is no end date.
+  · 'line'  the product page, above the button: the buy box, two cards,
+            one bottle or two. No clock: there is no end date.
   · 'slide' the top bar, first slide, every page. In code, not as a block:
             the announcement section allows three blocks and all three are
             used, so a fourth block made the whole header file fail to sync
@@ -52,17 +52,86 @@
 {%- case zs_part -%}
 
 {%- when 'line' -%}
-  <p class="tl-zsix">
-    Buy two and 10% comes off. <b class="tl-zsix__pay">{{ zs_pay | money }}</b> for two.
-    <a href="{{ routes.cart_add_url }}?id={{ zs_v.id }}&quantity=2&return_to={{ routes.cart_url }}" rel="nofollow">Add two</a>
-  </p>
+  {%- comment -%}
+    THE BUY BOX, 7 Dec 2026, Julian: "build kumova zolta funnel buy box 2
+    bottles for 10% off". Two cards above the button, after the Overtone and
+    Boom bundle pickers: one bottle at the shelf price, two bottles with the
+    price after the 10% in green. It replaces the one line and its Add two
+    link of the same morning.
+    Without JavaScript one bottle is ticked and the button adds one, so the
+    page never shows a choice the button does not make. With it, two bottles
+    is ticked on load, the button says so with its price, and the form adds
+    two. The sticky bar reads the same quantity (snippets/tl-buybox).
+  {%- endcomment -%}
+  {%- assign zs_each = zs_pay | divided_by: 2 -%}
+  <fieldset class="tl-zbox" data-tl-zbox data-two-label="Add 2 bottles · {{ zs_pay | money | strip_html | escape }}">
+    <legend class="visually-hidden">How many bottles</legend>
+    <label class="tl-zbox__opt">
+      <input type="radio" name="tl-zbox-qty" value="1" checked>
+      <span class="tl-zbox__name">1 bottle</span>
+      <span class="tl-zbox__price">{{ zs_v.price | money }}</span>
+    </label>
+    <label class="tl-zbox__opt">
+      <input type="radio" name="tl-zbox-qty" value="2">
+      <span class="tl-zbox__name">2 bottles <em class="tl-zbox__tag">10% off</em><small>{{ zs_each | money }} a bottle</small></span>
+      <span class="tl-zbox__price tl-zbox__price--pay">{{ zs_pay | money }}</span>
+    </label>
+  </fieldset>
   <style>
-    .tl-zsix{margin:0;font-size:15px;line-height:1.4;color:#1F2328;text-align:left}
-    .product-single__meta .product-block:has(> .tl-zsix){margin:10px 0 8px !important}
-    .tl-zsix__pay{color:#1f7a3a;font-weight:700}
-    .tl-zsix a{color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
-    .tl-zsix a:focus-visible{outline:2px solid #A64029;outline-offset:2px}
+    .tl-zbox{border:0;margin:0;padding:0;min-width:0;display:grid;gap:8px}
+    .product-single__meta .product-block:has(> .tl-zbox){margin:12px 0 10px !important}
+    .tl-zbox__opt{display:grid;grid-template-columns:20px 1fr auto;align-items:center;gap:12px;margin:0;padding:12px 14px;min-height:56px;border:1px solid #B9AC9B;border-radius:6px;background:#fff;color:#1F2328;font-size:15px;line-height:1.3;cursor:pointer;text-transform:none;letter-spacing:0}
+    .tl-zbox__opt:has(input:checked){border-color:#1F2328;box-shadow:inset 0 0 0 1px #1F2328}
+    .tl-zbox__opt input{width:18px;height:18px;margin:0;accent-color:#1F2328}
+    .tl-zbox__opt:has(input:focus-visible){outline:2px solid #A64029;outline-offset:2px}
+    .tl-zbox__name{font-weight:600}
+    .tl-zbox__name small{display:block;font-size:13px;font-weight:400;opacity:.8;margin-top:2px}
+    .tl-zbox__tag{display:inline-block;margin-left:6px;padding:2px 8px;border-radius:999px;background:#1f7a3a;color:#fff;font-size:12px;font-style:normal;font-weight:600;vertical-align:1px}
+    .tl-zbox__price{font-weight:600;white-space:nowrap}
+    .tl-zbox__price--pay{color:#1f7a3a;font-weight:700}
   </style>
+  <script>
+  (function () {
+    var box = document.querySelector('[data-tl-zbox]');
+    if (!box) return;
+    var meta = box.closest('.product-single__meta') || document;
+    function form() {
+      var fs = meta.querySelectorAll('form[action*="/cart/add"]');
+      for (var i = 0; i < fs.length; i++) { if (!fs[i].classList.contains('tl-bb-form')) return fs[i]; }
+      return null;
+    }
+    function apply() {
+      var f = form();
+      if (!f) return false;
+      var picked = box.querySelector('input[name="tl-zbox-qty"]:checked');
+      var q = picked ? picked.value : '1';
+      var input = f.querySelector('input[name="quantity"]');
+      if (!input) {
+        input = document.createElement('input');
+        input.type = 'hidden';
+        input.name = 'quantity';
+        f.appendChild(input);
+      }
+      input.value = q;
+      var text = f.querySelector('[data-add-to-cart-text]');
+      if (text) {
+        if (!box.getAttribute('data-one-label')) box.setAttribute('data-one-label', text.getAttribute('data-default-text') || text.textContent.trim());
+        var label = q === '2' ? box.getAttribute('data-two-label') : box.getAttribute('data-one-label');
+        text.setAttribute('data-default-text', label);
+        text.textContent = label;
+      }
+      return true;
+    }
+    function start() {
+      if (!form()) return;
+      var two = box.querySelector('input[name="tl-zbox-qty"][value="2"]');
+      if (two) two.checked = true;
+      apply();
+    }
+    box.addEventListener('change', apply);
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+  })();
+  </script>
 
 {%- when 'slide' -%}
   <div class="announcement-slider__slide" data-tl-zolta-slide>
