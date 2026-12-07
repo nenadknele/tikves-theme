@@ -19,6 +19,12 @@
             "code": "{% comment %} At-a-glance strip on spirits, cases and sets, 11 Nov 2026. Prints custom.glance word for word, and nothing when it is empty. Logic lives in snippets/tl-buybox.liquid. {% endcomment %}{% render 'tl-buybox', product: product, part: 'glance' %}"
           }
         },
+        "zolta_six": {
+          "type": "custom",
+          "settings": {
+            "code": "{% comment %} Kumova Žolta, two for 10% off, 7 Dec 2026. Prints on the Kumova Žolta page only. Words and switch live in snippets/tl-zolta-six.liquid. {% endcomment %}{% render 'tl-zolta-six', product: product, part: 'line' %}"
+          }
+        },
         "variant_picker": {
           "type": "variant_picker",
           "settings": {
@@ -87,6 +93,7 @@
         "price",
         "bb_glance",
         "bb_bf",
+        "zolta_six",
         "variant_picker",
         "buy_buttons",
         "back_in_stock",

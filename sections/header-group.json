@@ -23,6 +23,14 @@
             "link": "shopify://collections/gifts"
           }
         },
+        "announcement_zolta_six": {
+          "type": "announcement",
+          "settings": {
+            "text": "Kumova Žolta. Buy two,",
+            "link_text": "10% comes off",
+            "link": "shopify://products/kumova-zolta"
+          }
+        },
         "announcement_babuna_iwc": {
           "type": "announcement",
           "disabled": true,
@@ -43,6 +51,7 @@
       },
       "block_order": [
         "announcement_xmas_2026",
+        "announcement_zolta_six",
         "announcement_babuna_iwc",
         "announcement-0"
       ],
