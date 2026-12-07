@@ -22,7 +22,7 @@
         "zolta_six": {
           "type": "custom",
           "settings": {
-            "code": "{% comment %} Kumova Žolta, six for 10% off, 7 Dec 2026. Prints on the Kumova Žolta page only. Words and switch live in snippets/tl-zolta-six.liquid. {% endcomment %}{% render 'tl-zolta-six', product: product, part: 'line' %}"
+            "code": "{% comment %} Kumova Žolta, two for 10% off, 7 Dec 2026. Prints on the Kumova Žolta page only. Words and switch live in snippets/tl-zolta-six.liquid. {% endcomment %}{% render 'tl-zolta-six', product: product, part: 'line' %}"
           }
         },
         "variant_picker": {

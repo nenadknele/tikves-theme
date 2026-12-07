@@ -1,22 +1,23 @@
 {%- comment -%}
-  KUMOVA ŽOLTA · SIX BOTTLES, 10% OFF · 7 Dec 2026
+  KUMOVA ŽOLTA · TWO BOTTLES, 10% OFF · 7 Dec 2026
   Julian, 7 Dec 2026: the Christmas Mix is closed, Kumova Žolta is the push.
-  He picked the offer in chat: six or more bottles of Kumova Žolta, 10% off,
-  until it is sold out. Shopify: DiscountAutomaticNode/2301844914521,
+  He picked six bottles at 10% off at midday, then ruled "two bottles" that
+  afternoon: two or more bottles of Kumova Žolta, 10% off, until it is sold
+  out. The file and the setting keep their first names. Shopify: DiscountAutomaticNode/2301844914521,
   automatic, no end date.
 
-  ONE SWITCH: theme settings, Cart, "Kumova Žolta six-bottle offer is
+  ONE SWITCH: theme settings, Cart, "Kumova Žolta two-bottle offer is
   running" (settings.tl_zolta_six). Turn it off the moment the Shopify
   discount is switched off. The announcement bar line and the homepage
   sentence are plain text in sections/header-group.json and
   templates/index.json: take them out in the same pass.
 
-  IT HIDES ITSELF when fewer than six bottles are left, because the offer
+  IT HIDES ITSELF when fewer than two bottles are left, because the offer
   can no longer be reached. Sold out stays up; this line does not.
 
   PARTS
   · 'line'  the product page, above the button. One line and one link that
-            puts six in the basket. No clock: there is no end date.
+            puts two in the basket. No clock: there is no end date.
   · 'bar'   the cart drawer and the cart page. Shows only when Kumova Žolta
             is in the basket. Says how many more for the 10%.
 
@@ -30,7 +31,7 @@
   assign zs_on = false
   if settings.tl_zolta_six and zs_p != blank and zs_p.available
     assign zs_v = zs_p.selected_or_first_available_variant
-    if zs_v.inventory_management == blank or zs_v.inventory_quantity >= 6
+    if zs_v.inventory_management == blank or zs_v.inventory_quantity >= 2
       assign zs_on = true
     endif
   endif
@@ -40,7 +41,7 @@
 -%}
 {%- if zs_on -%}
 {%- liquid
-  assign zs_full = zs_v.price | times: 6
+  assign zs_full = zs_v.price | times: 2
   assign zs_off = zs_full | times: 10 | divided_by: 100 | floor
   assign zs_pay = zs_full | minus: zs_off
 -%}
@@ -48,8 +49,8 @@
 
 {%- when 'line' -%}
   <p class="tl-zsix">
-    Buy six and 10% comes off. <b class="tl-zsix__pay">{{ zs_pay | money }}</b> for six.
-    <a href="{{ routes.cart_add_url }}?id={{ zs_v.id }}&quantity=6&return_to={{ routes.cart_url }}" rel="nofollow">Add six</a>
+    Buy two and 10% comes off. <b class="tl-zsix__pay">{{ zs_pay | money }}</b> for two.
+    <a href="{{ routes.cart_add_url }}?id={{ zs_v.id }}&quantity=2&return_to={{ routes.cart_url }}" rel="nofollow">Add two</a>
   </p>
   <style>
     .tl-zsix{margin:0;font-size:15px;line-height:1.4;color:#1F2328;text-align:left}
@@ -84,8 +85,8 @@
       return n;
     }
     function words(n) {
-      if (n >= 6) return '10% is off your Kumova Žolta.';
-      return 'Add ' + (6 - n) + ' more Kumova Žolta and 10% comes off.';
+      if (n >= 2) return '10% is off your Kumova Žolta.';
+      return 'Add 1 more Kumova Žolta and 10% comes off.';
     }
     function paint() {
       var n = count();
