@@ -72,7 +72,9 @@
 
   function threshold() {
     var d = document.querySelector('[data-tl-delivery]');
-    return d ? (parseInt(d.dataset.threshold, 10) || 0) : 0;
+    var base = d ? (parseInt(d.dataset.threshold, 10) || 0) : 0;
+    // Same figure as the delivery bar: TL.deliveryThreshold in tl-dates.
+    return (window.TL && TL.deliveryThreshold) ? TL.deliveryThreshold(base) : base;
   }
 
   function img(src) {
