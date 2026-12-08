@@ -75,6 +75,19 @@
   Both snippets ask this one helper: snippets/tl-delivery-summary.liquid and
   snippets/tl-cart-recommend.liquid.
 
+  THE SINGLE VINEYARDS OFFER, 8 Dec 2026, his word "10% and free delivery",
+  then "fix it" on the cart line. Two automatic discounts run in Shopify until
+  the Christmas order-by moment: 10% off The Single Vineyards, and free
+  delivery to England, Scotland and Wales on baskets of £92 or more. The set
+  is £92.70 after the 10%, so against £100 the bar said it was £7.30 short
+  while checkout ships it free.
+  TL.deliveryThreshold(base, t) is the figure the bar and the "Delivery is
+  free with this" row count to: 9200 from setOfferStart to xmasEnd, and the
+  base figure (the delivery block's data-threshold) at every other time. It
+  goes back to £100 at the order-by moment with no further merge. The small
+  line under the Check out button still says £100 or more, which stays true
+  as the standing rule.
+
   COUNTING: days are calendar days in UK time, today included, so on Monday
   14 December it reads 3 days left (14, 15, 16). In the last 48 hours it
   counts hours, rounded up. On the deadline's own day it says Last day.
@@ -130,6 +143,7 @@
       xmasEnd: Date.UTC(2026, 11, 16, 23, 59, 59),
       mixStart: Date.UTC(2026, 11, 4, 0, 0, 0),
       mixOpenerEnd: Date.UTC(2026, 11, 6, 23, 59, 59),
+      setOfferStart: Date.UTC(2026, 11, 8, 9, 35, 0),
       giftEnd: Date.UTC(2026, 11, 24, 23, 59, 59)
     };
     // The Mix ends at the Christmas order-by moment: one date, not two.
@@ -177,6 +191,11 @@
       if (!offer(t == null ? now() : t)) return paid;
       var full = cart.original_total_price;
       return typeof full === 'number' ? full : paid;
+    }
+    function deliveryThreshold(base, t) {
+      var at = t == null ? now() : t;
+      if (at >= D.setOfferStart && at <= D.xmasEnd && base > 9200) return 9200;
+      return base;
     }
     function bfDepth(t) {
       return BFD && offer(t == null ? now() : t) === 'bf' ? BFD : 0;
@@ -226,7 +245,7 @@
     if (p0.mixLive) root.classList.add('tl-mix-live');
     if (p0.mixOpener) root.classList.add('tl-mix-opener');
     if (bfDepth(t0)) root.classList.add('tl-bf-price');
-    window.TL = { dates: D, phase: phase, offer: offer, deliveryTotal: deliveryTotal, left: left, texts: texts, bfDepth: bfDepth, bfPay: bfPay, now: now, pinned: fixed != null };
+    window.TL = { dates: D, phase: phase, offer: offer, deliveryTotal: deliveryTotal, deliveryThreshold: deliveryThreshold, left: left, texts: texts, bfDepth: bfDepth, bfPay: bfPay, now: now, pinned: fixed != null };
   })();
 </script>
 <style>
