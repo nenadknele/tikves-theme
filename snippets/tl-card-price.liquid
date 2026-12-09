@@ -12,7 +12,7 @@
   here from the depth setting; snippets/tl-dates says when, by the
   html class tl-bf-price. Not on the gift card, a sale price, a
   "from" price, or anything sold out or unpriced. On a copy it is
-  rendered whatever the switch says, so ?tl_now= can show it.
+  rendered only with the switch on (9 Dec 2026), so ?tl_now= can show it.
   The cut rounds the half penny down, as checkout does (10 Nov 2026).
 
   Takes:
@@ -27,10 +27,29 @@
   if product.compare_at_price > product.price
     assign tl_cw_on_sale = true
   endif
-  if settings.tl_bf_price or theme.role != 'main'
-    if settings.tl_bf_depth != blank
-      assign tl_cw_d = settings.tl_bf_depth | plus: 0
+  comment
+    9 Dec 2026. The green price and the "Was" price were printed into every
+    card's HTML whenever the switch was on, and only hidden by CSS outside
+    the weekend. Search engines and AI assistants read that as a live offer.
+    Now nothing for tl-cw is printed unless the switch is on, and on the
+    published theme only inside the window plus a day either side, the same
+    gate as snippets/tl-buybox. On a copy the switch alone decides, so
+    ?tl_now= still previews it with the switch on.
+    Fri 27 Nov 2026 00:00 UTC = 1795737600 · Thu 3 Dec 2026 23:59:59 UTC = 1796342399.
+  endcomment
+  assign tl_cw_live = false
+  if settings.tl_bf_price
+    if theme.role != 'main'
+      assign tl_cw_live = true
+    else
+      assign tl_cw_now = 'now' | date: '%s' | plus: 0
+      if tl_cw_now >= 1795651200 and tl_cw_now <= 1796428799
+        assign tl_cw_live = true
+      endif
     endif
+  endif
+  if tl_cw_live and settings.tl_bf_depth != blank
+    assign tl_cw_d = settings.tl_bf_depth | plus: 0
   endif
   assign tl_cw_int = tl_cw_d | floor
   if tl_cw_int == tl_cw_d and tl_cw_d >= 1 and tl_cw_d <= 99
