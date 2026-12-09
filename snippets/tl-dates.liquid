@@ -120,7 +120,11 @@
 {% endcomment %}
 {%- liquid
   assign tl_bfp_d = 0
-  if settings.tl_bf_price or theme.role != 'main'
+  comment
+    9 Dec 2026: the switch decides on a copy too, so with it off the
+    basket's recommendations show no crossed-out price on any theme.
+  endcomment
+  if settings.tl_bf_price
     if settings.tl_bf_depth != blank
       assign tl_bfp_d = settings.tl_bf_depth | plus: 0
     endif

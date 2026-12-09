@@ -95,9 +95,10 @@
     assign tl_d = 0
   endif
   if tl_d > 0
-    if theme.role != 'main'
+    if theme.role != 'main' and settings.tl_bf_price
       comment
-        A copy, for preview: rendered whatever the switch says, and the
+        A copy, for preview: rendered only with the switch on (9 Dec 2026,
+        so a copy with the switch off has no "Was" price in its source), and the
         script below decides by TL.now(), so ?tl_now= shows any date.
       endcomment
       assign tl_bf_on = true
