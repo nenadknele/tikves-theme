@@ -57,8 +57,23 @@
                   {%- if block.settings.text != blank -%}
                     <span class="announcement-text">{{ block.settings.text }}</span>
                   {%- endif -%}
-                  {%- if block.settings.link_text != blank -%}
-                    <span class="announcement-link-text">{{ block.settings.link_text }}</span>
+                  {%- comment -%}
+                    9 Dec 2026. Free delivery starts at £92 until the Christmas order-by
+                    moment (the Shopify discount "Free delivery until Wednesday 16 December",
+                    set on his word of 8 Dec). The cart counts to £92 since pull request 159;
+                    the bar still said £100. Until one hour before that moment, a block whose
+                    link text names £100 reads £92 with the date instead. The hour is for
+                    cached pages, so the bar never promises £92 after it ends. After that the
+                    block's own words print again with no further merge.
+                    Wed 16 Dec 2026 23:59:59 UTC = 1797465599.
+                  {%- endcomment -%}
+                  {%- assign tl_bar_link_text = block.settings.link_text -%}
+                  {%- assign tl_bar_now = 'now' | date: '%s' | plus: 0 -%}
+                  {%- if tl_bar_now <= 1797461999 and tl_bar_link_text contains '£100' -%}
+                    {%- assign tl_bar_link_text = 'of £92 or more until 16 December' -%}
+                  {%- endif -%}
+                  {%- if tl_bar_link_text != blank -%}
+                    <span class="announcement-link-text">{{ tl_bar_link_text }}</span>
                   {%- endif -%}
                 {%- if block.settings.link != blank -%}
                   </a>
