@@ -471,6 +471,19 @@
     background-color: var(--colorTextBody);
     color: var(--colorBtnPrimaryText);
   }
+  /* Back link under a wine page and a journal article, 10 Dec 2026, his
+     word: the "Back to ..." button was too big on the phone. The theme
+     stretches it edge to edge with tall padding there, and with round
+     buttons that made one huge pill. It now sizes to its words, the same
+     height as the Add to cart button on the cards. */
+  @media only screen and (max-width: 768px) {
+    .btn.return-link {
+      width: auto;
+      max-width: calc(100% - 34px);
+      padding: 13px 24px;
+      line-height: 1.3;
+    }
+  }
 {% endstyle %}
 {%- if template.name == 'cart' -%}
 {% style %}
