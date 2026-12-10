@@ -59,6 +59,27 @@
           "addressCountry": "GB"
         },
         "vatID": "GB227226129",
+        {%- comment -%}
+          Returns, shop-wide. 10 Dec 2026. Read from the live Refund and
+          Returns Policy, section 2, the same day: cancel up to 14 days after
+          delivery, return unopened bottles by post, the customer pays the
+          return. Google's format holds only those four facts. The policy
+          itself says more (unopened bottles only, the opened-bottle
+          guarantee, faults), and the link below points at it. IF THE POLICY'S
+          WINDOW OR WHO PAYS EVER CHANGES, CHANGE THESE LINES IN THE SAME PASS.
+          Delivery charges are not here on purpose: England and Scotland and
+          Wales pay different rates, and one wrong rate is worse than none.
+        {%- endcomment %}
+        "hasMerchantReturnPolicy": {
+          "@type": "MerchantReturnPolicy",
+          "applicableCountry": "GB",
+          "returnPolicyCountry": "GB",
+          "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+          "merchantReturnDays": 14,
+          "returnMethod": "https://schema.org/ReturnByMail",
+          "returnFees": "https://schema.org/ReturnFeesCustomerResponsibility",
+          "merchantReturnLink": {{ shop.url | append: '/policies/refund-policy' | json }}
+        },
         "sameAs": {{ same_as_list | json }}
       },
       {
