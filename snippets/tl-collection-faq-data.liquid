@@ -1,0 +1,55 @@
+{%- comment -%}
+  Question and answer structured data for a collection page. 10 Dec 2026.
+  Rendered from layout/theme.liquid, in the head, on collection pages only.
+
+  It prints nothing unless the collection description holds the heading
+  <h2>Questions people ask</h2>. Under that heading every <h3> is read as a
+  question and the text up to the next <h3> as its answer. So the markup is
+  the page's own words: edit the description in Shopify and this follows,
+  with no second copy to keep in step. First used on /collections/macedonian-wine.
+
+  Nothing a shopper sees changes. Search engines and AI assistants can read
+  the questions and answers as a set.
+{%- endcomment -%}
+{%- if request.page_type == 'collection' and collection.description contains '<h2>Questions people ask</h2>' -%}
+  {%- liquid
+    assign tl_faq_block = collection.description | split: '<h2>Questions people ask</h2>' | last
+    assign tl_faq_block = tl_faq_block | split: '<h2' | first
+    assign tl_faq_items = tl_faq_block | split: '<h3>'
+    assign tl_faq_count = 0
+    for tl_faq_item in tl_faq_items
+      if tl_faq_item contains '</h3>'
+        assign tl_faq_count = tl_faq_count | plus: 1
+      endif
+    endfor
+    assign tl_faq_n = 0
+  -%}
+  {%- if tl_faq_count > 0 -%}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {%- for tl_faq_item in tl_faq_items -%}
+        {%- if tl_faq_item contains '</h3>' -%}
+          {%- liquid
+            assign tl_faq_parts = tl_faq_item | split: '</h3>'
+            assign tl_faq_q = tl_faq_parts | first | strip_html | strip
+            assign tl_faq_a = tl_faq_parts | last | strip_html | strip_newlines | strip
+            assign tl_faq_n = tl_faq_n | plus: 1
+          -%}
+      {
+        "@type": "Question",
+        "name": {{ tl_faq_q | json }},
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": {{ tl_faq_a | json }}
+        }
+      }{% if tl_faq_n < tl_faq_count %},{% endif %}
+        {%- endif -%}
+      {%- endfor -%}
+    ]
+  }
+  </script>
+  {%- endif -%}
+{%- endif -%}
