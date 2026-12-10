@@ -100,7 +100,7 @@
           <div class="cart__item-row text-center">
             <small>
               {% comment %} 24 Nov 2026, his word in chat: the charges are said here, so the cost is not first seen at checkout. Same sentence as the product page. Static on purpose: it does not depend on the basket, so it cannot go stale when a bottle is added. {% endcomment %}
-              Delivery is £10 to England, £15 to Scotland and Wales, and free on orders of £100 or more.<br />
+              Delivery is £10 to England, £15 to Scotland and Wales, and {% render 'tl-free-delivery-words' %}.<br />
             </small>
           </div>
 
