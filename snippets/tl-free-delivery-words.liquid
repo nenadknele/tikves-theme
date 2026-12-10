@@ -1,0 +1,21 @@
+{%- comment -%}
+  The free delivery words in the delivery sentence on the wine page, the cart
+  page and the cart drawer. 10 Dec 2026, his word in chat ("next fix").
+
+  The standing rule is free delivery on £100 or more. Until the Christmas
+  order-by moment a Shopify automatic discount gives free delivery to England,
+  Scotland and Wales on £92 or more (his ruling of 8 Dec 2026, The Single
+  Vineyards offer). The top bar and the cart's progress bar already say £92.
+  This makes the sentence agree with them.
+
+  Same moment as snippets/announcement-bar.liquid: 1797461999 is one hour
+  before Wed 16 Dec 2026 23:59:59 UTC. The hour is for cached pages. After it
+  the sentence reads £100 again with no further merge.
+  IF THE £92 DISCOUNT'S END OR FIGURE MOVES IN SHOPIFY, THIS MOVES WITH IT.
+{%- endcomment -%}
+{%- assign tl_fdw_now = 'now' | date: '%s' | plus: 0 -%}
+{%- if tl_fdw_now <= 1797461999 -%}
+free on orders of £92 or more until 16 December
+{%- else -%}
+free on orders of £100 or more
+{%- endif -%}
