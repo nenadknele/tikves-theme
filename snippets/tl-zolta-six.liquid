@@ -63,18 +63,26 @@
     is ticked on load, the button says so with its price, and the form adds
     two. The sticky bar reads the same quantity (snippets/tl-buybox).
   {%- endcomment -%}
+  {%- comment -%}
+    SIZES, 14 Dec 2026, Julian: Kumova Žolta comes in 70cl and 1L, one page,
+    a size choice, and the two-bottle offer counts both (the Shopify discount
+    is set on the product, so any two bottles of Žolta, either size, take
+    the 10%). The cards follow the size picked: prices come from the variant
+    list below and are worked out the same way, the cut rounded down.
+  {%- endcomment -%}
   {%- assign zs_each = zs_pay | divided_by: 2 -%}
-  <fieldset class="tl-zbox" data-tl-zbox data-two-label="Add 2 bottles · {{ zs_pay | money | strip_html | escape }}">
+  {%- capture zs_vars -%}[{%- for v in zs_p.variants -%}{"id":{{ v.id }},"price":{{ v.price }},"managed":{% if v.inventory_management == 'shopify' %}true{% else %}false{% endif %},"qty":{{ v.inventory_quantity | default: 0 }},"available":{{ v.available }}}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}]{%- endcapture -%}
+  <fieldset class="tl-zbox" data-tl-zbox data-vid="{{ zs_v.id }}" data-variants="{{ zs_vars | escape }}" data-money="{{ shop.money_format | escape }}" data-two-label="Add 2 bottles · {{ zs_pay | money | strip_html | escape }}">
     <legend class="visually-hidden">How many bottles</legend>
     <label class="tl-zbox__opt">
       <input type="radio" name="tl-zbox-qty" value="1" checked>
       <span class="tl-zbox__name">1 bottle</span>
-      <span class="tl-zbox__price">{{ zs_v.price | money }}</span>
+      <span class="tl-zbox__price" data-tl-zbox-one>{{ zs_v.price | money }}</span>
     </label>
-    <label class="tl-zbox__opt">
+    <label class="tl-zbox__opt" data-tl-zbox-twoopt>
       <input type="radio" name="tl-zbox-qty" value="2">
-      <span class="tl-zbox__name">2 bottles <em class="tl-zbox__tag">10% off</em><small>{{ zs_each | money }} a bottle</small></span>
-      <span class="tl-zbox__price tl-zbox__price--pay">{{ zs_pay | money }}</span>
+      <span class="tl-zbox__name">2 bottles <em class="tl-zbox__tag">10% off</em><small data-tl-zbox-each>{{ zs_each | money }} a bottle</small></span>
+      <span class="tl-zbox__price tl-zbox__price--pay" data-tl-zbox-pay>{{ zs_pay | money }}</span>
     </label>
   </fieldset>
   <style>
@@ -125,11 +133,53 @@
       }
       return true;
     }
+    var vars = [];
+    try { vars = JSON.parse(box.getAttribute('data-variants')) || []; } catch (e) {}
+    var fmt = box.getAttribute('data-money') || '£{{amount}}';
+    function money(c) {
+      var a = (c / 100).toFixed(2);
+      return fmt.replace(/\{\{\s*amount[a-z_]*\s*\}\}/, a).replace(/<[^>]*>/g, '');
+    }
+    function variantId() {
+      var f = form();
+      var i = f && f.querySelector('[name="id"]');
+      return i ? String(i.value) : box.getAttribute('data-vid');
+    }
+    var shown = box.getAttribute('data-vid');
+    function size() {
+      var id = variantId();
+      if (!id || id === shown) return;
+      var v = null;
+      for (var i = 0; i < vars.length; i++) { if (String(vars[i].id) === id) v = vars[i]; }
+      if (!v) return;
+      shown = id;
+      var full = v.price * 2;
+      var pay = full - Math.floor(full * 10 / 100);
+      var one = box.querySelector('[data-tl-zbox-one]');
+      var each = box.querySelector('[data-tl-zbox-each]');
+      var payEl = box.querySelector('[data-tl-zbox-pay]');
+      if (one) one.textContent = money(v.price);
+      if (each) each.textContent = money(Math.floor(pay / 2)) + ' a bottle';
+      if (payEl) payEl.textContent = money(pay);
+      box.setAttribute('data-two-label', 'Add 2 bottles · ' + money(pay));
+      var twoOpt = box.querySelector('[data-tl-zbox-twoopt]');
+      var canTwo = v.available && (!v.managed || v.qty >= 2);
+      if (twoOpt) twoOpt.hidden = !canTwo;
+      if (!canTwo) { var o = box.querySelector('input[name="tl-zbox-qty"][value="1"]'); if (o) o.checked = true; }
+      box.removeAttribute('data-one-label');
+      apply();
+    }
     function start() {
       if (!form()) return;
       var two = box.querySelector('input[name="tl-zbox-qty"][value="2"]');
       if (two) two.checked = true;
       apply();
+      size();
+      // The size picker swaps the variant id and redraws the button text
+      // without a page load, so the cards and the button are read again
+      // after each change.
+      meta.addEventListener('change', function () { setTimeout(function () { size(); apply(); }, 150); });
+      setInterval(size, 500);
     }
     box.addEventListener('change', apply);
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
