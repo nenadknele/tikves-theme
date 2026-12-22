@@ -315,7 +315,7 @@
   {%- if product.available -%}
   {%- unless product.has_only_default_variant -%}<div data-kit-refresh="tl-stockline">{%- endunless -%}
   {%- if tl_v.inventory_management == blank or tl_v.inventory_quantity > 0 -%}
-    <p class="tl-bb-stockline"><span class="tl-bb-dot" aria-hidden="true"></span><span>{{ 'products.product.in_stock_label' | t }}</span>{%- if tl_v.inventory_management == 'shopify' and tl_v.inventory_quantity > 0 and tl_v.inventory_quantity <= 12 -%}<span class="tl-bb-stockline__left">Only {{ tl_v.inventory_quantity }} left.</span>{%- endif -%}</p>
+    <p class="tl-bb-stockline"><span class="tl-bb-dot" aria-hidden="true"></span><span>{{ 'products.product.in_stock_label' | t }}</span>{%- if tl_v.inventory_management == 'shopify' and tl_v.inventory_quantity > 0 and tl_v.inventory_quantity <= 25 -%}<span class="tl-bb-stockline__left">Only {{ tl_v.inventory_quantity }} left.</span>{%- endif -%}</p>
   {%- endif -%}
   {%- unless product.has_only_default_variant -%}</div>{%- endunless -%}
   {%- endif -%}
