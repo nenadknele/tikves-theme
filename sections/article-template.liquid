@@ -3,6 +3,15 @@
   if comment.status == 'pending'
     assign number_of_comments = article.comments_count | plus: 1
   endif
+  comment
+    22 Dec 2026, his yes in chat: the date a post was last reworked, set by
+    hand per post in the article metafield custom.reworked_on (a date). Where
+    it is set the post says "Updated" and the date beside the publish date,
+    and dateModified below carries it. Where it is not set nothing changes.
+    Not article.updated_at, which moves on any small edit.
+    TO UNDO: delete the lines that use tl_reworked.
+  endcomment
+  assign tl_reworked = article.metafields.custom.reworked_on.value
 -%}
 
 {%- if section.settings.image_hero and article.image -%}
@@ -35,6 +44,7 @@
                 {%- endif -%}
                 {%- if section.settings.blog_show_date -%}
                   {{ article.published_at | time_tag: format: 'month_day_year' }}
+                  {%- if tl_reworked != blank %} &middot; Updated {{ tl_reworked | time_tag: format: 'month_day_year' }}{% endif -%}
                 {%- endif -%}
               </div>
             {%- endif -%}
@@ -74,6 +84,7 @@
             {%- endif -%}
             {%- if section.settings.blog_show_date -%}
               {{ article.published_at | time_tag: format: 'month_day_year' }}
+              {%- if tl_reworked != blank %} &middot; Updated {{ tl_reworked | time_tag: format: 'month_day_year' }}{% endif -%}
             {%- endif -%}
           </div>
         {%- endif -%}
@@ -329,7 +340,7 @@
     ],
   {% endif %}
   "datePublished": {{ article.published_at | date: '%Y-%m-%dT%H:%M:%SZ' | json }},
-  "dateModified": {{ article.updated_at | date: '%Y-%m-%dT%H:%M:%SZ' | json }},
+  "dateModified": {% if tl_reworked != blank %}{{ tl_reworked | date: '%Y-%m-%d' | json }}{% else %}{{ article.updated_at | date: '%Y-%m-%dT%H:%M:%SZ' | json }}{% endif %},
   "dateCreated": {{ article.created_at | date: '%Y-%m-%dT%H:%M:%SZ' | json }},
   "author": {
     "@type": "Person",
