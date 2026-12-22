@@ -33,6 +33,16 @@
 {%- endcomment -%}
 {%- liquid
   assign bis_key = 'XP7Hid'
+  comment
+    22 Dec 2026, his yes in chat: a case or a set is not a bottle, so it
+    gets its own words. Read from the product type, as snippets/tl-buybox does.
+  endcomment
+  assign bis_text = "Leave your email and we'll write once, when this bottle is back."
+  assign bis_fine = "One email about this bottle. Nothing else unless you sign up for it. You must be 18 or over."
+  if product.type contains 'Case' or product.type contains 'Set'
+    assign bis_text = "Leave your email and we'll write once, when it's back in stock."
+    assign bis_fine = "One email about this. Nothing else unless you sign up for it. You must be 18 or over."
+  endif
   assign bis_any = false
   for v in product.variants
     if v.available == false and v.inventory_management == 'shopify' and v.inventory_policy == 'deny'
@@ -65,12 +75,12 @@
     }
   </script>
   <form class="tl-bis__form" data-tl-bis-form novalidate>
-    <p class="tl-bis__text">Leave your email and we'll write once, when this bottle is back.</p>
+    <p class="tl-bis__text">{{ bis_text }}</p>
     <label for="tl-bis-email-{{ product.id }}" class="hidden-label">Your email</label>
     <input type="email" id="tl-bis-email-{{ product.id }}" name="email" class="tl-bis__input" placeholder="Your email" autocomplete="email" autocorrect="off" autocapitalize="off" spellcheck="false" required>
     <button type="submit" class="tl-bis__btn" data-tl-bis-submit>Email me when it's back</button>
     <p class="tl-bis__error" data-tl-bis-error role="alert" hidden>That didn't go through. Please try again.</p>
-    <p class="tl-bis__fine">One email about this bottle. Nothing else unless you sign up for it. You must be 18 or over.</p>
+    <p class="tl-bis__fine">{{ bis_fine }}</p>
   </form>
   <p class="tl-bis__done" data-tl-bis-done role="status" tabindex="-1" hidden>Done. We'll email you once, when it's back.</p>
 </div>
