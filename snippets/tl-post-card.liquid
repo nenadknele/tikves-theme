@@ -1,0 +1,87 @@
+{%- comment -%}
+  TIKVES LONDON . THE BOTTLE CARD INSIDE A JOURNAL POST . 21 Dec 2026
+
+  Julian's word, 19 Dec 2026 ("go" to the four journal fixes) and 21 Dec
+  2026 ("go through the research paper and see what we can improve").
+  A search visitor on a post sees the bottle with its live price and can
+  put it in the cart from the post.
+
+  Rendered by sections/article-template wherever the post body carries a
+  paragraph with the class tl-card. Nothing about the bottle is typed into
+  the theme or the post: the picture, the name, the price, the stars and
+  the stock state are all read from the product. The markup and the Add to
+  cart form are the homepage card's (sections/tikves-singles), so the price
+  goes through snippets/tl-card-price and the button through
+  snippets/tikves-gatc-handler, and the cart drawer opens the same way.
+
+  Takes:
+    product  the product. A bottle, a set or a case.
+    line     optional. The post's own line for this bottle, from data-line
+             on the paragraph. Without it the card prints the product's
+             custom.tile_line. Sets and cases have none, so they print no
+             line unless the post gives one.
+
+  Sold out: a disabled Sold Out button, as on the homepage card. The name
+  and the picture still lead to the product page. The email box for "tell
+  me when it is back" is pull request 137, not merged when this was
+  written; it joins this card after that.
+  More than one size: the button goes to the product page, as on the
+  homepage card, and the price reads "from".
+
+  TO UNDO: delete this file and put {{ article.content }} back in
+  sections/article-template.
+{%- endcomment -%}
+{%- liquid
+  assign pc_v = product.selected_or_first_available_variant | default: product.variants.first
+  assign pc_img = product.featured_media.preview_image
+  assign pc_line = line
+  if pc_line == blank
+    assign pc_line = product.metafields.custom.tile_line.value
+  endif
+  assign pc_abv = product.metafields.wine.abv.value
+  assign pc_money = product.price | money
+  assign pc_plain = pc_money
+  if product.price_varies
+    assign pc_plain = 'products.general.from_text_html' | t: price: pc_money
+  endif
+-%}
+<div class="tl-pc" data-product-handle="{{ product.handle }}">
+  <a class="tl-pc__frame" href="{{ product.url }}" tabindex="-1" aria-hidden="true">
+    {%- if pc_img != blank -%}
+      <img
+        src="{{ pc_img | image_url: width: 400 }}"
+        srcset="{{ pc_img | image_url: width: 200 }} 200w, {{ pc_img | image_url: width: 400 }} 400w, {{ pc_img | image_url: width: 600 }} 600w"
+        sizes="(min-width: 769px) 180px, 34vw"
+        alt=""
+        width="{{ pc_img.width }}"
+        height="{{ pc_img.height }}"
+        loading="lazy">
+    {%- endif -%}
+  </a>
+  <div class="tl-pc__meta">
+    <a class="tl-pc__title" href="{{ product.url }}">{{ product.title }}</a>
+    {%- capture pc_stars -%}{%- render 'tikves-review-stars', product: product -%}{%- endcapture -%}
+    {%- if pc_stars != blank -%}<div class="tl-pc__stars">{{ pc_stars }}</div>{%- endif -%}
+    {%- if pc_line != blank or pc_abv != blank -%}
+      <div class="tl-pc__line">
+        {{- pc_line -}}
+        {%- if pc_line != blank and pc_abv != blank %} · {% endif -%}
+        {%- if pc_abv != blank -%}{{ pc_abv }} ABV{%- endif -%}
+      </div>
+    {%- endif -%}
+    <div class="tl-pc__price">{%- render 'tl-card-price', product: product, plain: pc_plain -%}</div>
+  </div>
+  <div class="tl-pc__buy">
+    {%- if product.available == false -%}
+      <button type="button" class="tl-pc__btn" disabled aria-disabled="true">{{ 'products.product.sold_out' | t }}</button>
+    {%- elsif product.variants.size > 1 -%}
+      <a class="tl-pc__btn" href="{{ product.url }}">{{ 'products.product.add_to_cart' | t }}</a>
+    {%- else -%}
+      <form class="tl-pc__form" action="{{ routes.cart_add_url }}" method="post" data-tk-gatc>
+        <input type="hidden" name="id" value="{{ pc_v.id }}">
+        <input type="hidden" name="quantity" value="1">
+        <button type="submit" class="tl-pc__btn">{{ 'products.product.add_to_cart' | t }}</button>
+      </form>
+    {%- endif -%}
+  </div>
+</div>

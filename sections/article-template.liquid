@@ -85,8 +85,122 @@
     {%- endunless -%}
 
     <div class="article__body rte">
-      {{ article.content }}
+      {%- comment -%}
+        21 Dec 2026, Julian's word of 19 and 21 Dec: a bottle card inside the
+        post, with the live price and Add to cart (snippets/tl-post-card).
+        HOW A POST ASKS FOR ONE. A paragraph with the class tl-card that
+        holds a link to the product:
+          <p class="tl-card"><a class="btn" href="/products/kratosija">Buy the bottle</a></p>
+        The card takes that paragraph's place. The product is read from the
+        link, so nothing is typed twice and no metafield is needed. A post
+        can carry as many as it likes, each where its paragraph sits.
+        Optional, the post's own line for the bottle:
+          <p class="tl-card" data-line="It's the one we mull."> ... </p>
+        A post with no such paragraph prints exactly as before. If the
+        product can't be found (a typo, a draft), the paragraph prints as
+        the plain button it is. Feeds and the structured data below still
+        read the post body, where it is a plain link.
+        TO UNDO: put {{ article.content }} back here and delete the style
+        block under the article.
+      {%- endcomment -%}
+      {%- liquid
+        assign tl_pc_chunks = article.content | split: '<p class="tl-card"'
+        assign tl_pc_any = false
+      -%}
+      {%- for tl_pc_chunk in tl_pc_chunks -%}
+        {%- if forloop.first -%}
+          {{ tl_pc_chunk }}
+          {%- continue -%}
+        {%- endif -%}
+        {%- liquid
+          assign tl_pc_head = tl_pc_chunk | split: '>' | first
+          assign tl_pc_after = tl_pc_chunk | remove_first: tl_pc_head | remove_first: '>'
+          assign tl_pc_inner = tl_pc_after | split: '</p>' | first
+          assign tl_pc_rest = tl_pc_after | remove_first: tl_pc_inner | remove_first: '</p>'
+          assign tl_pc_handle = ''
+          if tl_pc_inner contains '/products/'
+            assign tl_pc_bits = tl_pc_inner | split: '/products/'
+            assign tl_pc_handle = tl_pc_bits[1] | split: '"' | first | split: '?' | first | split: '#' | first
+          endif
+          assign tl_pc_line = ''
+          if tl_pc_head contains 'data-line="'
+            assign tl_pc_bits = tl_pc_head | split: 'data-line="'
+            assign tl_pc_line = tl_pc_bits[1] | split: '"' | first
+          endif
+          assign tl_pc_product = all_products[tl_pc_handle]
+        -%}
+        {%- if tl_pc_handle != blank and tl_pc_product.id != blank -%}
+          {%- render 'tl-post-card', product: tl_pc_product, line: tl_pc_line -%}
+          {%- assign tl_pc_any = true -%}
+        {%- else -%}
+          <p>{{ tl_pc_inner }}</p>
+        {%- endif -%}
+        {{ tl_pc_rest }}
+      {%- endfor -%}
     </div>
+    {%- if tl_pc_any -%}
+      {%- render 'tikves-gatc-handler' -%}
+      {% style %}
+        /* The bottle card in a post, 21 Dec 2026. White on the Paper page,
+           picture left, words right, the button across the bottom. */
+        .article__body .tl-pc {
+          display: grid;
+          grid-template-columns: 34% minmax(0, 1fr);
+          gap: 14px 16px;
+          align-items: center;
+          margin: 28px 0;
+          padding: 14px;
+          background: #FFFFFF;
+          border: 1px solid #B9AC9B;
+        }
+        .article__body .tl-pc__frame { display: block; aspect-ratio: 4 / 5; background: #F6EEE8; overflow: hidden; }
+        .article__body .tl-pc__frame img { width: 100%; height: 100%; object-fit: contain; display: block; margin: 0; }
+        .article__body .tl-pc__meta { min-width: 0; }
+        #MainContent .rte .tl-pc a.tl-pc__title {
+          display: block;
+          margin: 0 0 4px;
+          font-size: 20px;
+          line-height: 1.25;
+          font-weight: 400;
+          text-decoration: none;
+          color: #1F2328;
+        }
+        .article__body .tl-pc__stars { margin: 0 0 4px; line-height: 1; }
+        .article__body .tl-pc__stars .tl-stars { margin: 0; }
+        .article__body .tl-pc__line { margin: 0 0 6px; font-size: 14px; line-height: 1.4; opacity: 0.75; }
+        .article__body .tl-pc__price { margin: 0; font-size: 17px; }
+        .article__body .tl-pc__buy { grid-column: 1 / -1; }
+        .article__body .tl-pc__form { margin: 0; }
+        #MainContent .rte .tl-pc .tl-pc__btn {
+          display: block;
+          width: 100%;
+          box-sizing: border-box;
+          padding: 15px 18px;
+          border: 1px solid #A64029;
+          border-radius: 999px;
+          background: #A64029;
+          color: #FFFFFF;
+          font-size: 13px;
+          font-weight: 400;
+          letter-spacing: 0.1em;
+          text-transform: uppercase;
+          text-align: center;
+          text-decoration: none;
+          cursor: pointer;
+          line-height: 1.3;
+          transition: background-color 0.15s ease, border-color 0.15s ease;
+        }
+        #MainContent .rte .tl-pc .tl-pc__btn:hover { background: #8E3623; border-color: #8E3623; color: #FFFFFF; }
+        #MainContent .rte .tl-pc .tl-pc__btn[disabled] { background: transparent; color: #1F2328; border-color: #B9AC9B; opacity: 0.7; cursor: default; }
+        @media only screen and (min-width: 769px) {
+          .article__body .tl-pc { grid-template-columns: 180px minmax(0, 1fr); gap: 16px 24px; padding: 18px; }
+          #MainContent .rte .tl-pc a.tl-pc__title { font-size: 24px; }
+          .article__body .tl-pc__frame { grid-row: 1 / span 2; }
+          .article__body .tl-pc__meta { align-self: end; }
+          .article__body .tl-pc__buy { grid-column: 2; align-self: start; max-width: 320px; }
+        }
+      {% endstyle %}
+    {%- endif -%}
 
     {%- if section.settings.social_sharing_blog -%}
       {%- render 'social-sharing', share_title: article.title, share_permalink: article.url, share_image: article.image -%}
