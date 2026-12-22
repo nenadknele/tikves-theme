@@ -62,7 +62,15 @@
     <a class="tl-pc__title" href="{{ product.url }}">{{ product.title }}</a>
     {%- capture pc_stars -%}{%- render 'tikves-review-stars', product: product -%}{%- endcapture -%}
     {%- if pc_stars != blank -%}<div class="tl-pc__stars">{{ pc_stars }}</div>{%- endif -%}
-    {%- if pc_line != blank or pc_abv != blank -%}
+    {%- comment -%}
+      22 Dec 2026: a post's own line is a sentence, so the ABV goes on a
+      line of its own under it. The short tile line keeps the ABV beside it,
+      as on the homepage cards.
+    {%- endcomment -%}
+    {%- if line != blank -%}
+      <div class="tl-pc__line">{{ line }}</div>
+      {%- if pc_abv != blank -%}<div class="tl-pc__line">{{ pc_abv }} ABV</div>{%- endif -%}
+    {%- elsif pc_line != blank or pc_abv != blank -%}
       <div class="tl-pc__line">
         {{- pc_line -}}
         {%- if pc_line != blank and pc_abv != blank %} · {% endif -%}
