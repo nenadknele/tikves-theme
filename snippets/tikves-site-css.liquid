@@ -459,6 +459,29 @@
       bottom: calc(var(--tl-tray-h, 0px) + 8px) !important;
     }
   }
+  /* 23 Dec 2026, his yes in chat, three phone fixes.
+     One: while the slim cookie bar is up, the buttons sit above it. After the
+     rules above on purpose: the cookie bar also covers the wine page bar. */
+  @media only screen and (max-width: 768px) {
+    html.tl-cc-up shopify-chat::part(activator) {
+      transform: translateY(calc(-1 * var(--tl-cc-h, 0px)));
+    }
+    html.tl-cc-up #accessease-icon.accessease-icon {
+      bottom: calc(var(--tl-cc-h, 0px) + 86px) !important;
+    }
+    html.tl-cc-up newsletter-reminder {
+      bottom: calc(var(--tl-cc-h, 0px) + 8px) !important;
+    }
+  }
+  /* Two: the chat button sat on Check out in the cart drawer. It steps aside
+     while the cart or the menu is open and comes back when it closes. The
+     accessibility icon goes behind the drawer instead of on top of it. */
+  html.js-drawer-open:not(.js-drawer-open--search) shopify-chat::part(activator) {
+    visibility: hidden !important;
+  }
+  html.js-drawer-open:not(.js-drawer-open--search) #accessease-icon.accessease-icon {
+    z-index: 20 !important;
+  }
   /* Cart line, 3 Nov 2026: "each" after the bottle price, and the discount
      line kept short with its amount on one line. */
   .tl-cart-each { font-size: 0.8em; opacity: 0.75; }
@@ -485,9 +508,11 @@
     }
   }
 {% endstyle %}
-{%- if template.name == 'cart' -%}
+{%- if template.name == 'cart' or template.name == 'product' -%}
 {% style %}
-  /* Cart page on the phone, 3 Nov 2026, his word: the access icon sat on the
+  /* Three, 23 Dec 2026: the same move on product pages, where the icon sat on
+     the taste line under the price and on the guarantee.
+     Cart page on the phone, 3 Nov 2026, his word: the access icon sat on the
      "I agree with the terms" tickbox. On this page it moves to the right,
      stacked above the chat button. */
   @media only screen and (max-width: 768px) {
