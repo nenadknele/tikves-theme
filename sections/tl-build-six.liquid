@@ -64,7 +64,7 @@
   .tl-b6__ours p{margin:0;font-size:15px;line-height:1.45}
   .tl-b6__ours strong{display:block;font-size:16px}
   .tl-b6__oursbtn{min-height:46px;padding:11px 22px;background:none;border:1.5px solid #1F2328;border-radius:999px;color:#1F2328;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
-  .tl-b6__oursbtn:hover{background:#1F2328;color:#F5EFE7}
+  @media (hover:hover){.tl-b6__oursbtn:hover{background:#1F2328;color:#F5EFE7}}
   .tl-b6__tabs{display:flex;gap:8px;margin:0 0 14px;flex-wrap:wrap}
   .tl-b6__tab{min-height:44px;padding:9px 18px;border:1px solid #1F2328;border-radius:999px;background:none;color:#1F2328;font:inherit;font-size:14px;cursor:pointer}
   .tl-b6__tab[aria-pressed="true"]{background:#1F2328;color:#F5EFE7}
@@ -91,7 +91,7 @@
 
   .tl-b6__tray{position:fixed;left:0;right:0;bottom:0;z-index:20;box-sizing:border-box;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:#fff;border-radius:16px 16px 0 0;box-shadow:0 -6px 22px rgba(31,35,40,.14)}
   .tl-b6__tray h2{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-  .tl-b6__slots{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;list-style:none;margin:0;padding:0;max-width:420px}
+  .tl-b6__slots{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;list-style:none;margin:0;padding:0}
   .tl-b6__slots li{margin:0}
   .tl-b6__slot{display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:100%;height:46px;padding:0;border:1px dashed #B9AC9B;border-radius:8px;background:none;color:#5C5A57;font:inherit;font-size:13px;overflow:hidden}
   button.tl-b6__slot{border-style:solid;border-color:#1F2328;cursor:pointer;background:#F5EFE7}
@@ -130,7 +130,7 @@
 
   {%- if six_n == 6 -%}
     <div class="tl-b6__ours">
-      <p><strong>{{ section.settings.ours_title }}</strong>{{ section.settings.ours_line }} {{ six_sum | money }}{% if six_sum >= tl_free %}, with free delivery to England, Scotland and Wales{% endif %}.</p>
+      <p><strong>{{ section.settings.ours_title }}</strong>{{ section.settings.ours_line }} {{ six_sum | money_without_trailing_zeros }}{% if six_sum >= tl_free %}, with free delivery to England, Scotland and Wales{% endif %}.</p>
       <button type="button" class="tl-b6__oursbtn" data-tl-b6-ours="{{ six_handles }}">{{ section.settings.ours_label }}</button>
     </div>
   {%- endif -%}
@@ -253,11 +253,11 @@
       c.querySelector('[data-tl-b6-plus]').disabled = !fits(h);
     });
     var left = SIX - n;
-    if (note) { msg.textContent = note; }
-    else if (n === 0) { msg.textContent = 'Delivery is free on £100 or more, to England, Scotland and Wales.'; }
+    if (n === 0) { msg.textContent = 'Delivery is free on £100 or more, to England, Scotland and Wales.'; }
     else if (sum >= FREE) { msg.textContent = 'Free delivery to England, Scotland and Wales.'; }
     else if (n < SIX) { msg.textContent = money(FREE - sum) + ' to go for free delivery.'; }
     else { msg.textContent = money(FREE - sum) + ' short of free delivery. Swap a bottle to get there, or carry on.'; }
+    if (note) msg.textContent = note + (n ? ' ' + msg.textContent : '');
     go.classList.toggle('is-short', left > 0);
     go.textContent = n === 0 ? 'Pick six bottles' : (left > 0 ? 'Pick ' + left + ' more · ' + money(sum) : 'Add my six to cart · ' + money(sum));
     clear.hidden = n === 0;
