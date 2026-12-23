@@ -5061,7 +5061,19 @@ theme.recentlyViewed = {
         return cs.display === 'none' || cs.visibility === 'hidden' || banner.offsetHeight === 0;
       },
 
+      // 23 Dec 2026, his yes in chat: the popup opened over Add to cart as soon
+      // as the cart drawer was closed. Someone with a wine in the cart is
+      // buying, so the popup no longer opens by itself. The round 10% badge
+      // shows instead and still opens it on a tap.
+      cartHasItems: function () {
+        return !!document.querySelector('.cart-link__bubble--visible');
+      },
+
       showPopup: function () {
+        if (this.cartHasItems()) {
+          this.container.dispatchEvent(new CustomEvent('newsletter:openReminder', { bubbles: true }));
+          return;
+        }
         const newsletterAppeared = (sessionStorage.getItem('newsletterAppeared') === 'true');
         if (newsletterAppeared) {
           const openReminder = new CustomEvent('newsletter:openReminder', { bubbles: true });
