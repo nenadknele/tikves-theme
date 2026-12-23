@@ -60,6 +60,18 @@
             <div {{ block.shopify_attributes }} {%- if block.type == 'product-grid' -%}data-scroll-to{%- endif -%}>
               {%- case block.type -%}
               {%- when 'collection_description' -%}
+                {%- comment -%}
+                  23 Dec 2026, his yes in chat: the Cases page leads to the build your
+                  own six page, but only while that page is published. A theme copy
+                  shows it so it can be checked.
+                {%- endcomment -%}
+                {%- if collection.handle == 'cases' and current_filter_size == 0 -%}
+                  {%- assign tl_b6_page = pages['build-your-own-six'] -%}
+                  {%- if tl_b6_page.id != blank or theme.role != 'main' -%}
+                    <p class="tl-b6-lead">Rather choose your own? <a href="/pages/build-your-own-six">Build your own six</a></p>
+                    <style>.tl-b6-lead{margin:0 0 18px;font-size:16px}.tl-b6-lead a{font-weight:600;text-decoration:underline;text-underline-offset:3px}</style>
+                  {%- endif -%}
+                {%- endif -%}
                 {%- if collection.description != blank and current_filter_size == 0 -%}
                   <div class="rte collection__description">
                     {{ collection.description }}

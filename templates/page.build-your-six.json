@@ -1,0 +1,39 @@
+{
+  "sections": {
+    "build": {
+      "type": "tl-build-six",
+      "settings": {
+        "heading": "Build your own six",
+        "intro": "Pick any six wines. Six of one, or one of each.",
+        "wines": [
+          "barovo-red",
+          "kratosija",
+          "alexandria-classic-red",
+          "alexandria-premium-cuvee-white",
+          "alexandria-classic-white",
+          "alexandria-premium-cuvee-rose",
+          "vranec-luda-mara",
+          "babuna-red",
+          "smederevka",
+          "temjanika-luda-mara",
+          "alexandria-premium-cuvee-red",
+          "babuna-white",
+          "bela-voda-white",
+          "tga-za-jug"
+        ],
+        "six": [
+          "barovo-red",
+          "kratosija",
+          "alexandria-classic-red",
+          "alexandria-premium-cuvee-white",
+          "alexandria-classic-white",
+          "alexandria-premium-cuvee-rose"
+        ],
+        "ours_title": "Not sure where to start?",
+        "ours_line": "Three reds, two whites and a rosé. Swap any of them. Six bottles,",
+        "ours_label": "Start with our six"
+      }
+    }
+  },
+  "order": ["build"]
+}
