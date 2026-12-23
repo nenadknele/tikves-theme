@@ -24,11 +24,15 @@
     one row, edge to edge. Desktop is unchanged. While it is up on a phone the
     class tl-cc-up and --tl-cc-h lift the chat button, the accessibility icon
     and the 10% badge above it (snippets/tikves-site-css.liquid).
+  - 23 Dec 2026, later, his yes in chat: one set of words on every screen, and
+    they name everyone who runs code after a yes. The old words named only
+    Shopify and Google, while the cookie page also names Meta, Pinterest and
+    Klaviyo. If a partner is added or dropped, change both.
 {%- endcomment -%}
 
 <div class="tl-cc" data-tl-cc role="region" aria-labelledby="tl-cc-title" hidden>
   <p class="tl-cc__title" id="tl-cc-title">Cookies</p>
-  <p class="tl-cc__body"><span class="tl-cc__long">Cookies keep the shop running. With your OK, we also use them, with Shopify and Google, to see which of our ads actually work. It helps a small importer spend less on ads and more on wine. Your choice, either way. More in our <a href="{{ shop.privacy_policy.url }}">Privacy Policy</a>.</span><span class="tl-cc__short">Cookies run the shop. With your OK, we also use them, with Shopify and Google, to see which of our ads work. <a href="{{ shop.privacy_policy.url }}">Privacy Policy</a></span></p>
+  <p class="tl-cc__body">Cookies run the shop. With your OK, we and partners like Google, Meta, Pinterest and Klaviyo also use them to measure visits and for our ads and emails. <a href="{{ shop.privacy_policy.url }}">Privacy Policy</a></p>
   <div class="tl-cc__btns">
     <button type="button" class="tl-cc__choose" data-tl-cc-choose>Choose cookies</button>
     <button type="button" class="tl-cc__btn" data-tl-cc-reject>Reject all</button>
@@ -124,9 +128,6 @@
     color: inherit;
     text-decoration: underline;
   }
-  .tl-cc__short {
-    display: none;
-  }
   @media only screen and (max-width: 768px) {
     .tl-cc {
       width: 100%;
@@ -142,12 +143,6 @@
       overflow: hidden;
       clip: rect(0, 0, 0, 0);
       white-space: nowrap;
-    }
-    .tl-cc__long {
-      display: none;
-    }
-    .tl-cc__short {
-      display: inline;
     }
     .tl-cc__btns {
       grid-template-columns: auto 1fr 1fr;
