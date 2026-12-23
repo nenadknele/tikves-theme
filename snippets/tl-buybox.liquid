@@ -264,6 +264,18 @@
     {{ tl_cards }}
   </div>
   {%- endif -%}
+  {%- comment -%}
+    BUILD YOUR OWN SIX, 23 Dec 2026, his yes in chat. One quiet line under the
+    cases, or on its own where a wine is in no case. Shows only on a wine that
+    can be bought, and only while the page is published (a theme copy shows it
+    so it can be checked). The link starts the six with this wine.
+  {%- endcomment -%}
+  {%- assign tl_b6_page = pages['build-your-own-six'] -%}
+  {%- if product.available and product.tags contains 'category:wine' -%}
+    {%- if tl_b6_page.id != blank or theme.role != 'main' -%}
+      <p class="tl-bb-find">Want to mix it with others? <a href="/pages/build-your-own-six?with={{ product.handle }}">Build your own six</a></p>
+    {%- endif -%}
+  {%- endif -%}
 
 {%- when 'find' -%}
   {%- comment -%}
