@@ -35,9 +35,23 @@
   assign zs_on = false
   if settings.tl_zolta_six and zs_p != blank and zs_p.available
     assign zs_v = zs_p.selected_or_first_available_variant
-    if zs_v.inventory_management == blank or zs_v.inventory_quantity >= 2
-      assign zs_on = true
-    endif
+    comment
+      24 Dec 2026: any size with two left keeps the offer up. It used to read
+      only the size on show, so one size down to its last bottle took the
+      cards, the top bar line and the cart line away for the other size too.
+      zs_two says whether the size on show can still give two.
+    endcomment
+    assign zs_two = false
+    for zs_x in zs_p.variants
+      if zs_x.available
+        if zs_x.inventory_management == blank or zs_x.inventory_quantity >= 2
+          assign zs_on = true
+          if zs_x.id == zs_v.id
+            assign zs_two = true
+          endif
+        endif
+      endif
+    endfor
   endif
   if zs_part == 'line' and product.handle != 'kumova-zolta'
     assign zs_on = false
@@ -79,7 +93,7 @@
       <span class="tl-zbox__name">1 bottle</span>
       <span class="tl-zbox__price" data-tl-zbox-one>{{ zs_v.price | money }}</span>
     </label>
-    <label class="tl-zbox__opt" data-tl-zbox-twoopt>
+    <label class="tl-zbox__opt" data-tl-zbox-twoopt{% unless zs_two %} hidden{% endunless %}>
       <input type="radio" name="tl-zbox-qty" value="2">
       <span class="tl-zbox__name">2 bottles <em class="tl-zbox__tag">10% off</em><small data-tl-zbox-each>{{ zs_each | money }} a bottle</small></span>
       <span class="tl-zbox__price tl-zbox__price--pay" data-tl-zbox-pay>{{ zs_pay | money }}</span>
@@ -92,6 +106,7 @@
        capitals with wide spacing. Plain case, as the rest of the buy box. */
     .product-single__meta .tl-zbox label.tl-zbox__opt{display:grid;grid-template-columns:20px 1fr auto;align-items:center;gap:12px;margin:0;padding:12px 14px;min-height:56px;border:1px solid #B9AC9B;border-radius:6px;background:#fff;color:#1F2328;font-size:15px;line-height:1.3;cursor:pointer;text-transform:none !important;letter-spacing:0 !important;font-family:inherit}
     .product-single__meta .tl-zbox label.tl-zbox__opt *{text-transform:none !important;letter-spacing:0 !important}
+    .product-single__meta .tl-zbox label.tl-zbox__opt[hidden]{display:none}
     .tl-zbox__opt:has(input:checked){border-color:#1F2328;box-shadow:inset 0 0 0 1px #1F2328}
     .tl-zbox__opt input{width:18px;height:18px;margin:0;accent-color:#1F2328}
     .tl-zbox__opt:has(input:focus-visible){outline:2px solid #A64029;outline-offset:2px}
@@ -176,7 +191,8 @@
     function start() {
       if (!form()) return;
       var two = box.querySelector('input[name="tl-zbox-qty"][value="2"]');
-      if (two) two.checked = true;
+      var twoOpt = box.querySelector('[data-tl-zbox-twoopt]');
+      if (two && !(twoOpt && twoOpt.hidden)) two.checked = true;
       apply();
       size();
       // The size picker swaps the variant id and redraws the button text
