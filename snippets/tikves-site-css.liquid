@@ -507,6 +507,60 @@
       line-height: 1.3;
     }
   }
+
+  /* THE BUTTON PASS · 24 Dec 2026 · his ruling in chat: tracked capitals.
+     One look for every button on the shop: Inter semibold, capitals, 0.1em,
+     13px. Small buttons inside cards and rows take 12px. Before this, the
+     theme's own buttons dropped to 11px on a phone and about twenty custom
+     buttons each set their own size, case and spacing.
+     Type only. Colours, corners, padding and widths are untouched.
+     Left out on purpose: the theme's quiet buttons (btn--tertiary: the
+     filter button, the small links in tabs), the cookie banner buttons (his override of 3 Nov),
+     the plus and minus steppers, the accordion rows, Shop Pay's own button
+     and anything an app draws.
+     A new button gets this look by joining one of the two lists. */
+  .btn:not(.btn--tertiary),
+  .rte .btn:not(.btn--tertiary),
+  .shopify-payment-button .shopify-payment-button__button--unbranded,
+  [data-section-type="newsletter-popup"] .input-group-btn .btn,
+  [id$="__text_and_image_rKq3Y4"] .btn,
+  #MainContent .rte .tl-pc .tl-pc__btn,
+  .tk-hero__btn,
+  .tksg__btn,
+  .tks__btn,
+  .tkb__cta,
+  .tkfy__btn,
+  .tkfy__six-btn,
+  .tk-gatc__btn,
+  .bfb__btn,
+  .mxb__btn,
+  .tl-band__btn,
+  .tl-bis__btn,
+  .tl-join__btn,
+  .tl-bb-findbox__btn,
+  .tl-few__add,
+  .tl-b6__oursbtn,
+  .tl-b6__go,
+  body .tl-sb__go,
+  .tl-sb .tl-sb__six-btn,
+  .tl-eb-x .eb-btn {
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.1em !important;
+  }
+  .btn.btn--small:not(.btn--tertiary),
+  .tl-bb-case__add,
+  .tl-bb-sticky__add,
+  .tl-rec__add,
+  .tl-mixrow__add,
+  .tl-b6__add,
+  .tl-sb__add {
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.1em !important;
+  }
 {% endstyle %}
 {%- if template.name == 'cart' or template.name == 'product' -%}
 {% style %}
