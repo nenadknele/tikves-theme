@@ -253,26 +253,26 @@
   })();
 </script>
 <style>
-  /* The Christmas Mix, on the site clock (see THE CHRISTMAS MIX above). */
+  {% comment %} The Christmas Mix, on the site clock (see THE CHRISTMAS MIX above). {% endcomment %}
   html:not(.tl-mix-live) .tl-mix-timed,
   html:not(.tl-mix-opener) .tl-mix-opener-only,
   html.tl-mix-opener .tl-mix-after-opener { display: none !important; }
-  /* The Mix item in the main menu reads in the wine red while the Mix runs.
-     The item itself is a Shopify navigation change, not theme code. */
+  {% comment %} The Mix item in the main menu reads in the wine red while the Mix runs.
+     The item itself is a Shopify navigation change, not theme code. {% endcomment %}
   html.tl-mix-live a.site-nav__link[href*="/collections/the-christmas-mix"],
   html.tl-mix-live a.mobile-nav__link[href*="/collections/the-christmas-mix"] {
     color: #A64029 !important;
     font-weight: 700;
   }
   [data-tl-fill]:empty { display: none; }
-  /* Crossed-out prices: the card's own price shows unless tl-bf-price is set. */
+  {% comment %} Crossed-out prices: the card's own price shows unless tl-bf-price is set. {% endcomment %}
   .tl-cw { display: none; }
   html.tl-bf-price .tl-cw { display: inline; }
   html.tl-bf-price [data-tl-cw-alt] { display: none !important; }
   .tl-cw__now { color: #1f7a3a; font-weight: 700; margin-right: 6px; }
   .tl-was { color: #5c5a57; font-weight: 400; text-decoration: line-through; text-decoration-thickness: 1px; }
-  /* Belt and braces: a line outside its window stays hidden even where a
-     re-rendered fragment did not run its script. */
+  {% comment %} Belt and braces: a line outside its window stays hidden even where a
+     re-rendered fragment did not run its script. {% endcomment %}
   html:not(.tl-ea) [data-tl-fill="ea"],
   html:not(.tl-bf-live):not(.tl-bf-teaser) [data-tl-fill="bf"],
   html.tl-xmas-over [data-tl-fill="xmasLine"],
@@ -332,7 +332,7 @@
   .tl-cd:not([data-tl-cd-on]) { visibility: hidden; }
   .tl-cd p.tl-cd__label { margin: 0 0 6px; font-size: 11px; line-height: 1.3; letter-spacing: .14em; text-transform: uppercase; font-weight: 600; }
   .tl-cd__clock { display: inline-flex; gap: 6px; font-variant-numeric: tabular-nums; }
-  /* 4 Dec 2026, his word: no burgundy on the clock. Site ink instead. */
+  {% comment %} 4 Dec 2026, his word: no burgundy on the clock. Site ink instead. {% endcomment %}
   .tl-cd__u { display: flex; flex-direction: column; align-items: center; min-width: 46px; padding: 7px 4px 6px; background: #1F2328; color: #F5EFE7; border-radius: 2px; }
   .tl-cd__u b { font-size: 22px; line-height: 1; font-weight: 700; }
   .tl-cd__u i { font-style: normal; font-size: 9px; line-height: 1; letter-spacing: .12em; text-transform: uppercase; margin-top: 4px; }

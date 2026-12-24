@@ -55,16 +55,16 @@
     text-decoration: underline;
   }
 
-  /* ---------------------------------------------- */
-  /* Footer. Paper Deep ground, Ink text.            */
-  /* Operator ruling 13 Sep 2026: Wine off the       */
-  /* footer. Theme settings color_footer and         */
-  /* color_footer_text still say Wine and Cream;     */
-  /* settings_data.json is never written from a      */
-  /* session, so the variables are overridden here.  */
-  /* The email field is styled in                    */
-  /* snippets/footer-newsletter.liquid.              */
-  /* ---------------------------------------------- */
+  {% comment %} ---------------------------------------------- {% endcomment %}
+  {% comment %} Footer. Paper Deep ground, Ink text.            {% endcomment %}
+  {% comment %} Operator ruling 13 Sep 2026: Wine off the       {% endcomment %}
+  {% comment %} footer. Theme settings color_footer and         {% endcomment %}
+  {% comment %} color_footer_text still say Wine and Cream;     {% endcomment %}
+  {% comment %} settings_data.json is never written from a      {% endcomment %}
+  {% comment %} session, so the variables are overridden here.  {% endcomment %}
+  {% comment %} The email field is styled in                    {% endcomment %}
+  {% comment %} snippets/footer-newsletter.liquid.              {% endcomment %}
+  {% comment %} ---------------------------------------------- {% endcomment %}
 
   :root {
     --colorFooter: #F6EEE8;
@@ -86,12 +86,12 @@
     color: #1F2328;
   }
 
-  /* ---------------------------------------------- */
-  /* Age gate. Cream panel on a plain dark backdrop. */
-  /* No photograph, so nothing to download first.    */
-  /* Impulse paints the backdrop from several        */
-  /* elements, so all of them are covered here.      */
-  /* ---------------------------------------------- */
+  {% comment %} ---------------------------------------------- {% endcomment %}
+  {% comment %} Age gate. Cream panel on a plain dark backdrop. {% endcomment %}
+  {% comment %} No photograph, so nothing to download first.    {% endcomment %}
+  {% comment %} Impulse paints the backdrop from several        {% endcomment %}
+  {% comment %} elements, so all of them are covered here.      {% endcomment %}
+  {% comment %} ---------------------------------------------- {% endcomment %}
 
   age-verification-popup.age-verification-popup--image-false,
   .age-verification-popup.age-verification-popup--image-false,
@@ -120,17 +120,17 @@
     margin-top: 0;
   }
 
-  /* ---------------------------------------------- */
-  /* Newsletter popup. Centred stack, mobile first.  */
-  /* Headline stays in the heading serif.           */
-  /* Hierarchy is a sandwich: small, huge, small.    */
-  /* ---------------------------------------------- */
+  {% comment %} ---------------------------------------------- {% endcomment %}
+  {% comment %} Newsletter popup. Centred stack, mobile first.  {% endcomment %}
+  {% comment %} Headline stays in the heading serif.           {% endcomment %}
+  {% comment %} Hierarchy is a sandwich: small, huge, small.    {% endcomment %}
+  {% comment %} ---------------------------------------------- {% endcomment %}
 
   [data-section-type="newsletter-popup"] .newsletter-popup__content {
     text-align: center;
   }
 
-  /* Logo sits on its own. Gap below is a theme setting. */
+  {% comment %} Logo sits on its own. Gap below is a theme setting. {% endcomment %}
   [data-section-type="newsletter-popup"] .tl-pop-logo {
     max-width: 100%;
     margin: 0 auto;
@@ -150,7 +150,7 @@
     background: {{ settings.color_borders }};
   }
 
-  /* Headline. Lines 1 and 3 match. */
+  {% comment %} Headline. Lines 1 and 3 match. {% endcomment %}
   [data-section-type="newsletter-popup"] .tl-pop-head {
     margin-bottom: 24px;
     letter-spacing: 0;
@@ -179,7 +179,7 @@
     margin: 0 0 20px;
   }
 
-  /* Stack the form instead of input beside button */
+  {% comment %} Stack the form instead of input beside button {% endcomment %}
   [data-section-type="newsletter-popup"] .popup-cta {
     margin: 0;
   }
@@ -217,7 +217,7 @@
     letter-spacing: 0.08em;
   }
 
-  /* Fine print under the button */
+  {% comment %} Fine print under the button {% endcomment %}
   [data-section-type="newsletter-popup"] .tl-pop-fine {
     font-size: 12px;
     line-height: 1.4;
@@ -225,7 +225,7 @@
     opacity: 0.7;
   }
 
-  /* Kill the inherited gap between the panel and the dismiss link */
+  {% comment %} Kill the inherited gap between the panel and the dismiss link {% endcomment %}
   [data-section-type="newsletter-popup"] .newsletter,
   [data-section-type="newsletter-popup"] .newsletter-popup {
     margin-bottom: 0;
@@ -237,7 +237,7 @@
     padding-bottom: 0 !important;
   }
 
-  /* Close control reads as a small text link at the foot */
+  {% comment %} Close control reads as a small text link at the foot {% endcomment %}
   [data-section-type="newsletter-popup"] .modal__close {
     position: static;
     display: block;
@@ -259,7 +259,7 @@
     color: {{ settings.color_body_text }};
   }
 
-  /* Panel hugs its content instead of filling the screen */
+  {% comment %} Panel hugs its content instead of filling the screen {% endcomment %}
   @media only screen and (max-width: 768px) {
     [data-section-type="newsletter-popup"] .newsletter-popup__image-wrapper {
       display: none;
@@ -323,8 +323,8 @@
     background-color: #F6EEE8 !important;
   }
 
-  /* The Masters block paints its own background from its settings, so
-     it needs the inner element covering as well. */
+  {% comment %} The Masters block paints its own background from its settings, so
+     it needs the inner element covering as well. {% endcomment %}
   [id$="__ladder"] + [id$="__mw_voices"] .tkv,
   [id$="__singles"] + [id$="__mw_voices"] .tkv,
   [id$="__tk_kumova"] + [id$="__mw_voices"] .tkv,
@@ -346,9 +346,9 @@
 -%}
 {%- if tl_policy_doc -%}
 {% style %}
-  /* THREE. Policy pages as documents. Title left, same size as every other
+  {% comment %} THREE. Policy pages as documents. Title left, same size as every other
      page title. Section headings are short bold lines in the text face,
-     sitting close to the paragraph they introduce. */
+     sitting close to the paragraph they introduce. {% endcomment %}
   .template-page .section-header,
   .template-page .section-header.text-center,
   .template-page .section-header__title,
@@ -459,9 +459,9 @@
       bottom: calc(var(--tl-tray-h, 0px) + 8px) !important;
     }
   }
-  /* 23 Dec 2026, his yes in chat, three phone fixes.
+  {% comment %} 23 Dec 2026, his yes in chat, three phone fixes.
      One: while the slim cookie bar is up, the buttons sit above it. After the
-     rules above on purpose: the cookie bar also covers the wine page bar. */
+     rules above on purpose: the cookie bar also covers the wine page bar. {% endcomment %}
   @media only screen and (max-width: 768px) {
     html.tl-cc-up shopify-chat::part(activator) {
       transform: translateY(calc(-1 * var(--tl-cc-h, 0px)));
@@ -473,32 +473,32 @@
       bottom: calc(var(--tl-cc-h, 0px) + 8px) !important;
     }
   }
-  /* Two: the chat button sat on Check out in the cart drawer. It steps aside
+  {% comment %} Two: the chat button sat on Check out in the cart drawer. It steps aside
      while the cart or the menu is open and comes back when it closes. The
-     accessibility icon goes behind the drawer instead of on top of it. */
+     accessibility icon goes behind the drawer instead of on top of it. {% endcomment %}
   html.js-drawer-open:not(.js-drawer-open--search) shopify-chat::part(activator) {
     visibility: hidden !important;
   }
   html.js-drawer-open:not(.js-drawer-open--search) #accessease-icon.accessease-icon {
     z-index: 20 !important;
   }
-  /* Cart line, 3 Nov 2026: "each" after the bottle price, and the discount
-     line kept short with its amount on one line. */
+  {% comment %} Cart line, 3 Nov 2026: "each" after the bottle price, and the discount
+     line kept short with its amount on one line. {% endcomment %}
   .tl-cart-each { font-size: 0.8em; opacity: 0.75; }
   .tl-cart-off { display: block; line-height: 1.35; margin-top: 2px; }
   .tl-nowrap { white-space: nowrap; }
-  /* Stock badge on the product cards, 16 Nov 2026, his word: "Only N left"
+  {% comment %} Stock badge on the product cards, 16 Nov 2026, his word: "Only N left"
      goes charcoal so it stops matching the Add to cart button. The body text
-     colour, white words. The rarity badge keeps the button colour. */
+     colour, white words. The rarity badge keeps the button colour. {% endcomment %}
   .grid-product__tag.tl-tag--stock {
     background-color: var(--colorTextBody);
     color: var(--colorBtnPrimaryText);
   }
-  /* Back link under a wine page and a journal article, 10 Dec 2026, his
+  {% comment %} Back link under a wine page and a journal article, 10 Dec 2026, his
      word: the "Back to ..." button was too big on the phone. The theme
      stretches it edge to edge with tall padding there, and with round
      buttons that made one huge pill. It now sizes to its words, the same
-     height as the Add to cart button on the cards. */
+     height as the Add to cart button on the cards. {% endcomment %}
   @media only screen and (max-width: 768px) {
     .btn.return-link {
       width: auto;
@@ -508,7 +508,7 @@
     }
   }
 
-  /* THE BUTTON PASS · 24 Dec 2026 · his ruling in chat: tracked capitals.
+  {% comment %} THE BUTTON PASS · 24 Dec 2026 · his ruling in chat: tracked capitals.
      One look for every button on the shop: Inter semibold, capitals, 0.1em,
      13px. Small buttons inside cards and rows take 12px. Before this, the
      theme's own buttons dropped to 11px on a phone and about twenty custom
@@ -518,7 +518,7 @@
      filter button, the small links in tabs), the cookie banner buttons (his override of 3 Nov),
      the plus and minus steppers, the accordion rows, Shop Pay's own button
      and anything an app draws.
-     A new button gets this look by joining one of the two lists. */
+     A new button gets this look by joining one of the two lists. {% endcomment %}
   .btn:not(.btn--tertiary),
   .rte .btn:not(.btn--tertiary),
   .shopify-payment-button .shopify-payment-button__button--unbranded,
@@ -564,11 +564,11 @@
 {% endstyle %}
 {%- if template.name == 'cart' or template.name == 'product' -%}
 {% style %}
-  /* Three, 23 Dec 2026: the same move on product pages, where the icon sat on
+  {% comment %} Three, 23 Dec 2026: the same move on product pages, where the icon sat on
      the taste line under the price and on the guarantee.
      Cart page on the phone, 3 Nov 2026, his word: the access icon sat on the
      "I agree with the terms" tickbox. On this page it moves to the right,
-     stacked above the chat button. */
+     stacked above the chat button. {% endcomment %}
   @media only screen and (max-width: 768px) {
     #accessease-icon.accessease-icon {
       left: auto !important;
