@@ -1542,6 +1542,12 @@ theme.recentlyViewed = {
         var subtotal = items.dataset.cartSubtotal;
         var savings = items.dataset.cartSavings;
   
+        // TIKVES 24 Dec 2026: on the cart page, a cart that has just become empty reloads so the server prints the true empty page. Cannot loop: an empty cart page prints no form, so this code never runs there.
+        if (count === 0 && this.location === 'page') {
+          window.location.reload();
+          return;
+        }
+  
         this.updateCartDiscounts(markup.discounts);
         this.updateSavings(savings);
   
@@ -1556,6 +1562,12 @@ theme.recentlyViewed = {
         // Append item markup
         this.products.innerHTML = '';
         this.products.append(items);
+  
+        // TIKVES 24 Dec 2026: a quantity error held by quantityChanged (stock limit) is shown under its row. The next rebuild replaces the rows, so it does not stick.
+        if (this.tikvesQtyError) {
+          this.tikvesShowQtyError(this.tikvesQtyError.key, this.tikvesQtyError.message);
+          this.tikvesQtyError = null;
+        }
   
         // Update subtotal
         this.subtotal.innerHTML = theme.Currency.formatMoney(subtotal, theme.settings.moneyFormat);
@@ -1575,6 +1587,33 @@ theme.recentlyViewed = {
         }
         this.discounts.innerHTML = '';
         this.discounts.append(markup);
+      },
+  
+      // TIKVES 24 Dec 2026: replaces the browser alert box. A short line under the cart row (or at the top of the list if the row is gone), read out by screen readers.
+      tikvesShowQtyError: function(key, message) {
+        if (!message || !this.products) {
+          return;
+        }
+        var old = this.products.querySelector('[data-tikves-qty-error]');
+        if (old) {
+          old.remove();
+        }
+        var line = document.createElement('p');
+        line.className = 'cart__terms-error';
+        line.setAttribute('role', 'alert');
+        line.setAttribute('data-tikves-qty-error', '');
+        line.textContent = message;
+        var row = null;
+        this.products.querySelectorAll('.cart__item').forEach(function(item) {
+          if (item.dataset.key === key) {
+            row = item;
+          }
+        });
+        if (row) {
+          row.after(line);
+        } else {
+          this.products.prepend(line);
+        }
       },
   
       /*============================================================================
@@ -1609,7 +1648,8 @@ theme.recentlyViewed = {
             const parsedCart = JSON.parse(cart);
   
             if (parsedCart.status === 422) {
-              alert(parsedCart.message);
+              // TIKVES 24 Dec 2026: no browser alert. Shopify's own message is held and shown under the row once buildCart below has redrawn the cart with the real quantity.
+              this.tikvesQtyError = { key: key, message: parsedCart.message || parsedCart.description };
             } else {
               const updatedItem = parsedCart.items.find(item => item.key === key);
   
@@ -1640,7 +1680,17 @@ theme.recentlyViewed = {
               }
             }));
           }.bind(this))
-          .catch(function(XMLHttpRequest){});
+          .catch(function(XMLHttpRequest){
+            // TIKVES 24 Dec 2026: the request failed. Free the quantity control, put back the number the cart really holds, and say so under the row.
+            if (el) {
+              el.classList.remove('is-loading');
+              var input = el.querySelector('.js-qty__num');
+              if (input && input.getAttribute('value') !== null) {
+                input.value = input.getAttribute('value');
+              }
+            }
+            this.tikvesShowQtyError(key, 'That didn\u2019t work. Please try again.');
+          }.bind(this));
       },
   
       /*============================================================================
@@ -2601,7 +2651,9 @@ theme.recentlyViewed = {
         .then(function(data) {
           if (data.status === 422) {
             this.error(data);
-            document.dispatchEvent(new CustomEvent('ajaxProduct:added'));
+            // TIKVES 24 Dec 2026: a refused add no longer fires 'ajaxProduct:added', so the cart stays shut and the message shows under the button.
+            // Shopify can add part of the quantity and still answer 422 ("Only 3 items were added"), so the cart and its count are rebuilt quietly.
+            document.dispatchEvent(new CustomEvent('cart:build'));
           } else {
             var product = data;
             this.success(product);
@@ -2623,6 +2675,17 @@ theme.recentlyViewed = {
             window.scrollTo(0, 0);
             location.reload();
           }
+        }.bind(this), function() {
+          // TIKVES 24 Dec 2026: the request itself failed (dropped connection, no JSON back). Stop the spinner and say so under the button.
+          status.loading = false;
+          var currentButton = this.submitButton();
+          if (currentButton) {
+            currentButton.classList.remove('btn--loading');
+          }
+          if (submitButton && submitButton !== currentButton) {
+            submitButton.classList.remove('btn--loading');
+          }
+          this.error({ description: 'That didn\u2019t work. Please try again.' });
         }.bind(this));
       },
   

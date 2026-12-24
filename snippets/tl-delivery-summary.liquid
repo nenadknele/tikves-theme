@@ -54,9 +54,10 @@
      data-threshold="{{ tl_threshold }}"
      data-case-bottles="{{ tl_case_bottles }}"
      data-case-ids="{{ tl_case_ids | strip }}"
+     {% if cart.item_count > 0 and cart.requires_shipping == false %} hidden{% endif %}
 >
 
-  <p class="tl-cart-delivery__threshold" data-tl-threshold></p>
+  <p class="tl-cart-delivery__threshold" data-tl-threshold aria-live="polite"></p>
   <div class="tl-bar" aria-hidden="true"><span class="tl-bar__fill" data-tl-bar></span></div>
   <p class="tl-cart-delivery__meta"><span data-tl-count></span><span class="tl-cart-delivery__link"><a href="/pages/delivery">Delivery costs and timings</a></span></p>
 
@@ -158,6 +159,14 @@
     var cases = readJson(root, '[data-tl-cases]');
 
     var items = (cart && cart.items) || [];
+
+    // 24 Dec 2026: nothing to deliver (a gift card on its own) means no bar and
+    // no delivery line under Check out. An empty cart is left as it was. The
+    // amount that counts toward free delivery is not changed here.
+    var noDelivery = items.length > 0 && cart.requires_shipping === false;
+    root.hidden = noDelivery;
+    document.querySelectorAll('[data-tl-delivery-line]').forEach(function (el) { el.hidden = noDelivery; });
+
     var inCart = {};
     var bottles = 0;
 
