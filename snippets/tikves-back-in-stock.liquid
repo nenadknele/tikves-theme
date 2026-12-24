@@ -160,6 +160,14 @@
       new MutationObserver(sync).observe(idInput, { attributes: true, attributeFilter: ['value'] });
     }
   }
+  // 24 Dec 2026: the size choice sits in its own form and the id input is
+  // swapped for a new one on every size change (kit.product-section-refresh),
+  // so neither listener above hears it. The size picker's own event carries
+  // a promise that settles when the new size is in; the swap is made on that
+  // same promise, so the box is read again just after it.
+  document.addEventListener('shopify:product:select', function (e) {
+    if (e.promise && e.promise.then) e.promise.then(function () { setTimeout(sync, 0); }, function () {});
+  });
   sync();
 
   function fail() { err.hidden = false; btn.disabled = false; btn.removeAttribute('aria-busy'); }
