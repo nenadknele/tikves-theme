@@ -94,7 +94,7 @@ policy asks for ABV on the landing page. Operator approved in chat.
           <div class="grid-product__tag grid-product__tag--custom tl-tag">Hard to find in the UK</div>
         {%- endif -%}
       {%- endif -%}
-      {%- if on_sale and product.available -%}
+      {%- if on_sale and product.available and product.template_suffix != 'coming-soon' -%}
         <div class="grid-product__tag grid-product__tag--sale">
           {{ 'products.general.sale' | t }}
         </div>
