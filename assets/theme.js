@@ -1542,6 +1542,12 @@ theme.recentlyViewed = {
         var subtotal = items.dataset.cartSubtotal;
         var savings = items.dataset.cartSavings;
   
+        // TIKVES 24 Dec 2026: on the cart page, a cart that has just become empty reloads so the server prints the true empty page. Cannot loop: an empty cart page prints no form, so this code never runs there.
+        if (count === 0 && this.location === 'page') {
+          window.location.reload();
+          return;
+        }
+  
         this.updateCartDiscounts(markup.discounts);
         this.updateSavings(savings);
   
