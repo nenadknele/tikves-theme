@@ -561,6 +561,34 @@
     text-transform: uppercase !important;
     letter-spacing: 0.1em !important;
   }
+  /* TIKVES 24 Dec 2026, tap targets. Page numbers and the arrows beside them
+     were about 32px tall, footer menu links about 40px on a phone. A thumb
+     needs 44px. Size only: no colour, type or wording changes.
+     TO UNDO: delete from this comment down to the end of this style block. */
+  .pagination .page a,
+  .pagination .page.current {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+  }
+  .pagination .next,
+  .pagination .prev {
+    min-width: 44px;
+  }
+  .pagination .next a,
+  .pagination .prev a {
+    min-height: 44px;
+  }
+  @media only screen and (max-width: 768px) {
+    .site-footer .site-footer__linklist a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      vertical-align: middle;
+    }
+  }
 {% endstyle %}
 {%- if template.name == 'cart' or template.name == 'product' -%}
 {% style %}
