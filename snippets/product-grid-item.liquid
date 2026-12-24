@@ -86,7 +86,7 @@ policy asks for ABV on the landing page. Operator approved in chat.
         then the rarity badge where the rarity note is set. The count is the
         store's own number when the page is built. Never type a number here.
       {%- endcomment -%}
-      {%- if product.available -%}
+      {%- if product.available and product.template_suffix != 'coming-soon' -%}
         {%- assign tl_v = product.selected_or_first_available_variant -%}
         {%- if tl_v.inventory_management == 'shopify' and tl_v.inventory_quantity > 0 and tl_v.inventory_quantity <= 12 -%}
           <div class="grid-product__tag grid-product__tag--custom tl-tag tl-tag--stock">Only {{ tl_v.inventory_quantity }} left</div>
