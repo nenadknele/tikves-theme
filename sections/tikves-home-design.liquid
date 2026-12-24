@@ -81,14 +81,14 @@
 {%- endcapture -%}
 
 {% style %}
-  /* 1 . BANDS TOUCH. */
+  {% comment %} 1 . BANDS TOUCH. {% endcomment %}
   {{ sel_all }},
   {{ sel_all_inner }} {
     margin-top: 0 !important;
     margin-bottom: 0 !important;
   }
 
-  /* 2 . ONE VERTICAL RHYTHM. */
+  {% comment %} 2 . ONE VERTICAL RHYTHM. {% endcomment %}
   {{ sel_pad }} {
     padding-top: {{ s.pad_mobile }}px;
     padding-bottom: {{ s.pad_mobile }}px;
@@ -100,13 +100,13 @@
     padding-bottom: 0 !important;
   }
 
-  /* 3 . THE TINTED BAND. */
+  {% comment %} 3 . THE TINTED BAND. {% endcomment %}
   {{ sel_band }} {
     background-color: {{ s.band_color }};
   }
 
-  /* 4a . SECTION HEADINGS. These lead the page. Capitals only if head_caps is on;
-     off since 29 Oct 2026, sentence case per 08 · DESIGN v4. */
+  {% comment %} 4a . SECTION HEADINGS. These lead the page. Capitals only if head_caps is on;
+     off since 29 Oct 2026, sentence case per 08 · DESIGN v4. {% endcomment %}
   {{ sel_head_el }} {
     text-align: center !important;
     font-size: {{ s.head_mobile }}px !important;
@@ -123,9 +123,9 @@
     {%- endif %}
   }
 
-  /* 4b . TILE HEADINGS. A clear step below the section headings.
+  {% comment %} 4b . TILE HEADINGS. A clear step below the section headings.
      Centred on the phone. 29 Oct 2026, operator: sentence case per
-     08 · DESIGN v4, so the text prints as typed, no forced capitals. */
+     08 · DESIGN v4, so the text prints as typed, no forced capitals. {% endcomment %}
   {{ sel_tile_el }} {
     text-align: center !important;
     font-size: {{ s.tile_mobile }}px !important;
@@ -148,8 +148,8 @@
     text-align: center !important;
   }
 
-  /* 5 . BUTTONS. The quietest type on the page, and the only other
-     capitals. */
+  {% comment %} 5 . BUTTONS. The quietest type on the page, and the only other
+     capitals. {% endcomment %}
   {{ sel_btn }} {
     text-transform: uppercase !important;
     letter-spacing: 0.1em !important;
@@ -157,11 +157,11 @@
     font-weight: 500;
   }
 
-  /* 5b . THE KUMOVA BAND. 16 Sep 2026, operator asked for a bigger call
+  {% comment %} 5b . THE KUMOVA BAND. 16 Sep 2026, operator asked for a bigger call
      to action, then for not full width. That section is not in the scope
      list above, so it was rendering the stock theme button. Tracked
      capitals like the rest of the ladder, one step up in label size and
-     padding, still sitting inline. */
+     padding, still sitting inline. {% endcomment %}
   [id$="__text_and_image_rKq3Y4"] .btn {
     text-transform: uppercase !important;
     letter-spacing: 0.1em !important;
@@ -171,9 +171,9 @@
     padding: 16px 34px !important;
   }
 
-  /* 5c . SHOP BY COLLECTION, 29 Oct 2026, operator, after Overtone: one
+  {% comment %} 5c . SHOP BY COLLECTION, 29 Oct 2026, operator, after Overtone: one
      thin Ink line above the section and one below, full width. The only
-     lines on the page; every other section is divided by space. */
+     lines on the page; every other section is divided by space. {% endcomment %}
   [id^="shopify-section-"][id$="__tk_chips"] {
     border-top: 1px solid #1F2328;
     border-bottom: 1px solid #1F2328;
@@ -181,15 +181,15 @@
     padding-bottom: 48px !important;
   }
 
-  /* 6 . The layer itself takes no space. */
+  {% comment %} 6 . The layer itself takes no space. {% endcomment %}
   #shopify-section-{{ section.id }} { display: none; }
 
-  /* 7 . VOICES. */
+  {% comment %} 7 . VOICES. {% endcomment %}
   [id$="__mw_voices"] .tkv__grid { align-items: stretch !important; }
   [id$="__mw_voices"] .tkv__item { display: flex; flex-direction: column; }
   [id$="__mw_voices"] .tkv__quote { flex: 1 1 auto; }
 
-  /* 8 . LAST BAND air before the footer. */
+  {% comment %} 8 . LAST BAND air before the footer. {% endcomment %}
   [id$="__newsletter"] {
     padding-bottom: {{ s.pad_mobile | plus: s.foot_gap_mobile }}px !important;
   }
@@ -200,7 +200,7 @@
     padding: 14px 16px !important;
   }
 
-  /* 9 . TRUST STRIP. */
+  {% comment %} 9 . TRUST STRIP. {% endcomment %}
   [id$="__trust"] {
     padding-top: 6px !important;
     padding-bottom: 6px !important;
@@ -265,11 +265,11 @@
   }
 
 
-  /* 10 . VIDEO BAND. 24 Sep 2026, operator: heading bigger, subheading
+  {% comment %} 10 . VIDEO BAND. 24 Sep 2026, operator: heading bigger, subheading
      smaller, after reading Overtone. Heading takes the section-heading
      style one size up, capitals only with head_caps; the subheading drops
      to body size. Marked
-     important because the section writes its own title size inline. */
+     important because the section writes its own title size inline. {% endcomment %}
   [id$="__video_band"] .hero__title {
     font-size: 34px !important;
     line-height: 1.05 !important;
@@ -289,9 +289,9 @@
     max-width: 34ch;
     margin: 0 auto 18px;
   }
-  /* The theme drops a pause/play button over the video for keyboard
+  {% comment %} The theme drops a pause/play button over the video for keyboard
      users. Operator, 24 Sep 2026: hidden. The only button inside the
-     band is that control; the call to action is a link. */
+     band is that control; the call to action is a link. {% endcomment %}
   [id$="__video_band"] button,
   [id$="__video_band"] .video-control,
   [id$="__video_band"] [class*="pause"],
@@ -300,9 +300,9 @@
   [id$="__video_band"] [class*="video-control"] {
     display: none !important;
   }
-  /* The AccessEase widget adds its own pause circle over any autoplaying
+  {% comment %} The AccessEase widget adds its own pause circle over any autoplaying
      video, outside the section. Its classes all start with accessease.
-     Operator, 24 Sep 2026: hidden. Badge and panel untouched. */
+     Operator, 24 Sep 2026: hidden. Badge and panel untouched. {% endcomment %}
   [class*="accessease"][class*="pause"],
   [class*="accessease"][class*="play"],
   [class*="accessease"][class*="video"],
