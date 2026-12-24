@@ -56,7 +56,7 @@
   .tl-rec__add[disabled]{opacity:.55;cursor:default}
   .tl-few{padding:0 0 16px;border-bottom:1px solid rgba(0,0,0,.08)}
   .tl-few__head{margin:0 0 10px;font-size:14px;line-height:1.4;font-weight:600}
-  .tl-few__list{list-style:none;margin:0 0 12px;padding:0}
+  .tl-few__list{list-style:none;margin:10px 0 0;padding:0}
   .tl-few__item{display:flex;align-items:center;gap:12px;margin:0;padding:5px 0}
   .tl-few__img{flex:0 0 44px;width:44px;height:44px;background:#EAE3D9;display:flex;align-items:center;justify-content:center}
   .tl-few__img img{max-width:38px;max-height:38px;object-fit:contain;display:block}
@@ -202,7 +202,6 @@
       var c = document.createElement('span'); c.className = 'tl-few__price'; c.textContent = money(p.price);
       li.appendChild(pic); li.appendChild(a); li.appendChild(c); ul.appendChild(li);
     });
-    el.appendChild(ul);
     var label = 'Add all ' + word + ' \u00b7 ' + money(few.sum);
     var b = document.createElement('button');
     b.type = 'button'; b.className = 'tl-few__add'; b.textContent = label;
@@ -222,7 +221,9 @@
           err.textContent = 'That didn\u2019t work. Please try again.'; err.hidden = false;
         });
     };
-    el.appendChild(b); el.appendChild(err);
+    // The button sits above the bottles: under them it was out of sight in the
+    // cart drawer on a phone.
+    el.appendChild(b); el.appendChild(err); el.appendChild(ul);
     return el;
   }
 
