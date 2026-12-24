@@ -339,9 +339,9 @@
       {{ article | img_url: image_size | prepend: "https:" | json }}
     ],
   {% endif %}
-  "datePublished": {{ article.published_at | date: '%Y-%m-%dT%H:%M:%S%z' | json }},
-  "dateModified": {% if tl_reworked != blank %}{{ tl_reworked | date: '%Y-%m-%d' | json }}{% else %}{{ article.updated_at | date: '%Y-%m-%dT%H:%M:%S%z' | json }}{% endif %},
-  "dateCreated": {{ article.created_at | date: '%Y-%m-%dT%H:%M:%S%z' | json }},
+  "datePublished": {{ article.published_at | date: '%Y-%m-%dT%H:%M:%SZ' | json }},
+  "dateModified": {% if tl_reworked != blank %}{{ tl_reworked | date: '%Y-%m-%d' | json }}{% else %}{{ article.updated_at | date: '%Y-%m-%dT%H:%M:%SZ' | json }}{% endif %},
+  "dateCreated": {{ article.created_at | date: '%Y-%m-%dT%H:%M:%SZ' | json }},
   "author": {
     "@type": "Person",
     "name": {{ article.author | json }}
