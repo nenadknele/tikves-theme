@@ -322,8 +322,9 @@
     follows the size picked. The wrapper is always printed there, even when
     the size on show has no line, so the size picker has a place to put it
     (snippets/kit.product-section-refresh). One size, no wrapper.
+    24 Dec 2026: not on a coming soon page either, which cannot be bought yet.
   {%- endcomment -%}
-  {%- unless product.gift_card? -%}
+  {%- unless product.gift_card? or product.template_suffix == 'coming-soon' -%}
   {%- if product.available -%}
   {%- unless product.has_only_default_variant -%}<div data-kit-refresh="tl-stockline">{%- endunless -%}
   {%- if tl_v.inventory_management == blank or tl_v.inventory_quantity > 0 -%}
