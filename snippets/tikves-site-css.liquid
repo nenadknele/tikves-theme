@@ -589,6 +589,13 @@
       vertical-align: middle;
     }
   }
+  {% comment %} 24 Dec 2026: the chat button steps aside while a popup or the age
+     gate is open. The rule in sections/newsletter-popup.liquid looks for
+     modal-open on body, but the theme puts it on html, so it never matched.
+     Hidden the same way as for the cart drawer above. {% endcomment %}
+  html.modal-open shopify-chat::part(activator) {
+    visibility: hidden !important;
+  }
 {% endstyle %}
 {%- if template.name == 'cart' or template.name == 'product' -%}
 {% style %}

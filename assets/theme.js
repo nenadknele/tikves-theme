@@ -3613,7 +3613,7 @@ theme.recentlyViewed = {
     }
   
     joined() {
-      if (document.querySelector('.tl-joined, .note--success')) {
+      if (document.querySelector('.tl-joined, form[id^="newsletter-"] .note--success')) { // TIKVES 24 Dec 2026: only a sign-up form's own success note counts, not a contact form's
         Cookies.set(this.joinedCookie, '1', { path: '/', expires: 365 });
         return true;
       }
