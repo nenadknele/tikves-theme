@@ -13,6 +13,14 @@
      in stock, which always clears it. This is the 9 Oct 2026 rule, moved here
      from tl-delivery-summary, whose pool and cases lists it still reads.
      Its row says "Delivery is free with this".
+     24 Dec 2026, his word "do this": when no single bottle closes the gap, a
+     few bottles that do come first, added with one tap, and the case second.
+     A shopper with one £14 bottle was offered a £141 case and nothing between.
+     Two to five different wines from the same pool. Of the sets within £5 of
+     the smallest top-up, the one with most bottles of the basket's own colour
+     wins, then most bottles, then the lowest price. Shop prices, no discount.
+     LEFT OUT of that row: a wine with fewer than 12 in stock, and the wines in
+     SKIP below, whose counts wait for Nicolas. Empty SKIP once he has counted.
   2. Then Shopify's own recommendations for the first bottle in the basket:
      complementary first (set in Search and Discovery), then related.
 
@@ -46,6 +54,17 @@
   .tl-rec__note{display:block;font-size:12px;margin-top:2px;color:#A64029}
   .tl-rec__add{flex:0 0 auto;border:0;border-radius:999px;background:#1F2328;color:#FFFFFF;font:inherit;font-size:13px;font-weight:500;padding:9px 20px;cursor:pointer;min-height:40px}
   .tl-rec__add[disabled]{opacity:.55;cursor:default}
+  .tl-few{padding:0 0 16px;border-bottom:1px solid rgba(0,0,0,.08)}
+  .tl-few__head{margin:0 0 10px;font-size:14px;line-height:1.4;font-weight:600}
+  .tl-few__list{list-style:none;margin:0 0 12px;padding:0}
+  .tl-few__item{display:flex;align-items:center;gap:12px;margin:0;padding:5px 0}
+  .tl-few__img{flex:0 0 44px;width:44px;height:44px;background:#EAE3D9;display:flex;align-items:center;justify-content:center}
+  .tl-few__img img{max-width:38px;max-height:38px;object-fit:contain;display:block}
+  .tl-few__name{flex:1 1 auto;min-width:0;font-size:14px;line-height:1.3;color:inherit;text-decoration:none}
+  .tl-few__price{flex:0 0 auto;font-size:13px}
+  .tl-few__add{display:block;width:100%;border:0;border-radius:999px;background:#1F2328;color:#FFFFFF;font:inherit;font-size:14px;font-weight:500;padding:11px 16px;min-height:44px;cursor:pointer}
+  .tl-few__add[disabled]{opacity:.55;cursor:default}
+  .tl-few__err{margin:8px 0 0;font-size:13px}
 </style>
 
 <script>
@@ -53,6 +72,8 @@
   var roots = document.querySelectorAll('[data-tl-recs]');
   if (!roots.length) return;
   var MAX = 3;
+  var SKIP = ['babuna-red', 'temjanika-luda-mara', 'smederevka'];
+  var WORDS = ['', '', 'two', 'three', 'four', 'five'];
   var recCache = {};
 
   function money(cents) {
@@ -143,6 +164,68 @@
     return el;
   }
 
+  // The few bottles that close the gap. See WHAT FILLS IT above.
+  function fewBottles(pool, remaining, colour) {
+    var list = pool.filter(function (p) { return p.q >= 12 && SKIP.indexOf(p.h) < 0; });
+    var sets = [], low = Infinity;
+    (function walk(from, set, sum, same) {
+      if (set.length >= 2 && sum >= remaining) {
+        sets.push({ set: set, sum: sum, same: same });
+        if (sum < low) low = sum;
+        return;
+      }
+      if (set.length === 5) return;
+      for (var i = from; i < list.length; i++) {
+        walk(i + 1, set.concat(list[i]), sum + list[i].price, same + (colour && list[i].c === colour ? 1 : 0));
+      }
+    })(0, [], 0, 0);
+    sets = sets.filter(function (s) { return s.sum <= low + 500; });
+    sets.sort(function (a, b) { return b.same - a.same || b.set.length - a.set.length || a.sum - b.sum; });
+    return sets.length ? sets[0] : null;
+  }
+
+  function fewRow(few) {
+    var word = WORDS[few.set.length];
+    var el = document.createElement('div');
+    el.className = 'tl-few';
+    var h = document.createElement('p');
+    h.className = 'tl-few__head';
+    h.textContent = 'Add these ' + word + ' and delivery is free to England, Scotland and Wales.';
+    el.appendChild(h);
+    var ul = document.createElement('ul');
+    ul.className = 'tl-few__list';
+    few.set.forEach(function (p) {
+      var li = document.createElement('li'); li.className = 'tl-few__item';
+      var pic = document.createElement('span'); pic.className = 'tl-few__img';
+      if (p.img) { var i = document.createElement('img'); i.src = img(p.img); i.alt = ''; i.loading = 'lazy'; pic.appendChild(i); }
+      var a = document.createElement('a'); a.className = 'tl-few__name'; a.href = p.url; a.textContent = p.title;
+      var c = document.createElement('span'); c.className = 'tl-few__price'; c.textContent = money(p.price);
+      li.appendChild(pic); li.appendChild(a); li.appendChild(c); ul.appendChild(li);
+    });
+    el.appendChild(ul);
+    var label = 'Add all ' + word + ' \u00b7 ' + money(few.sum);
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'tl-few__add'; b.textContent = label;
+    var err = document.createElement('p');
+    err.className = 'tl-few__err'; err.setAttribute('role', 'status'); err.hidden = true;
+    b.onclick = function () {
+      b.disabled = true; b.textContent = 'Adding'; err.hidden = true;
+      fetch('/cart/add.js', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ items: few.set.map(function (p) { return { id: p.vid, quantity: 1 }; }) })
+      })
+        .then(function (r) { if (!r.ok) throw new Error('add'); return r.json(); })
+        .then(function () { document.dispatchEvent(new CustomEvent('cart:build')); refresh(); })
+        .catch(function () {
+          b.disabled = false; b.textContent = label;
+          err.textContent = 'That didn\u2019t work. Please try again.'; err.hidden = false;
+        });
+    };
+    el.appendChild(b); el.appendChild(err);
+    return el;
+  }
+
   var seq = 0;
   function render(cart) {
     var mine = ++seq;
@@ -156,7 +239,7 @@
     (cart.items || []).forEach(function (i) { inCart[i.product_id] = true; });
     var picks = [], seen = {};
     function take(p, note) {
-      if (!p || inCart[p.id] || seen[p.id] || picks.length >= MAX) return;
+      if (!p || inCart[p.id] || seen[p.id] || picks.length >= (few ? MAX - 1 : MAX)) return;
       seen[p.id] = true;
       picks.push({ id: p.id, vid: p.vid, title: p.title, price: p.price, url: p.url, img: p.img, note: note || '' });
     }
@@ -164,12 +247,19 @@
     // Same basket figure as the delivery bar, from TL.deliveryTotal.
     var basket = (window.TL && TL.deliveryTotal) ? TL.deliveryTotal(cart) : (cart.total_price || 0);
     var remaining = threshold() - basket;
+    var few = null;
     if (remaining > 0) {
-      var pool = readJson('[data-tl-pool]').filter(function (p) { return !inCart[p.id]; });
+      var all = readJson('[data-tl-pool]');
+      var pool = all.filter(function (p) { return !inCart[p.id]; });
       var cases = readJson('[data-tl-cases]').filter(function (p) { return !inCart[p.id]; });
       var closers = pool.filter(function (p) { return p.price >= remaining; });
       if (closers.length) take(closers[0], 'Delivery is free with this');
-      else if (cases.length) take(cases[0], 'Delivery is free with this');
+      else {
+        var first = all.filter(function (p) { return p.id === items[0].product_id; })[0];
+        few = fewBottles(pool, remaining, first ? first.c : '');
+        if (few) few.set.forEach(function (p) { seen[p.id] = true; });
+        if (cases.length) take(cases[0], 'Delivery is free with this');
+      }
     }
 
     recs(items[0].product_id).then(function (list) {
@@ -178,8 +268,9 @@
       roots.forEach(function (root) {
         var box = root.querySelector('[data-tl-recs-list]');
         box.innerHTML = '';
+        if (few) box.appendChild(fewRow(few));
         picks.forEach(function (p) { box.appendChild(row(p)); });
-        root.hidden = picks.length === 0;
+        root.hidden = picks.length === 0 && !few;
       });
     });
   }
