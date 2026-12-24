@@ -31,11 +31,11 @@
   }
   {%- endif -%}
 
-  /* 29 Oct 2026, operator: on the phone the drawer's top hairline sat on
+  {% comment %} 29 Oct 2026, operator: on the phone the drawer's top hairline sat on
      the fixed close bar, so the list scrolled straight through it and
      cut the first item in half. The line moves onto the first menu item
      and scrolls away with the list. The close bar keeps the drawer
-     colour so nothing shows behind it. Same Stone hairline as before. */
+     colour so nothing shows behind it. Same Stone hairline as before. {% endcomment %}
   #NavDrawer .drawer__header {
     border-bottom: 0 !important;
   }
@@ -46,7 +46,7 @@
     border-top: 1px solid #B9AC9B;
   }
 
-  /* Icons in the left column sit side by side, never stacked. */
+  {% comment %} Icons in the left column sit side by side, never stacked. {% endcomment %}
   .site-header .header-item--left .site-nav,
   .site-header .header-item--left .site-nav__icons {
     display: flex;
@@ -70,7 +70,7 @@
   }
   {%- endif -%}
 
-  /* The theme's own show and hide classes must still win. */
+  {% comment %} The theme's own show and hide classes must still win. {% endcomment %}
   @media only screen and (max-width: 768px) {
     .site-header .small--hide { display: none !important; }
   }
