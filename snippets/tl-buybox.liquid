@@ -464,6 +464,7 @@
     .tl-bb-form{margin:0}
     .tl-bb-case__add{padding:9px 14px;border:1px solid #1F2328;border-radius:999px;background:transparent;color:#1F2328;font-size:12px;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;white-space:nowrap}
     .tl-bb-case__add[disabled],.tl-bb-sticky__add[disabled]{opacity:.6;cursor:default}
+    .tl-bb-case>p.tl-bb-err{grid-column:1/-1;margin:0;font-size:13px;line-height:1.35;color:inherit}
     [data-bf-alt],html.tl-bb-bf-off [data-bf-only]{display:none !important}
     html.tl-bb-bf-off [data-bf-alt]{display:inline !important}
     .tl-bb-find{margin:12px 0 0;font-size:14px;line-height:1.5}
@@ -682,21 +683,54 @@
       var btn = form.querySelector('button');
       if (!btn || btn.disabled) return;
       var html = btn.innerHTML;
+      // 24 Dec 2026: a refused or failed add from the cases row no longer
+      // posts the form and lands the shopper on the cart page with no
+      // reason. The button goes back as it was and a line under the case
+      // says why: Shopify's own words for a refusal, the cart's sentence
+      // when the request never got through. The line is the case's last
+      // child, a full row of its grid on the list layout and the last item
+      // of its column on the card layout.
+      var sticky = form.hasAttribute('data-tl-bb-sticky-form');
+      var box = form.parentNode;
+      var old = box.querySelector('[data-tl-bb-err]');
+      if (old) { old.parentNode.removeChild(old); }
       btn.disabled = true;
+      var fail = function (text) {
+        btn.disabled = false;
+        btn.innerHTML = html;
+        if (sticky) { form.submit(); return; }
+        var p = document.createElement('p');
+        p.className = 'tl-bb-err';
+        p.setAttribute('role', 'alert');
+        p.setAttribute('data-tl-bb-err', '');
+        p.textContent = text;
+        box.appendChild(p);
+      };
+      var sorry = 'That didn\u2019t work. Please try again.';
       fetch('/cart/add.js', { method: 'POST', headers: { 'Accept': 'application/json' }, body: new FormData(form) })
-        .then(function (r) { if (!r.ok) { throw new Error('add failed'); } return r.json(); })
-        .then(function () { return fetch('/cart.js', { headers: { 'Accept': 'application/json' } }).then(function (r) { return r.json(); }); })
-        .then(function (cart) {
-          var num = document.querySelector('.cart-link__bubble-num');
-          if (num) { num.textContent = cart.item_count; }
-          var bub = document.querySelector('.cart-link__bubble');
-          if (bub) { bub.classList.add('cart-link__bubble--visible'); }
-          document.dispatchEvent(new CustomEvent('cart:build'));
-          document.dispatchEvent(new CustomEvent('cart:updated', { detail: { cart: cart } }));
-          document.dispatchEvent(new CustomEvent('cart:open'));
-          setTimeout(function () { btn.disabled = false; btn.innerHTML = html; }, 1500);
-        })
-        .catch(function () { btn.disabled = false; btn.innerHTML = html; form.submit(); });
+        .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+        .then(function (res) {
+          if (!res.ok) {
+            var d = res.d || {};
+            var why = typeof d.description === 'string' && d.description ? d.description : d.message;
+            fail(typeof why === 'string' && why ? why : sorry);
+            return;
+          }
+          // The item is in the cart from here. If the drawer cannot be
+          // refreshed, show the cart page rather than say the add failed.
+          return fetch('/cart.js', { headers: { 'Accept': 'application/json' } }).then(function (r) { return r.json(); })
+            .then(function (cart) {
+              var num = document.querySelector('.cart-link__bubble-num');
+              if (num) { num.textContent = cart.item_count; }
+              var bub = document.querySelector('.cart-link__bubble');
+              if (bub) { bub.classList.add('cart-link__bubble--visible'); }
+              document.dispatchEvent(new CustomEvent('cart:build'));
+              document.dispatchEvent(new CustomEvent('cart:updated', { detail: { cart: cart } }));
+              document.dispatchEvent(new CustomEvent('cart:open'));
+              setTimeout(function () { btn.disabled = false; btn.innerHTML = html; }, 1500);
+            })
+            .catch(function () { window.location.href = '/cart'; });
+        }, function () { fail(sorry); });
     });
   })();
   </script>
