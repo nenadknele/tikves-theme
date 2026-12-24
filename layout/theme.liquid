@@ -166,10 +166,11 @@
       {% endif %}
 
       --element-button-padding-block: 12px;
+      {%- comment -%} 24 Dec 2026, the button pass: one look for every button. Inter semibold, capitals, 0.1em, 13px. The rest of the rule is in snippets/tikves-site-css. {%- endcomment -%}
       --element-button-text-transform: uppercase;
-      --element-button-font-weight: 800;
-      --element-button-font-size: max(calc(var(--typeBaseSize) - 4px), 13px);
-      --element-button-letter-spacing: var(--typeUppercaseSpacing);
+      --element-button-font-weight: 600;
+      --element-button-font-size: 13px;
+      --element-button-letter-spacing: 0.1em;
 
       /* Base Color Variables */
       --element-button-color-primary: {{ settings.color_button }};
@@ -201,11 +202,6 @@
       --element-input-box-shadow-spread-radius--hover: 1px;
     }
 
-    @media only screen and (max-width: 768px) {
-      :root {
-        --element-button-font-size: max(calc(var(--typeBaseSize) - 5px), 11px);
-      }
-    }
 
     .element-radio {
         &:has(input[type='radio']:checked) {
