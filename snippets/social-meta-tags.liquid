@@ -11,7 +11,8 @@
 {%- elsif request.page_type == 'article' -%}
   {%- assign og_title = article.title | strip_html -%}
   {%- assign og_type = 'article' -%}
-  {%- assign og_description = article.excerpt_or_content | strip_html -%}
+  {%- comment -%} TIKVES 24 Dec 2026: a post with no excerpt gave the whole post as the preview text. Cut to a preview length. {%- endcomment -%}
+  {%- assign og_description = article.excerpt_or_content | strip_html | truncate: 200 -%}
 {%- elsif request.page_type == 'password' -%}
   {%- liquid
     assign og_title = shop.name
@@ -24,7 +25,7 @@
   <meta property="og:url" content="{{ og_url }}">
   <meta property="og:title" content="{{ og_title | escape }}">
   <meta property="og:type" content="{{ og_type }}">
-  <meta property="og:description" content="{{ og_description | strip_html }}">
+  <meta property="og:description" content="{{ og_description | strip_html | escape_once }}">
   {%- if template_base == 'product' -%}
     <meta property="og:price:amount" content="{{ product.price | money_without_currency | strip_html }}">
     <meta property="og:price:currency" content="{{ cart.currency.iso_code }}">
@@ -41,5 +42,5 @@
   <meta name="twitter:site" content="@{{ tl_tw_handle }}">
   {%- endif -%}
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="{{ og_title }}">
-  <meta name="twitter:description" content="{{ og_description | strip_html }}">
+  <meta name="twitter:title" content="{{ og_title | escape }}">
+  <meta name="twitter:description" content="{{ og_description | strip_html | escape_once }}">

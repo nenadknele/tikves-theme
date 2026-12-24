@@ -57,9 +57,12 @@
   {% endunless %}
   data-modal="{{ isModal }}">
 
+  {%- comment -%} TIKVES 24 Dec 2026: a coming-soon product has no price and is not on sale, so Google is not given an offer for it. {%- endcomment -%}
+  {% unless product.template_suffix == 'coming-soon' %}
   <script type="application/ld+json">
     {{ product | structured_data }}
   </script>
+  {% endunless %}
 
   <div class="page-content page-content--product">
     <div class="page-width">

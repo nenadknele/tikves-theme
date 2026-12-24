@@ -5,16 +5,22 @@
   if lightness <= 100
     assign dark_search_bg = true
   endif
+
+  # TIKVES 24 Dec 2026: the search page prints this box twice, header and page. The header keeps the id Search, any other place gets its own.
+  assign tl_search_id = 'Search'
+  if context != blank and context != 'header'
+    assign tl_search_id = 'Search-' | append: context
+  endif
 -%}
 
 <predictive-search data-context="{{ context }}" data-enabled="{{ settings.predictive_search_enabled }}" data-dark="{{ dark_search_bg }}">
   <div class="predictive__screen" data-screen></div>
   <form action="{{ routes.search_url }}" method="get" role="search">
-    <label for="Search" class="hidden-label">Search</label>
+    <label for="{{ tl_search_id }}" class="hidden-label">Search</label>
     <div class="search__input-wrap">
       <input
         class="search__input"
-        id="Search"
+        id="{{ tl_search_id }}"
         type="search"
         name="q"
         value="{{ search.terms | escape }}"
@@ -38,7 +44,7 @@
       </button>
     </div>
 
-    <button class="btn--close-search">
+    <button class="btn--close-search" type="button" aria-label="{{ 'general.accessibility.close' | t }}">
       <svg aria-hidden="true" focusable="false" role="presentation" class="icon icon-close" viewBox="0 0 64 64"><defs><style>.cls-1{fill:none;stroke:#000;stroke-miterlimit:10;stroke-width:2px}</style></defs><path class="cls-1" d="M19 17.61l27.12 27.13m0-27.13L19 44.74"/></svg>
     </button>
     <div id="predictive-search" class="search__results" tabindex="-1"></div>
