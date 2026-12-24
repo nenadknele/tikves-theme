@@ -79,7 +79,7 @@
             btn.textContent = 'Added';
             setTimeout(function () { btn.disabled = false; btn.textContent = label; }, 2500);
           })
-          .catch(function () { window.location.href = '/cart'; });
+          .catch(function () { btn.disabled = false; btn.textContent = label; window.location.href = '/cart'; });
       }, function () { fail(sorry); });
   });
 })();

@@ -733,7 +733,7 @@
               document.dispatchEvent(new CustomEvent('cart:open'));
               setTimeout(function () { btn.disabled = false; btn.innerHTML = html; }, 1500);
             })
-            .catch(function () { window.location.href = '/cart'; });
+            .catch(function () { btn.disabled = false; btn.innerHTML = html; window.location.href = '/cart'; });
         }, function () { fail(sorry); });
     });
   })();
