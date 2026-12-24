@@ -157,7 +157,7 @@
       if (err.parentNode) err.parentNode.removeChild(err);
       fetch('/cart/add.js', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
         body: JSON.stringify({ items: [{ id: pick.vid, quantity: 1 }] })
       })
         .then(function (r) { if (!r.ok) throw new Error('add'); return r.json(); })
@@ -219,7 +219,7 @@
       b.disabled = true; b.textContent = 'Adding'; err.hidden = true;
       fetch('/cart/add.js', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
         body: JSON.stringify({ items: few.set.map(function (p) { return { id: p.vid, quantity: 1 }; }) })
       })
         .then(function (r) { if (!r.ok) throw new Error('add'); return r.json(); })
