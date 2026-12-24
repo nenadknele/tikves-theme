@@ -253,11 +253,18 @@
 
     bar.querySelector('[data-tl-cc-accept]').addEventListener('click', function () { save(true); });
     bar.querySelector('[data-tl-cc-reject]').addEventListener('click', function () { save(false); });
+    // 24 Dec 2026: if Shopify's panel is not there, or fails to open, the
+    // click goes to the privacy policy, the same as snippets/tl-cookie-settings,
+    // so it never does nothing.
     bar.querySelector('[data-tl-cc-choose]').addEventListener('click', function () {
-      if (window.privacyBanner && window.privacyBanner.showPreferences) {
-        hide();
-        window.privacyBanner.showPreferences();
-      }
+      try {
+        if (window.privacyBanner && typeof window.privacyBanner.showPreferences === 'function') {
+          hide();
+          window.privacyBanner.showPreferences();
+          return;
+        }
+      } catch (e) {}
+      window.location.href = '/policies/privacy-policy';
     });
 
     // 9 Nov 2026: the operator saw the cookie banner twice. Shopify's own
