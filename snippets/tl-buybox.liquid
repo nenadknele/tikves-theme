@@ -420,6 +420,9 @@
     phone the quantity sits on its own row above the button, and the button
     runs the full width, as theirs do. Wine pages only; cases, sets and
     spirits keep the row of 2 Nov 2026 (snippets/tikves-head-css).
+    23 Dec 2026: the Pay in 3 line needs !important here. The rule for the row
+    further down pulls it 134px left, and that one came later and won, so on
+    wine pages the start of the line was cut off.
   {%- endcomment -%}
   <style>
     @media (max-width: 768px){
@@ -427,7 +430,7 @@
       .template-product .product-single__meta .product-block:has(.product__quantity) .js-qty__num{min-height:44px !important}
       .template-product .product-single__meta .product-block:has(.product__quantity) + .product-block:has(.add-to-cart){margin-top:8px !important}
       .template-product .product-single__meta .product-block:has(.product__quantity) + .product-block:has(.add-to-cart) .add-to-cart{width:100%}
-      .template-product .product-single__meta .product-block:has(.product__quantity) + .product-block:has(.add-to-cart) .shopify-payment-terms{margin:10px 0 0}
+      .template-product .product-single__meta .product-block:has(.product__quantity) + .product-block:has(.add-to-cart) .shopify-payment-terms{margin:10px 0 0 !important}
     }
   </style>
   {%- endif -%}
