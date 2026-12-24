@@ -322,8 +322,9 @@
     follows the size picked. The wrapper is always printed there, even when
     the size on show has no line, so the size picker has a place to put it
     (snippets/kit.product-section-refresh). One size, no wrapper.
+    24 Dec 2026: not on a coming soon page either, which cannot be bought yet.
   {%- endcomment -%}
-  {%- unless product.gift_card? -%}
+  {%- unless product.gift_card? or product.template_suffix == 'coming-soon' -%}
   {%- if product.available -%}
   {%- unless product.has_only_default_variant -%}<div data-kit-refresh="tl-stockline">{%- endunless -%}
   {%- if tl_v.inventory_management == blank or tl_v.inventory_quantity > 0 -%}
@@ -634,7 +635,10 @@
     // button. The lift rules live with the other stacking rules in
     // snippets/tikves-site-css.liquid (class tl-bar-up, height --tl-tray-h).
     var bar = document.querySelector('[data-tl-bb-sticky]');
-    var mainBtn = document.querySelector('.product-single__meta form[action*="/cart/add"] [type="submit"], .product-single__meta button[name="add"]');
+    // 24 Dec 2026: looked up each time. A size change swaps the main button
+    // for a new one (kit.product-section-refresh), and the one found on load
+    // was then off the page, so the bar never came back.
+    function mainBtn() { return document.querySelector('.product-single__meta form[action*="/cart/add"] [type="submit"], .product-single__meta button[name="add"]'); }
     function lift() {
       var root = document.documentElement;
       if (!bar || bar.hidden) { root.classList.remove('tl-bar-up'); return; }
@@ -645,11 +649,15 @@
     // jump that carries the button from below the screen to above it in one
     // go never crosses the screen, and an observer would not fire.
     function check() {
-      var show = mainBtn.getBoundingClientRect().bottom < 0;
+      var b = mainBtn();
+      if (!b) return;
+      // A greyed main button means the size picked cannot be bought, so the
+      // bar stays down for it and comes back with a size that can.
+      var show = !b.disabled && b.getBoundingClientRect().bottom < 0;
       if (bar.hidden === show) { bar.hidden = !show; }
       lift();
     }
-    if (bar && mainBtn) {
+    if (bar && mainBtn()) {
       var ticking = false;
       var onMove = function () {
         if (ticking) return;
@@ -658,6 +666,11 @@
       };
       window.addEventListener('scroll', onMove, { passive: true });
       window.addEventListener('resize', onMove);
+      // The size picker's event carries a promise that settles when the new
+      // size is in; the swap is made on that promise, so read just after it.
+      document.addEventListener('shopify:product:select', function (e) {
+        if (e.promise && e.promise.then) e.promise.then(function () { setTimeout(check, 0); }, function () {});
+      });
       check();
     }
 
