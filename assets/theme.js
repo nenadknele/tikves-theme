@@ -2651,7 +2651,9 @@ theme.recentlyViewed = {
         .then(function(data) {
           if (data.status === 422) {
             this.error(data);
-            // TIKVES 24 Dec 2026: a failed add no longer fires 'ajaxProduct:added', so the cart stays shut and the error shows under the button.
+            // TIKVES 24 Dec 2026: a refused add no longer fires 'ajaxProduct:added', so the cart stays shut and the message shows under the button.
+            // Shopify can add part of the quantity and still answer 422 ("Only 3 items were added"), so the cart and its count are rebuilt quietly.
+            document.dispatchEvent(new CustomEvent('cart:build'));
           } else {
             var product = data;
             this.success(product);
