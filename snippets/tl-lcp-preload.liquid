@@ -1,0 +1,38 @@
+{%- comment -%}
+  TIKVES LONDON · THE FIRST PICTURE, ANNOUNCED AT THE TOP · 24 Dec 2026, speed
+
+  The problem it fixes. The homepage hero and the main bottle photograph on a
+  product page are announced with preload_tag, which puts a hint in the
+  response headers and a link tag where the section prints. Chrome holds a
+  header hint that depends on the screen (a media rule or a srcset) until it
+  knows the screen size. Measured on 24 Dec 2026 on a slow phone connection,
+  14 loads out of 14: the hint was in the headers, and the hero was still only
+  asked for when the page had arrived as far as the hero itself, about 300 KB
+  in. By then it queued behind the scripts and the fonts.
+
+  What this does. It copies those same link tags to the top of the head, just
+  after the viewport tag. The words are read out of the page Shopify has
+  already built (content_for_layout), so they always match the picture set in
+  the theme editor. Nothing is named here and nothing needs keeping in step.
+  Same address, same sizes, so the browser downloads the picture once.
+
+  Rendered from layout/theme.liquid with page_html: content_for_layout. If a
+  page announces no picture, this prints nothing. At most two tags: one for a
+  phone and one for a desktop.
+
+  TO UNDO: delete this snippet and its render line in layout/theme.liquid.
+{%- endcomment -%}
+{%- liquid
+  assign tl_lcp_mark = ' rel="preload">'
+  assign tl_lcp_parts = page_html | split: tl_lcp_mark
+  assign tl_lcp_last = tl_lcp_parts.size | minus: 1
+-%}
+{%- for tl_lcp_part in tl_lcp_parts limit: 2 -%}
+  {%- if forloop.index0 >= tl_lcp_last -%}{%- break -%}{%- endif -%}
+  {%- assign tl_lcp_tag = tl_lcp_part | split: '<link ' | last -%}
+  {%- if tl_lcp_tag contains 'as="image"' and tl_lcp_tag contains 'fetchpriority="high"' -%}
+    {%- unless tl_lcp_tag contains '<' or tl_lcp_tag contains '>' -%}
+<link {{ tl_lcp_tag }}{{ tl_lcp_mark }}
+    {%- endunless -%}
+  {%- endif -%}
+{%- endfor -%}

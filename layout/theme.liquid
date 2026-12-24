@@ -4,6 +4,10 @@
   <meta charset="utf-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
   <meta name="viewport" content="width=device-width,initial-scale=1">
+  {%- comment -%} 24 Dec 2026, speed: the first picture on the homepage and on product pages, announced at the top of the page. See the snippet. {%- endcomment -%}
+  {%- if request.page_type == 'index' or request.page_type == 'product' -%}
+    {%- render 'tl-lcp-preload', page_html: content_for_layout -%}
+  {%- endif -%}
   {%- comment -%} 24 Sep 2026, operator: the phone browser bar takes the page background, not the button colour. {%- endcomment -%}
   <meta name="theme-color" content="{{ settings.color_body_bg }}">
   <link rel="canonical" href="{{ canonical_url }}">
