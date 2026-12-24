@@ -125,6 +125,10 @@
       }
       input.value = q;
       var text = f.querySelector('[data-add-to-cart-text]');
+      // 24 Dec 2026: a sold out size keeps the label the page printed on its
+      // greyed button. Busy is the theme's short lock while a size loads.
+      var main = text && text.closest('button');
+      if (main && main.disabled && !main.hasAttribute('aria-busy')) text = null;
       if (text) {
         if (!box.getAttribute('data-one-label')) box.setAttribute('data-one-label', text.getAttribute('data-default-text') || text.textContent.trim());
         var label = q === '2' ? box.getAttribute('data-two-label') : box.getAttribute('data-one-label');
