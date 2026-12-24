@@ -77,10 +77,15 @@
         {%- if pc_abv != blank -%}{{ pc_abv }} ABV{%- endif -%}
       </div>
     {%- endif -%}
+    {%- comment -%} TIKVES 24 Dec 2026: a coming-soon product has no price and is not on sale. Same words and same link as the collection card, snippets/tikves-grid-add-to-cart. {%- endcomment -%}
+    {%- unless product.template_suffix == 'coming-soon' -%}
     <div class="tl-pc__price">{%- render 'tl-card-price', product: product, plain: pc_plain -%}</div>
+    {%- endunless -%}
   </div>
   <div class="tl-pc__buy">
-    {%- if product.available == false -%}
+    {%- if product.template_suffix == 'coming-soon' -%}
+      <a class="tl-pc__btn" href="{{ product.url }}">Coming soon</a>
+    {%- elsif product.available == false -%}
       <button type="button" class="tl-pc__btn" disabled aria-disabled="true">{{ 'products.product.sold_out' | t }}</button>
     {%- elsif product.variants.size > 1 -%}
       <a class="tl-pc__btn" href="{{ product.url }}">Choose a size</a>

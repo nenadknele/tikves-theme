@@ -13,7 +13,7 @@
             <h3 class="h4" id="predictive-search-suggestions">
               {{ 'general.search.suggestions' | t }}
             </h3>
-            <ul role="listbox" aria-labelledby="predictive-search-queries">
+            <ul role="listbox" aria-labelledby="predictive-search-suggestions">
               {%- for query in predictive_search.resources.queries -%}
                 <li role="option">
                   <a href="{{ query.url }}">

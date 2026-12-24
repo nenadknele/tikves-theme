@@ -115,8 +115,13 @@
                 </div>
               {%- endif -%}
               {%- comment -%} 2 Dec 2026, his word in chat: the Black Friday price on the homepage cards, the same snippet and the same sum as the collection cards. Turns itself off with the weekend, by the tl-bf-price class from snippets/tl-dates. {%- endcomment -%}
+              {%- comment -%} TIKVES 24 Dec 2026: a coming-soon product has no price and is not on sale. Same words and same link as the collection card, snippets/tikves-grid-add-to-cart. {%- endcomment -%}
+              {%- unless product.template_suffix == 'coming-soon' -%}
               <div class="tksg__price">{%- render 'tl-card-price', product: product, plain: tk_plain -%}</div>
-              {%- if product.available == false -%}
+              {%- endunless -%}
+              {%- if product.template_suffix == 'coming-soon' -%}
+                <a class="tksg__btn" href="{{ product.url | within: col }}">Coming soon</a>
+              {%- elsif product.available == false -%}
                 <button type="button" class="tksg__btn" disabled aria-disabled="true">{{ 'products.product.sold_out' | t }}</button>
               {%- elsif product.variants.size > 1 -%}
                 <a class="tksg__btn" href="{{ product.url | within: col }}">{{ 'products.product.add_to_cart' | t }}</a>
