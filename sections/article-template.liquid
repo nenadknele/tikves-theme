@@ -339,24 +339,26 @@
       {{ article | img_url: image_size | prepend: "https:" | json }}
     ],
   {% endif %}
-  "datePublished": {{ article.published_at | date: '%Y-%m-%dT%H:%M:%SZ' | json }},
-  "dateModified": {% if tl_reworked != blank %}{{ tl_reworked | date: '%Y-%m-%d' | json }}{% else %}{{ article.updated_at | date: '%Y-%m-%dT%H:%M:%SZ' | json }}{% endif %},
-  "dateCreated": {{ article.created_at | date: '%Y-%m-%dT%H:%M:%SZ' | json }},
+  "datePublished": {{ article.published_at | date: '%Y-%m-%dT%H:%M:%S%z' | json }},
+  "dateModified": {% if tl_reworked != blank %}{{ tl_reworked | date: '%Y-%m-%d' | json }}{% else %}{{ article.updated_at | date: '%Y-%m-%dT%H:%M:%S%z' | json }}{% endif %},
+  "dateCreated": {{ article.created_at | date: '%Y-%m-%dT%H:%M:%S%z' | json }},
   "author": {
     "@type": "Person",
     "name": {{ article.author | json }}
   },
   "publisher": {
     "@type": "Organization",
-    {% if page_image %}
-      {% assign image_size = page_image.width | append: 'x' %}
-      "logo": {
-        "@type": "ImageObject",
-        "height": {{ page_image.height | json }},
-        "url": {{ page_image | img_url: image_size | prepend: "https:" | json }},
-        "width": {{ page_image.width | json }}
-      },
-    {% endif %}
+    {%- comment -%} TIKVES 24 Dec 2026: the publisher logo was the post's own picture. It is now the shop logo, the same file snippets/tikves-structured-data gives Google on the homepage. {%- endcomment -%}
+    {%- liquid
+      assign tl_logo_url = 'tikves-london-logo-ink-transparent.png' | file_url
+      unless tl_logo_url contains 'https:'
+        assign tl_logo_url = tl_logo_url | prepend: 'https:'
+      endunless
+    -%}
+    "logo": {
+      "@type": "ImageObject",
+      "url": {{ tl_logo_url | json }}
+    },
     "name": {{ shop.name | json }}
   }
 }

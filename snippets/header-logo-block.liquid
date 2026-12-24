@@ -45,8 +45,11 @@
   Tikveš London, 16 Oct 2026, SEO. The logo was an h1 on the home page,
   which gave the home page two h1s with the hero heading. The logo is now a
   div on every page, so the hero heading is the only h1.
+  TIKVES 24 Dec 2026: the Organization microdata came off this block. It had
+  a link and a logo but no name, so every page told Google about a second,
+  nameless organisation. The named one is in snippets/tikves-structured-data.
 {%- endcomment -%}
-<div class="h1 site-header__logo" itemscope itemtype="http://schema.org/Organization">
+<div class="h1 site-header__logo">
 
 {%- if logo -%}
   {% comment %}
@@ -54,7 +57,6 @@
   {% endcomment %}
   <a
     href="{{ routes.root_url }}"
-    itemprop="url"
     class="site-header__logo-link{% if logo_inverted %} logo--has-inverted{% endif %}"
     style="padding-top: {{ 100 | divided_by: logo.aspect_ratio }}%">
 
@@ -78,15 +80,13 @@
           loading: 'eager',
           alt: logo_alt,
           sizes: desktop_sizes,
-          widths: desktop_widths,
-          itemprop: 'logo'
+          widths: desktop_widths
       -}}
     </picture>
   </a>
   {%- if logo_inverted -%}
     <a
       href="{{ routes.root_url }}"
-      itemprop="url"
       class="site-header__logo-link logo--inverted"
       style="padding-top: {{ 100 | divided_by: logo_inverted.aspect_ratio }}%">
 
@@ -110,14 +110,13 @@
             loading: 'eager',
             alt: logo_inverted_alt,
             sizes: desktop_sizes,
-            widths: desktop_widths,
-            itemprop: 'logo'
+            widths: desktop_widths
         -}}
       </picture>
     </a>
   {%- endif -%}
 {%- else -%}
-  <a href="{{ routes.root_url }}" itemprop="url">{{ shop.name }}</a>
+  <a href="{{ routes.root_url }}">{{ shop.name }}</a>
 {%- endif -%}
 
 </div>
