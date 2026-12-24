@@ -4,7 +4,7 @@
   {%- assign drawer_position = 'left' -%}
 {% endif %}
 
-<div id="NavDrawer" class="drawer drawer--{{ drawer_position }}">
+<div id="NavDrawer" class="drawer drawer--{{ drawer_position }}" role="dialog" aria-label="{{ 'general.drawers.navigation' | t }}">
   <div class="drawer__contents">
     <div class="drawer__fixed-header">
       <div class="drawer__header appear-animation appear-delay-{{ animation_row }}">
