@@ -64,6 +64,9 @@
     [
       {%- assign tl_pool = collections.all-wines.products | sort: 'price' -%}
       {%- assign tl_first = true -%}
+      {%- comment -%} 24 Dec 2026: "c" (colour), "q" (stock) and "h" (handle) feed the few-bottles row in tl-cart-recommend. {%- endcomment -%}
+      {%- assign tl_reds = collections.reds.products | map: 'handle' -%}
+      {%- assign tl_whites = collections.whites.products | map: 'handle' -%}
       {%- for p in tl_pool -%}
         {%- unless p.available -%}{%- continue -%}{%- endunless -%}
         {%- assign tl_is_case = false -%}
@@ -79,6 +82,9 @@
           "vid": {{ tl_v.id }},
           "title": {{ p.title | json }},
           "price": {{ tl_v.price }},
+          "h": {{ p.handle | json }},
+          "c": "{% if tl_reds contains p.handle %}r{% elsif tl_whites contains p.handle %}w{% endif %}",
+          "q": {{ tl_v.inventory_quantity | default: 0 }},
           "url": {{ p.url | json }},
           "img": {{ p.featured_image | image_url: width: 88 | json }}
         }
