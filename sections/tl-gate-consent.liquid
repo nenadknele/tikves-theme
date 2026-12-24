@@ -41,10 +41,10 @@
 </div>
 
 {% style %}
-  /* 3 Nov 2026: the operator asked for this bar to look the same as Shopify's
+  {% comment %} 3 Nov 2026: the operator asked for this bar to look the same as Shopify's
      own cookie banner. Sizes, spacing, corners and shadow are read off that
      banner on the live shop. Colours are the brand's Paper, Ink and Terra
-     Rossa; type is Inter throughout, as in Shopify's banner. */
+     Rossa; type is Inter throughout, as in Shopify's banner. {% endcomment %}
   html.tl-cc-on #shopify-pc__banner {
     display: none !important;
   }
@@ -134,7 +134,7 @@
       padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
       border-radius: 0;
     }
-    /* Still read out by a screen reader as the name of the bar. */
+    {% comment %} Still read out by a screen reader as the name of the bar. {% endcomment %}
     .tl-cc__title {
       position: absolute;
       width: 1px;

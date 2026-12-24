@@ -38,17 +38,17 @@
     --colorAnnouncement: #1F3D2E;
     --colorAnnouncementText: #F5EFE7;
   }
-  /* The top bar. */
+  {% comment %} The top bar. {% endcomment %}
   html.tl-xmas-look .announcement-bar { background: var(--tlx-pine); color: var(--tlx-cream); border-bottom: 1px solid var(--tlx-gold); }
   html.tl-xmas-look .announcement-bar a,
   html.tl-xmas-look .announcement-bar .announcement-text,
   html.tl-xmas-look .announcement-bar .announcement-link-text { color: var(--tlx-cream); }
   html.tl-xmas-look .announcement-bar .announcement-text::before { content: "\2726\00a0\00a0"; color: var(--tlx-gold); }
   html.tl-xmas-look .announcement-bar .announcement-text::after { content: "\00a0\00a0\2726"; color: var(--tlx-gold); }
-  /* The countdown tiles, wherever the clock shows. */
+  {% comment %} The countdown tiles, wherever the clock shows. {% endcomment %}
   html.tl-xmas-look .tl-cd__u { background: var(--tlx-pine); color: var(--tlx-cream); }
   html.tl-xmas-look .tl-cd--strip { background: var(--tlx-pine); }
-  /* The wine page: the Mix box and the small dark buttons. */
+  {% comment %} The wine page: the Mix box and the small dark buttons. {% endcomment %}
   html.tl-xmas-look .tl-mixbox { border-color: var(--tlx-gold); }
   html.tl-xmas-look .tl-mixpick[aria-pressed="true"] { background: var(--tlx-pine); border-color: var(--tlx-pine); }
   html.tl-xmas-look .tl-mixbox__track i { background: var(--tlx-pine); }
@@ -57,15 +57,15 @@
   html.tl-xmas-look .tl-bb-findbox__btn,
   html.tl-xmas-look .product-single__meta .tl-bb-case__add,
   html.tl-xmas-look .tl-rec__add { background: var(--tlx-pine); border-color: var(--tlx-pine); color: var(--tlx-cream) !important; }
-  /* The homepage Mix band: its button in the shop's red. */
+  {% comment %} The homepage Mix band: its button in the shop's red. {% endcomment %}
   html.tl-xmas-look .tl-mxb .mxb__btn { background: var(--colorBtnPrimary, #A64029); border-color: var(--colorBtnPrimary, #A64029); color: var(--colorBtnPrimaryText, #fff); }
   html.tl-xmas-look .tl-mxb .mxb__btn:hover { filter: brightness(.93); }
-  /* The finer look, 4 Dec 2026, his word: "see if you can make it to look
+  {% comment %} The finer look, 4 Dec 2026, his word: "see if you can make it to look
      premium". Still colour and line only. The offer boxes over the Mix page
      picture sit on a soft green glass panel with a gold hairline, so the
      numbers read cleanly without darkening the whole picture (he found it
      too dark on 4 Dec). The weekend tag turns gold. The clock tiles and the
-     green strip get a gold hairline. */
+     green strip get a gold hairline. {% endcomment %}
   html.tl-xmas-look .countdown-layout--hero .countdown__richtext ul { border: 1px solid rgba(200, 164, 92, .8); border-radius: 6px; background: rgba(20, 34, 27, .46); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); padding-left: 6px; padding-right: 6px; }
   html.tl-xmas-look .countdown-layout--hero .countdown__richtext ul li { border-left-color: rgba(200, 164, 92, .4); text-shadow: none; }
   html.tl-xmas-look .countdown-layout--hero .countdown__richtext ul li:has(> em) { border-color: transparent; }

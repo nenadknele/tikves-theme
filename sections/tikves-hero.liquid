@@ -213,7 +213,7 @@
     margin: 0 !important;
   }
 
-  /* Panel mode on the phone: photograph, then the words underneath. */
+  {% comment %} Panel mode on the phone: photograph, then the words underneath. {% endcomment %}
   .tk-hero--{{ section.id }}.tk-hero--panel { height: auto; }
   .tk-hero--{{ section.id }}.tk-hero--panel .tk-hero__img {
     position: relative;
@@ -240,7 +240,7 @@
     font-size: 14px;
   }
 
-  /* Stack mode, phone only: photograph, then the words on Paper. Desktop keeps the overlay. 7 Sep 2026. */
+  {% comment %} Stack mode, phone only: photograph, then the words on Paper. Desktop keeps the overlay. 7 Sep 2026. {% endcomment %}
   .tk-hero--{{ section.id }}.tk-hero--stack { height: auto; }
   .tk-hero--{{ section.id }}.tk-hero--stack .tk-hero__img {
     position: relative;
@@ -322,7 +322,7 @@
     opacity: 1;
   }
 
-  /* 25 Nov 2026, operator: proof under the button. */
+  {% comment %} 25 Nov 2026, operator: proof under the button. {% endcomment %}
   .tk-hero--{{ section.id }} .tk-hero__proof {
     margin-top: 18px;
     color: {{ txt_color }};
@@ -351,9 +351,9 @@
     text-shadow: none;
   }
 
-  /* 29 Oct 2026, operator: on the phone the words under the photograph
+  {% comment %} 29 Oct 2026, operator: on the phone the words under the photograph
      sit centred, heading, line and button. Desktop keeps its overlay
-     alignment. */
+     alignment. {% endcomment %}
   @media only screen and (max-width: 768px) {
     .tk-hero--{{ section.id }}.tk-hero--stack .tk-hero__text,
     .tk-hero--{{ section.id }}.tk-hero--panel .tk-hero__text {

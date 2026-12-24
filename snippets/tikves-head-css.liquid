@@ -45,12 +45,12 @@
     .grid-product .grid-product__title {
       font-size: 20px !important;
     }
-    /* 18 Oct 2026: the rule above also caught the swipe rows on a product
+    {% comment %} 18 Oct 2026: the rule above also caught the swipe rows on a product
        page ("You may also like", "Recently viewed"), showing one card with
        no sign of the next. In those rows a card takes 78% so the next one
-       peeks in. Collection and search grids are untouched. */
-    /* 18 Oct 2026: the quantity - and + measured 30px on a phone, below a
-       comfortable tap. Widen the box so each button is a 40px target. */
+       peeks in. Collection and search grids are untouched. {% endcomment %}
+    {% comment %} 18 Oct 2026: the quantity - and + measured 30px on a phone, below a
+       comfortable tap. Widen the box so each button is a 40px target. {% endcomment %}
     .js-qty__wrapper,
     .drawer .js-qty__wrapper {
       max-width: 124px !important;
@@ -69,8 +69,8 @@
       align-items: center;
       justify-content: center;
     }
-    /* 3 Nov 2026: the - sat against the left edge of its box while the +
-       sat in the middle. Both icons now centre in their 40px button. */
+    {% comment %} 3 Nov 2026: the - sat against the left edge of its box while the +
+       sat in the middle. Both icons now centre in their 40px button. {% endcomment %}
     .js-qty__adjust .icon {
       margin: 0 auto;
     }
@@ -104,11 +104,11 @@
   html:has(age-verification-popup.modal--is-active) #shopify-pc__banner {
     display: none !important;
   }
-  /* 7 Dec 2026: the operator saw the cookie popup twice again. Shopify's own
+  {% comment %} 7 Dec 2026: the operator saw the cookie popup twice again. Shopify's own
      banner is now hidden from the first paint, not from the moment the cookie
      bar's script runs (sections/tl-gate-consent), so it can never show ahead
      of ours. It comes back only if that script gives up on the consent API
-     and sets tl-cc-off. */
+     and sets tl-cc-off. {% endcomment %}
   html:not(.tl-cc-off) #shopify-pc__banner {
     display: none !important;
   }
@@ -276,7 +276,7 @@
       clear: both;
     }
   }
-  /* Review stars, tikves-review-stars.liquid */
+  {% comment %} Review stars, tikves-review-stars.liquid {% endcomment %}
   .tl-stars { display: inline-flex; align-items: center; gap: 6px; font-size: 0.9em; line-height: 1; text-decoration: none; color: inherit; margin: 4px 0; }
   .tl-stars__track { position: relative; display: inline-block; color: rgba(0, 0, 0, 0.2); letter-spacing: 1px; white-space: nowrap; }
   .tl-stars__fill { position: absolute; left: 0; top: 0; overflow: hidden; color: #a63d2a; white-space: nowrap; }
