@@ -24,7 +24,8 @@
     + 'text-decoration:none;cursor:pointer;line-height:1.3;'
     + 'transition:background-color .15s ease,color .15s ease,border-color .15s ease}'
     + '.tk-gatc__btn:hover{background:#8E3623;border-color:#8E3623;color:#FFFFFF}'
-    + '.tk-gatc__btn[disabled]{background:transparent;color:#1F2328;border-color:#B9AC9B;opacity:.7;cursor:default}';
+    + '.tk-gatc__btn[disabled]{background:transparent;color:#1F2328;border-color:#B9AC9B;opacity:.7;cursor:default}'
+    + 'form[data-tk-gatc] p.tk-gatc__err{margin:8px 0 0;padding:0;font-size:13px;line-height:1.4;color:inherit}';
   var st = document.createElement('style');
   st.appendChild(document.createTextNode(css));
   document.head.appendChild(st);
@@ -36,27 +37,50 @@
     var btn = form.querySelector('button');
     if (!btn || btn.disabled) return;
     var label = btn.textContent;
+    var old = form.querySelector('[data-tk-gatc-err]');
+    if (old) { old.parentNode.removeChild(old); }
     btn.disabled = true;
     btn.textContent = 'Adding';
+    // 24 Dec 2026: an add that is refused or fails no longer posts the form
+    // and lands the shopper on the cart page with no reason. The button goes
+    // back as it was and a line under it says why: Shopify's own words for a
+    // refusal, the cart's sentence when the request never got through.
+    var fail = function (text) {
+      btn.disabled = false;
+      btn.textContent = label;
+      var p = document.createElement('p');
+      p.className = 'tk-gatc__err';
+      p.setAttribute('role', 'alert');
+      p.setAttribute('data-tk-gatc-err', '');
+      p.textContent = text;
+      form.appendChild(p);
+    };
+    var sorry = 'That didn\u2019t work. Please try again.';
     fetch('/cart/add.js', { method: 'POST', headers: { 'Accept': 'application/json' }, body: new FormData(form) })
-      .then(function (r) { if (!r.ok) { throw new Error('add failed'); } return r.json(); })
-      .then(function () { return fetch('/cart.js', { headers: { 'Accept': 'application/json' } }).then(function (r) { return r.json(); }); })
-      .then(function (cart) {
-        var num = document.querySelector('.cart-link__bubble-num');
-        if (num) { num.textContent = cart.item_count; }
-        var bub = document.querySelector('.cart-link__bubble');
-        if (bub) { bub.classList.add('cart-link__bubble--visible'); }
-        document.dispatchEvent(new CustomEvent('cart:build'));
-        document.dispatchEvent(new CustomEvent('cart:updated', { detail: { cart: cart } }));
-        document.dispatchEvent(new CustomEvent('cart:open'));
-        btn.textContent = 'Added';
-        setTimeout(function () { btn.disabled = false; btn.textContent = label; }, 2500);
-      })
-      .catch(function () {
-        btn.disabled = false;
-        btn.textContent = label;
-        form.submit();
-      });
+      .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+      .then(function (res) {
+        if (!res.ok) {
+          var d = res.d || {};
+          var why = typeof d.description === 'string' && d.description ? d.description : d.message;
+          fail(typeof why === 'string' && why ? why : sorry);
+          return;
+        }
+        // The bottle is in the cart from here. If the drawer cannot be
+        // refreshed, show the cart page rather than say the add failed.
+        return fetch('/cart.js', { headers: { 'Accept': 'application/json' } }).then(function (r) { return r.json(); })
+          .then(function (cart) {
+            var num = document.querySelector('.cart-link__bubble-num');
+            if (num) { num.textContent = cart.item_count; }
+            var bub = document.querySelector('.cart-link__bubble');
+            if (bub) { bub.classList.add('cart-link__bubble--visible'); }
+            document.dispatchEvent(new CustomEvent('cart:build'));
+            document.dispatchEvent(new CustomEvent('cart:updated', { detail: { cart: cart } }));
+            document.dispatchEvent(new CustomEvent('cart:open'));
+            btn.textContent = 'Added';
+            setTimeout(function () { btn.disabled = false; btn.textContent = label; }, 2500);
+          })
+          .catch(function () { window.location.href = '/cart'; });
+      }, function () { fail(sorry); });
   });
 })();
 </script>
