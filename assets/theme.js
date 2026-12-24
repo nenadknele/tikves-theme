@@ -2601,7 +2601,7 @@ theme.recentlyViewed = {
         .then(function(data) {
           if (data.status === 422) {
             this.error(data);
-            document.dispatchEvent(new CustomEvent('ajaxProduct:added'));
+            // TIKVES 24 Dec 2026: a failed add no longer fires 'ajaxProduct:added', so the cart stays shut and the error shows under the button.
           } else {
             var product = data;
             this.success(product);
@@ -2623,6 +2623,17 @@ theme.recentlyViewed = {
             window.scrollTo(0, 0);
             location.reload();
           }
+        }.bind(this), function() {
+          // TIKVES 24 Dec 2026: the request itself failed (dropped connection, no JSON back). Stop the spinner and say so under the button.
+          status.loading = false;
+          var currentButton = this.submitButton();
+          if (currentButton) {
+            currentButton.classList.remove('btn--loading');
+          }
+          if (submitButton && submitButton !== currentButton) {
+            submitButton.classList.remove('btn--loading');
+          }
+          this.error({ description: 'That didn\u2019t work. Please try again.' });
         }.bind(this));
       },
   
