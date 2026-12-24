@@ -149,16 +149,24 @@
     var b = document.createElement('button');
     b.type = 'button'; b.className = 'tl-rec__add'; b.textContent = 'Add';
     b.setAttribute('aria-label', 'Add ' + pick.title + ' to cart');
+    // 24 Dec 2026: a failed add now says so under its row, as the few-bottles button does.
+    var err = document.createElement('p');
+    err.className = 'tl-few__err'; err.setAttribute('role', 'status');
     b.onclick = function () {
       b.disabled = true; b.textContent = 'Adding';
+      if (err.parentNode) err.parentNode.removeChild(err);
       fetch('/cart/add.js', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
         body: JSON.stringify({ items: [{ id: pick.vid, quantity: 1 }] })
       })
-        .then(function (r) { return r.json(); })
+        .then(function (r) { if (!r.ok) throw new Error('add'); return r.json(); })
         .then(function () { document.dispatchEvent(new CustomEvent('cart:build')); refresh(); })
-        .catch(function () { b.disabled = false; b.textContent = 'Add'; });
+        .catch(function () {
+          b.disabled = false; b.textContent = 'Add';
+          err.textContent = 'That didn\u2019t work. Please try again.';
+          if (el.parentNode) el.parentNode.insertBefore(err, el.nextSibling);
+        });
     };
     el.appendChild(a); el.appendChild(info); el.appendChild(b);
     return el;
@@ -211,7 +219,7 @@
       b.disabled = true; b.textContent = 'Adding'; err.hidden = true;
       fetch('/cart/add.js', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
         body: JSON.stringify({ items: few.set.map(function (p) { return { id: p.vid, quantity: 1 }; }) })
       })
         .then(function (r) { if (!r.ok) throw new Error('add'); return r.json(); })

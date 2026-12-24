@@ -74,7 +74,7 @@
                   {{ 'cart.general.terms' | t }}
                 {% endif %}
               </label>
-              <p class="cart__terms-error" data-tl-terms-error hidden>Please tick the box to continue.</p>
+              <p class="cart__terms-error" data-tl-terms-error role="alert" hidden>Please tick the box to continue.</p>
             </div>
           {% endif %}
 
@@ -97,7 +97,8 @@
             </button>
           </div>
 
-          <div class="cart__item-row text-center">
+          {% comment %} 24 Dec 2026: hidden when nothing in the cart needs delivery (a gift card on its own). Kept in step by the script in snippets/tl-delivery-summary. {% endcomment %}
+          <div class="cart__item-row text-center" data-tl-delivery-line{% if cart.item_count > 0 and cart.requires_shipping == false %} hidden{% endif %}>
             <small>
               {% comment %} 24 Nov 2026, his word in chat: the charges are said here, so the cost is not first seen at checkout. Same sentence as the product page. Static on purpose: it does not depend on the basket, so it cannot go stale when a bottle is added. {% endcomment %}
               Delivery is £10 to England, £15 to Scotland and Wales, and {% render 'tl-free-delivery-words' %}.<br />

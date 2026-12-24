@@ -1,5 +1,5 @@
 {%- if settings.cart_type == 'drawer' -%}
-  <div id="CartDrawer" class="drawer drawer--right">
+  <div id="CartDrawer" class="drawer drawer--right" role="dialog" aria-label="Cart">
     <form id="CartDrawerForm" action="{{ routes.cart_url }}" method="post" novalidate class="drawer__contents" data-location="cart-drawer">
       <div class="drawer__fixed-header">
         <div class="drawer__header appear-animation appear-delay-1">
@@ -102,7 +102,8 @@
             tax-inclusive; and it offered a discount code field that does not exist in this
             drawer. The cart page carries the same correction.
           {% endcomment %}
-          <div class="cart__item-row text-center">
+          {% comment %} 24 Dec 2026: hidden when nothing in the cart needs delivery (a gift card on its own). Kept in step by the script in snippets/tl-delivery-summary. An empty cart is left as it was. {% endcomment %}
+          <div class="cart__item-row text-center" data-tl-delivery-line{% if cart.item_count > 0 and cart.requires_shipping == false %} hidden{% endif %}>
             <small>Delivery is £10 to England, £15 to Scotland and Wales, and {% render 'tl-free-delivery-words' %}.<br /></small>
           </div>
 
@@ -128,7 +129,7 @@
                   {{ 'cart.general.terms' | t }}
                 {% endif %}
               </label>
-              <p class="cart__terms-error" data-tl-terms-error hidden>Please tick the box to continue.</p>
+              <p class="cart__terms-error" data-tl-terms-error role="alert" hidden>Please tick the box to continue.</p>
             </div>
           {% endif %}
 
