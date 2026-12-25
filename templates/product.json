@@ -33,6 +33,10 @@
             "color_swatches": false
           }
         },
+        "quantity": {
+          "type": "quantity_selector",
+          "settings": {}
+        },
         "buy_buttons": {
           "type": "buy_buttons",
           "settings": {
@@ -95,6 +99,7 @@
         "bb_bf",
         "zolta_six",
         "variant_picker",
+        "quantity",
         "buy_buttons",
         "back_in_stock",
         "bb_assure",
