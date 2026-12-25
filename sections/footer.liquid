@@ -294,7 +294,10 @@
     {%- endcomment -%}
     {%- style -%}
       .tl-ft-acc-btn { display: none; }
+      {% comment %} 25 Dec 2026: rows line up with the rest of the footer, both edges. {% endcomment %}
       @media only screen and (max-width: 959px) {
+        .site-footer > .page-width > .grid { margin-left: 0; }
+        .site-footer .grid__item[data-type="menu"] { padding-left: 0; }
         .site-footer .grid__item[data-type="menu"] { border-bottom: 1px solid rgba(128, 128, 128, 0.3); border-bottom-color: color-mix(in srgb, currentColor 20%, transparent); }
         .tl-ft-acc-btn {
           display: flex;
@@ -302,7 +305,7 @@
           justify-content: space-between;
           width: 100%;
           min-height: 56px;
-          padding: 0 4px;
+          padding: 0;
           margin: 0;
           background: none;
           border: 0;
