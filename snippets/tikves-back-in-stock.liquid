@@ -60,7 +60,7 @@
   endif
 -%}
 {%- if bis_any -%}
-<div class="tl-bis" data-tl-bis data-key="{{ bis_key }}" data-product="{{ product.id }}"{% unless bis_show %} hidden{% endunless %}>
+<div class="tl-bis" id="tl-bis" data-tl-bis data-key="{{ bis_key }}" data-product="{{ product.id }}"{% unless bis_show %} hidden{% endunless %}>
   <script type="application/json" data-tl-bis-variants>
     {
       {%- for v in product.variants -%}
@@ -86,7 +86,8 @@
 </div>
 
 <style>
-  .tl-bis { margin: 16px 0 8px; }
+  {% comment %} 25 Dec 2026: the id is where the sold out cards link to. The scroll margin keeps the box clear of the header. {% endcomment %}
+  .tl-bis { margin: 16px 0 8px; scroll-margin-top: 140px; }
   .tl-bis[hidden] { display: none; }
   .tl-bis__form { display: flex; flex-direction: column; gap: 10px; margin: 0; }
   {% comment %} 24 Dec 2026: the form is hidden once the address is sent. The rule above was keeping it on screen over the Done line. {% endcomment %}

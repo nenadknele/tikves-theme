@@ -14,7 +14,11 @@
   One variant and in stock: adds straight to the cart without a page
   reload and opens the cart drawer.
   More than one variant: sends the customer to the product page.
-  Out of stock: the button stays, greyed, reading Sold out.
+  Out of stock: the Sold Out tag on the picture says so, and the button
+  leads to the email box on the product page, in that box's own words
+  (snippets/tikves-back-in-stock). Where the page shows no box, or the card
+  carries another tag in place of Sold Out, the greyed Sold Out button
+  stays. An outline, so it is not taken for Add to cart. 25 Dec 2026.
 
   27 Oct 2026, operator: a product on the coming-soon template is not on
   sale and has no price. Its card hides the price and the sold out tag,
@@ -35,12 +39,27 @@
   if product.variants.size > 1
     assign many = true
   endif
+
+  # The email box shows for a tracked size that refuses the sale, on the two
+  # templates that call it. The tag test matches snippets/product-grid-item.
+  assign ask = false
+  if product.available == false and product.gift_card? == false and v.inventory_management == 'shopify' and v.inventory_policy == 'deny'
+    if product.template_suffix == blank or product.template_suffix == 'wine'
+      assign ask = true
+    endif
+  endif
+  assign ask_tags = product.tags | join: ','
+  if product.metafields.theme.label != blank or ask_tags contains '_label_'
+    assign ask = false
+  endif
 -%}
 
 <div class="tk-gatc">
   {%- if product.template_suffix == 'coming-soon' -%}
     <style>.grid-product[data-product-id="{{ product.id }}"] .grid-product__price,.grid-product[data-product-id="{{ product.id }}"] .grid-product__tag--sold-out{display:none}</style>
     <a class="tk-gatc__btn" href="{{ product.url | within: collection }}">Coming soon</a>
+  {%- elsif ask -%}
+    <a class="tk-gatc__btn tk-gatc__btn--ask" href="{{ product.url | within: collection }}#tl-bis">Email me when it's back<span class="visually-hidden">: {{ product.title | escape }}</span></a>
   {%- elsif product.available == false -%}
     <button type="button" class="tk-gatc__btn" disabled aria-disabled="true">{{ 'products.product.sold_out' | t }}</button>
   {%- elsif many -%}
