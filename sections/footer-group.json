@@ -28,7 +28,6 @@
           "settings": {
             "show_footer_title": false,
             "menu": "footer-shop",
-            "tl_desktop_only": true,
             "container_width": 95
           }
         },
@@ -37,7 +36,6 @@
           "settings": {
             "show_footer_title": false,
             "menu": "footer-about",
-            "tl_desktop_only": true,
             "container_width": 95
           }
         },
