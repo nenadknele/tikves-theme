@@ -18,6 +18,11 @@
           <p>
             {{ 'general.search.no_results_html' | t: terms: search.terms | replace: '*', '' }}
           </p>
+          {%- comment -%} 25 Dec 2026, his word: an empty search leads to Find your wine. Same label as the homepage button. {%- endcomment -%}
+          {%- assign tl_fyw = pages['find-your-wine'] -%}
+          {%- if tl_fyw.url != blank -%}
+            <p><a class="btn" style="display: inline-flex; align-items: center; justify-content: center; min-height: 44px;" href="{{ tl_fyw.url }}">Find your wine</a></p>
+          {%- endif -%}
         {%- endif -%}
       </div>
 
