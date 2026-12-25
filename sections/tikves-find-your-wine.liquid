@@ -222,18 +222,37 @@
       btn.addEventListener('click', function () {
         btn.disabled = true;
         btn.textContent = 'Adding';
+        // 25 Dec 2026: the X-Requested-With header makes Shopify hold the add
+        // to the stock there is. A refusal prints Shopify's own words under the
+        // button, as snippets/tikves-gatc-handler does.
+        var old = box.querySelector('[data-tkfy-six-err]');
+        if (old) old.parentNode.removeChild(old);
         fetch('/cart/add.js', {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
           body: JSON.stringify({ items: picks.map(function (p, k) { return { id: p.id, quantity: counts[k] }; }) })
         })
-          .then(function (r) { if (!r.ok) throw r; return r.json(); })
+          .then(function (r) {
+            return r.json().then(function (d) {
+              if (!r.ok) throw { shop: typeof d.description === 'string' && d.description ? d.description : d.message };
+              return d;
+            });
+          })
           .then(function () {
             document.dispatchEvent(new CustomEvent('cart:build'));
             document.dispatchEvent(new CustomEvent('ajaxProduct:added'));
             btn.textContent = 'In your bag';
           })
-          .catch(function () { btn.disabled = false; btn.textContent = 'Make it a Christmas Mix of six'; });
+          .catch(function (err) {
+            btn.disabled = false;
+            btn.textContent = 'Make it a Christmas Mix of six';
+            var p = document.createElement('p');
+            p.className = 'tkfy__six-line';
+            p.setAttribute('role', 'alert');
+            p.setAttribute('data-tkfy-six-err', '');
+            p.textContent = (err && err.shop) || 'That didn\u2019t work. Please try again.';
+            btn.parentNode.insertBefore(p, btn.nextSibling);
+          });
       });
       box.hidden = false;
     });

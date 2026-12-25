@@ -775,17 +775,19 @@
     go.setAttribute('aria-busy', 'true');
     fetch('/cart/add.js', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
       body: JSON.stringify({ items: items })
     }).then(function (r) {
       if (r.ok) { window.location.href = '/cart'; return; }
       return r.json().then(function (j) {
-        msg.innerHTML = (j && j.description) ? j.description : 'Something went wrong. Please try again.';
+        msg.textContent = (j && (j.description || j.message)) || 'Something went wrong. Please try again.';
         go.disabled = false;
+        go.removeAttribute('aria-busy');
       });
     }).catch(function () {
-      msg.innerHTML = 'Something went wrong. Please try again.';
+      msg.textContent = 'Something went wrong. Please try again.';
       go.disabled = false;
+      go.removeAttribute('aria-busy');
     });
   });
   render();

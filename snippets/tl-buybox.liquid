@@ -648,9 +648,26 @@
     // Read on scroll, one frame at a time, rather than by intersection: a
     // jump that carries the button from below the screen to above it in one
     // go never crosses the screen, and an observer would not fire.
+    // 25 Dec 2026: Kumova Žolta sells one bottle or two. The bar added two and
+    // showed the price of one. It now prints the price off the card that is
+    // ticked, the same figure the main button carries. Nothing is worked out
+    // here. The size picker swaps this line, so it is read again after a swap
+    // and each time the cards change (snippets/tl-zolta-six).
+    function barPrice() {
+      var box = document.querySelector('[data-tl-zbox]');
+      var line = bar && bar.querySelector('[data-kit-refresh="tl-bar-price"]:not([data-bf-only])');
+      if (!box || !line) return;
+      var two = qty() === 2;
+      var from = box.querySelector(two ? '[data-tl-zbox-pay]' : '[data-tl-zbox-one]');
+      if (!from) return;
+      var text = (two ? '2 bottles \u00b7 ' : '') + from.textContent.trim();
+      if (line.textContent !== text) line.textContent = text;
+    }
+    window.tlBarPrice = barPrice;
     function check() {
       var b = mainBtn();
       if (!b) return;
+      barPrice();
       // A greyed main button means the size picked cannot be bought, so the
       // bar stays down for it and comes back with a size that can.
       var show = !b.disabled && b.getBoundingClientRect().bottom < 0;
