@@ -307,10 +307,10 @@
     go.setAttribute('aria-busy', 'true');
     go.textContent = 'Adding';
     var items = Object.keys(cards).filter(have).map(function (h) { return { id: parseInt(cards[h].dataset.id, 10), quantity: have(h) }; });
-    var opts = { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify({ items: items }) };
+    var opts = { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'X-Requested-With': 'XMLHttpRequest' }, body: JSON.stringify({ items: items }) };
     function done() { busy = false; go.removeAttribute('aria-busy'); }
     fetch('/cart/add.js', opts)
-      .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw { shop: j && j.description }; return j; }); })
+      .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw { shop: j && (j.description || j.message) }; return j; }); })
       .then(function () { return fetch('/cart.js', { headers: { 'Accept': 'application/json' } }).then(function (r) { return r.json(); }); })
       .then(function (cart) {
         done();
