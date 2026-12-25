@@ -16,7 +16,7 @@
       <div class="section-header">
         {%- if search.results_count == 0 -%}
           <p>
-            {{ 'general.search.no_results_html' | t: terms: search.terms | replace: '*', '' }}
+            {{ 'general.search.no_results_page_html' | t: terms: search.terms | replace: '*', '' }}
           </p>
           {%- comment -%} 25 Dec 2026, his word: an empty search leads to Find your wine. Same label as the homepage button. {%- endcomment -%}
           {%- assign tl_fyw = pages['find-your-wine'] -%}

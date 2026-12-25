@@ -65,6 +65,7 @@
       "pages": "Pages",
       "articles": "Articles",
       "no_results_html": "Search for \"{{ terms }}\"",
+      "no_results_page_html": "Nothing found for \"{{ terms }}\"",
       "results_for_html": "Your search for \"{{ terms }}\" revealed the following:",
       "title": "Search",
       "placeholder": "Search",
