@@ -1,0 +1,169 @@
+{%- comment -%}
+  THE BUY BOX STYLES. Moved out of the sticky part of snippets/tl-buybox.liquid
+  on 25 Dec 2026, unchanged and in the same order. Rendered at the end of the
+  head in layout/theme.liquid.
+
+  Why the head: the sticky part is the last block of the product page. On a slow
+  phone the photo painted 412px tall, then these rules arrived, it shrank to
+  313px, and the name, the price and everything under them jumped. Measured as a
+  layout shift of 0.08 to 0.11 on Barovo Red.
+
+  Only the two templates that carry the sticky part get them, product and
+  product.wine, as before. The gift card and the coming soon pages never did.
+{%- endcomment -%}
+{%- if request.page_type == 'product' -%}
+{%- if template.suffix == blank or template.suffix == 'wine' -%}
+  {%- if template.suffix == 'wine' -%}
+  {%- comment -%}
+    4 Dec 2026, the wine page reworked after the Overtone and Boom read: on a
+    phone the quantity sits on its own row above the button, and the button
+    runs the full width, as theirs do. Wine pages only; cases, sets and
+    spirits keep the row of 2 Nov 2026 (snippets/tikves-head-css).
+    23 Dec 2026: the Pay in 3 line needs !important here. The rule for the row
+    further down pulls it 134px left, and that one came later and won, so on
+    wine pages the start of the line was cut off.
+  {%- endcomment -%}
+  <style>
+    @media (max-width: 768px){
+      .template-product .product-single__meta .product-block:has(.product__quantity):has(+ .product-block .add-to-cart){float:none;margin-right:0;margin-bottom:8px !important}
+      .template-product .product-single__meta .product-block:has(.product__quantity) .js-qty__num{min-height:44px !important}
+      .template-product .product-single__meta .product-block:has(.product__quantity) + .product-block:has(.add-to-cart){margin-top:8px !important}
+      .template-product .product-single__meta .product-block:has(.product__quantity) + .product-block:has(.add-to-cart) .add-to-cart{width:100%}
+      .template-product .product-single__meta .product-block:has(.product__quantity) + .product-block:has(.add-to-cart) .shopify-payment-terms{margin:10px 0 0 !important}
+    }
+  </style>
+  {%- endif -%}
+  <style>
+    .tl-bb-glance{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+    .tl-bb-glance li{margin:0;padding:4px 10px;border:1px solid #B9AC9B;border-radius:999px;font-size:13px;line-height:1.4;color:#1F2328}
+    .tl-bb-bf{margin:12px 0 4px;padding:12px 14px;border:1px solid #B9AC9B;border-radius:8px;background:#EAE3D9}
+    .tl-bb-bf p{margin:0}
+    .tl-bb-bf--preview{border:2px dashed #A64029}
+    .tl-bb-bf__preview{display:inline-block;margin:0 0 8px !important;padding:2px 8px;background:#1F2328;color:#F5EFE7;font-size:11px;letter-spacing:.06em;text-transform:uppercase;border-radius:3px}
+    .tl-bb-bf__head{font-weight:600;font-size:15px}
+    .tl-bb-bf__price{margin-top:4px !important;font-size:15px}
+    .tl-bb-bf__price b,.tl-bb-green{color:#1f7a3a;font-weight:700}
+    .tl-bb-bf__price b{font-size:22px;margin-right:6px}
+    .tl-was{color:#5c5a57;font-weight:400;text-decoration:line-through;text-decoration-thickness:1px}
+    .tl-bb-bf__price .tl-was{font-size:16px}
+    .tl-bb-bf__off{font-size:14px;margin-top:2px !important}
+    .tl-bb-bf__end{margin-top:4px !important;font-size:13px}
+    .tl-bb-stock{margin:8px 0 0;font-size:14px;font-weight:600}
+    .tl-bb-delivery{margin:10px 0 0;font-size:14px;line-height:1.5}
+    .tl-bb-delivery a{color:inherit;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+    .tl-bb-cases{margin:18px 0 0}
+    .tl-bb-cases__head{margin:0 0 8px;font-weight:600;font-size:15px}
+    .tl-bb-case{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;padding:8px 0;border-top:1px solid #B9AC9B}
+    .tl-bb-case:last-child{border-bottom:1px solid #B9AC9B}
+    .tl-bb-case__img{display:block;background:#EAE3D9;border-radius:4px;overflow:hidden}
+    .tl-bb-case__img img{display:block;width:64px;height:64px;object-fit:cover}
+    .tl-bb-case__meta{display:flex;flex-direction:column;gap:2px;font-size:14px;line-height:1.35;min-width:0}
+    .tl-bb-case__name{color:inherit;text-decoration:none;font-weight:600}
+    .tl-bb-case__left{font-size:13px}
+    .tl-bb-form{margin:0}
+    .tl-bb-case__add{padding:9px 14px;border:1px solid #1F2328;border-radius:999px;background:transparent;color:#1F2328;font-size:12px;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;white-space:nowrap}
+    .tl-bb-case__add[disabled],.tl-bb-sticky__add[disabled]{opacity:.6;cursor:default}
+    .tl-bb-case>p.tl-bb-err{grid-column:1/-1;margin:0;font-size:13px;line-height:1.35;color:inherit}
+    [data-bf-alt],html.tl-bb-bf-off [data-bf-only]{display:none !important}
+    html.tl-bb-bf-off [data-bf-alt]{display:inline !important}
+    .tl-bb-find{margin:12px 0 0;font-size:14px;line-height:1.5}
+    .tl-bb-find a{color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+    .tl-bb-faq{margin:28px 0 8px;text-align:left}
+    .tl-bb-faq__head{margin:0 0 6px}
+    .tl-bb-faq__intro{margin:0 0 12px;font-size:14px;line-height:1.5}
+    .tl-bb-faq details{border-bottom:1px solid #B9AC9B}
+    .tl-bb-faq details:first-of-type{border-top:1px solid #B9AC9B}
+    .tl-bb-faq summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
+    .tl-bb-faq summary::-webkit-details-marker{display:none}
+    .tl-bb-faq summary h3{margin:0;font-size:15px;line-height:1.35;font-weight:600;letter-spacing:0;text-transform:none}
+    .tl-bb-faq summary::after{content:"";flex:0 0 14px;height:14px;background:linear-gradient(#1F2328,#1F2328) center/14px 1.5px no-repeat,linear-gradient(#1F2328,#1F2328) center/1.5px 14px no-repeat}
+    .tl-bb-faq details[open] summary::after{background:linear-gradient(#1F2328,#1F2328) center/14px 1.5px no-repeat}
+    .tl-bb-faq summary:focus-visible{outline:2px solid #A64029;outline-offset:4px}
+    .tl-bb-faq__a{padding:0 0 14px;font-size:14px;line-height:1.55}
+    .tl-bb-faq__a p{margin:0}
+    .tl-bb-faq__a a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+    .tl-bb-faq__more{margin:12px 0 0;font-size:14px}
+    /* 12 Nov 2026. His word: "looks very messy, align everything", then his
+       phone screenshots of an Overtone product page. One alignment and one
+       rhythm: on a phone the whole column starts at the left edge, as theirs
+       does and as ours already does on a desktop. The only centred thing is
+       the inside of the finder box, as in theirs. Blocks that print nothing
+       no longer leave their gap behind (the script marks them data-tl-blank). */
+    .product-single__meta .product-block[data-tl-blank]{display:none}
+    .tl-bb-dot{display:inline-block;flex:0 0 auto;width:9px;height:9px;border-radius:50%;background:#4FB548}
+    .tl-bb-stockline{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin:0 0 8px;font-size:14px;line-height:1.4;color:#1F2328;text-align:left}
+    .tl-bb-stockline__left{font-weight:600}
+    .tl-bb-stockline__left::before{content:"\00B7";margin-right:8px;font-weight:400}
+    .tl-bb-findbox{margin:0 0 14px;padding:18px 16px;border-radius:16px;background:#EAE3D9;text-align:center}
+    .tl-bb-findbox__head{margin:0 0 12px;font-size:16px;line-height:1.3;font-weight:600;color:#1F2328}
+    .tl-bb-findbox__btn{display:block;padding:13px 18px;border-radius:999px;background:#1F2328;color:#F5EFE7 !important;font-size:14px;font-weight:500;line-height:1.3;text-decoration:none !important}
+    .tl-bb-findbox__btn:focus-visible{outline:2px solid #A64029;outline-offset:3px}
+    .tl-bb-assure{margin:0;text-align:left}
+    .tl-bb-row{display:grid;grid-template-columns:22px minmax(0,1fr);column-gap:12px;align-items:start;padding:7px 0;font-size:14px;line-height:1.5;color:#1F2328}
+    .tl-bb-row p{margin:0}
+    .tl-bb-row>svg{display:block;width:22px;height:22px;margin-top:-1px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    .tl-bb-row--dates:not(:has([data-tl-fill])){display:none}
+    .tl-bb-assure .tl-bb-delivery,.tl-bb-assure .tl-urgency{margin:0;font-size:14px;line-height:1.5}
+    .tl-bb-assure .tl-urgency__line{margin:0 0 2px}
+    .tl-bb-guarantee summary{cursor:pointer;list-style:none}
+    .tl-bb-guarantee summary::-webkit-details-marker{display:none}
+    .tl-bb-guarantee summary strong,p.tl-bb-guarantee strong{display:block}
+    .tl-bb-guarantee summary span,.tl-bb-guarantee a{text-decoration:underline;text-underline-offset:3px;color:inherit}
+    .tl-bb-guarantee summary:focus-visible{outline:2px solid #A64029;outline-offset:4px}
+    .tl-bb-guarantee__more{margin:8px 0 2px;padding:0 0 0 12px;border-left:2px solid #B9AC9B}
+    .tl-bb-guarantee__more p{margin:0 0 6px}
+    .tl-bb-guarantee__more p:last-child{margin:0}
+    /* The cases as cards, two across, as Overtone runs its add-ons under the button. */
+    .product-single__meta .tl-bb-cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 14px;margin:6px 0 0;text-align:left}
+    .product-single__meta .tl-bb-cases__head{grid-column:1/-1;margin:0;font-size:16px}
+    .product-single__meta .tl-bb-case{display:flex;flex-direction:column;align-items:stretch;gap:8px;padding:0;border:0}
+    .product-single__meta .tl-bb-case:last-child{border:0}
+    .product-single__meta .tl-bb-case__img{border-radius:10px}
+    .product-single__meta .tl-bb-case__img img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover}
+    .product-single__meta .tl-bb-case__meta{flex:1 1 auto;font-size:15px}
+    .product-single__meta .tl-bb-case .tl-bb-form{margin-top:auto}
+    .product-single__meta .tl-bb-case__add{width:100%;padding:11px 10px;border-color:#1F2328;background:#1F2328;color:#F5EFE7}
+    /* The dropdowns sit above the button now, flush to each other. */
+    .product-single__meta .product-block:has(> .product-block--tab){margin-bottom:0 !important}
+    .product-single__meta .product-block:has(> .product-block--tab) > .product-block--tab{margin:0}
+    /* 1 Dec 2026: "~", not "+". A hidden block (the Mix line, Custom liquid
+       under Inventory status) sits between the dropdowns and the row, so "+"
+       never matched and the row sat on the hairline with a 1px gap. */
+    .product-single__meta .product-block:has(> .product-block--tab) ~ .product-block:has(.product__quantity),
+    .product-single__meta .product-block:has(> .product-block--tab) ~ .product-block:has(.add-to-cart){margin-top:18px !important}
+    /* Plain rows with a hairline, sentence case, as Overtone's: no box, no capitals. */
+    .product-single__meta .product-block--tab .collapsible-trigger-btn--borders{border-left:0;border-right:0;padding-left:0;padding-right:4px;font-size:16px;letter-spacing:0;text-transform:none}
+    .product-single__meta .product-block--tab .collapsible-content__inner{padding-left:0;padding-right:0;border-left:0;border-right:0}
+    .product-single__meta .product-block--tab .collapsible-content--all{border-left:0;border-right:0}
+    .product-single__meta .product-block:has(> .product-block--tab) + .product-block:has(> .product-block--tab) .collapsible-trigger-btn--borders{border-top:0}
+    .product-single__meta .add-to-cart{min-height:52px;font-size:13px}
+    @media (max-width: 768px){
+      .template-product .product-single__meta,
+      .template-product .product-single__meta .product__policies{text-align:left !important}
+      .template-product .product-single__meta .sales-point .icon-and-text,
+      .product-single__meta .kit-product-variant-picker .kit-fieldset .kit-stack{justify-content:flex-start}
+      .template-product .product-single__meta .product-block--header{margin-bottom:8px}
+      .template-product .product-single__meta .product-single__title{margin-bottom:0}
+      .template-product .product-single__meta .tl-bb-glance{margin-top:2px}
+      .template-product .product-single__meta .js-qty__num{min-height:52px !important;border-radius:999px}
+      .template-product .product-single__meta .js-qty__wrapper{border-radius:999px}
+      .template-product .product-single__meta .product-block:has(.add-to-cart){margin-bottom:18px !important}
+      /* The Shop Pay line sat under the button only, in the right-hand column.
+         It now runs the full width under the row: 124px quantity plus its 10px gap. */
+      .template-product .product-single__meta .product-block:has(.product__quantity) + .product-block:has(.add-to-cart) .shopify-payment-terms{margin:10px 0 0 -134px;text-align:left}
+      .template-product .product-single__meta .tl-mw-quote{text-align:left}
+    }
+    .tl-bb-sticky{display:none}
+    @media (max-width: 768px){
+      .tl-bb-sticky:not([hidden]){display:flex;position:fixed;left:0;right:0;bottom:0;z-index:20;align-items:center;gap:12px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:#F5EFE7;border-top:1px solid #B9AC9B;box-shadow:0 -4px 14px rgba(31,35,40,.08)}
+      .tl-bb-sticky__info{display:flex;flex-direction:column;min-width:0;flex:1 1 auto;font-size:14px;line-height:1.3}
+      .tl-bb-sticky__name{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+      .tl-bb-sticky__info>p.tl-bb-err{margin:2px 0 0;font-size:13px;line-height:1.3;color:inherit}
+      .tl-bb-sticky__add{padding:12px 18px;border:0;border-radius:999px;background:#A64029;color:#fff;font-size:13px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;white-space:nowrap}
+      .product-section .product-image-main .image-wrap{padding-bottom:38vh !important}
+      .product-section .product-image-main .image-wrap image-element{position:absolute;top:0;left:0;width:100%;height:100%;display:block}
+      .product-section .product-image-main .image-wrap img{width:100%;height:100%;object-fit:contain}
+    }
+  </style>
+{%- endif -%}
+{%- endif -%}

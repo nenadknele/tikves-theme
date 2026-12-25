@@ -355,6 +355,8 @@
   {%- render 'tl-dates' -%}
   {%- comment -%} The Christmas look, 4 Dec 2026: colours only, on the site clock, off by itself after Wed 16 Dec. All of it in snippets/tl-xmas-look. {%- endcomment -%}
   {%- render 'tl-xmas-look' -%}
+  {%- comment -%} 25 Dec 2026, speed: the buy box styles, in place before the product page paints. See the snippet. {%- endcomment -%}
+  {%- render 'tl-buybox-css' -%}
 </head>
 
 <body class="template-{{ template | replace: '.', ' ' | truncatewords: 1, '' | handle }}{% if request.path == '/challenge' %} template-challange{% endif %}" data-center-text="{{ settings.type_body_align_text }}" data-button_style="{{ settings.button_style }}" data-type_header_capitalize="{{ settings.type_header_capitalize }}" data-type_headers_align_text="{{ settings.type_headers_align_text }}" data-type_product_capitalize="{{ settings.type_product_capitalize }}" data-swatch_style="{{ settings.swatch_style }}" {% if settings.disable_animations %}data-disable-animations="true"{% endif %}>
