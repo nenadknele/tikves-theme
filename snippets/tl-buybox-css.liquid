@@ -22,8 +22,12 @@
     23 Dec 2026: the Pay in 3 line needs !important here. The rule for the row
     further down pulls it 134px left, and that one came later and won, so on
     wine pages the start of the line was cut off.
+    25 Dec 2026: on wine pages the three dropdowns sit under the delivery and
+    guarantee lines, not above the button, so Add to cart comes up the page.
+    The last one keeps a gap under it. Order: templates/product.wine.json.
   {%- endcomment -%}
   <style>
+    .product-single__meta .product-block:has(> .product-block--tab):not(:has(~ .product-block > .product-block--tab)){margin-bottom:24px !important}
     @media (max-width: 768px){
       .template-product .product-single__meta .product-block:has(.product__quantity):has(+ .product-block .add-to-cart){float:none;margin-right:0;margin-bottom:8px !important}
       .template-product .product-single__meta .product-block:has(.product__quantity) .js-qty__num{min-height:44px !important}
@@ -123,7 +127,7 @@
     .product-single__meta .tl-bb-case__meta{flex:1 1 auto;font-size:15px}
     .product-single__meta .tl-bb-case .tl-bb-form{margin-top:auto}
     .product-single__meta .tl-bb-case__add{width:100%;padding:11px 10px;border-color:#1F2328;background:#1F2328;color:#F5EFE7}
-    /* The dropdowns sit above the button now, flush to each other. */
+    /* The dropdowns, flush to each other. Above the button, except on wine pages. */
     .product-single__meta .product-block:has(> .product-block--tab){margin-bottom:0 !important}
     .product-single__meta .product-block:has(> .product-block--tab) > .product-block--tab{margin:0}
     /* 1 Dec 2026: "~", not "+". A hidden block (the Mix line, Custom liquid
