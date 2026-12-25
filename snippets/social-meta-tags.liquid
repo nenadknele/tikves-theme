@@ -13,6 +13,9 @@
   {%- assign og_type = 'article' -%}
   {%- comment -%} TIKVES 24 Dec 2026: a post with no excerpt gave the whole post as the preview text. Cut to a preview length. {%- endcomment -%}
   {%- assign og_description = article.excerpt_or_content | strip_html | truncate: 200 -%}
+{%- elsif template.name == '404' -%}
+  {%- comment -%} TIKVES 25 Dec 2026: the shared-link title on the not-found page said "404 Not Found". It now matches the tab and the page, as snippets/seo-title does. {%- endcomment -%}
+  {%- assign og_title = 'general.404.title' | t -%}
 {%- elsif request.page_type == 'password' -%}
   {%- liquid
     assign og_title = shop.name
