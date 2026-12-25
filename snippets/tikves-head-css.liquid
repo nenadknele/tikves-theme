@@ -285,23 +285,3 @@
 
 {%- comment -%} 2 Nov 2026: the stuck header hides on the way down on phones. See the snippet. {%- endcomment -%}
 {%- render 'tikves-header-hide' -%}
-
-{%- comment -%}
-  THE BOTTLE PHOTO ON A PHONE. Moved here from snippets/tl-buybox.liquid (the
-  sticky part) on 25 Dec 2026. Down there it arrived after the photo had
-  painted: the photo stood 412px tall, then shrank to 313px, and everything
-  under it jumped. Measured as a layout shift of 0.100 on Barovo Red. The
-  rule itself is unchanged. Same two templates as before, product and
-  product.wine; the gift card and coming soon pages never had it.
-{%- endcomment -%}
-{%- if request.page_type == 'product' -%}
-{%- if template.suffix == blank or template.suffix == 'wine' -%}
-<style>
-  @media (max-width: 768px){
-    .product-section .product-image-main .image-wrap{padding-bottom:38vh !important}
-    .product-section .product-image-main .image-wrap image-element{position:absolute;top:0;left:0;width:100%;height:100%;display:block}
-    .product-section .product-image-main .image-wrap img{width:100%;height:100%;object-fit:contain}
-  }
-</style>
-{%- endif -%}
-{%- endif -%}
