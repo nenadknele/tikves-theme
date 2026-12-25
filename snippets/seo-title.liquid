@@ -1,5 +1,10 @@
+{%- comment -%} 25 Dec 2026, his word: the not-found tab matches the page title. Shopify's own says "404 Not Found". {%- endcomment -%}
+{%- assign tl_tab_title = page_title -%}
+{%- if template.name == '404' -%}
+  {%- assign tl_tab_title = 'general.404.title' | t -%}
+{%- endif -%}
 {%- capture seo_title -%}
-  {{ page_title }}
+  {{ tl_tab_title }}
   {%- if current_tags -%}
     {%- assign meta_tags = current_tags | join: ', ' %} &ndash; {{ 'general.meta.tags' | t: tags: meta_tags -}}
   {%- endif -%}
