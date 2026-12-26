@@ -118,6 +118,11 @@
                 {%- render 'tl-buybox', product: product, part: 'stockline' -%}
               {%- endif -%}
 
+              {%- comment -%} 26 Dec 2026: the newest customer review in one line above the title, as Boom has it. Rules live in snippets/tl-review-line.liquid. Product page only. {%- endcomment -%}
+              {%- if context == 'main-product' and isModal != true -%}
+                {%- render 'tl-review-line', product: product -%}
+              {%- endif -%}
+
               {%- if isModal -%}
                 <p class="h2 product-single__title">
                   {{ product.title }}
