@@ -22,7 +22,7 @@
   if trl_data and trl_data.reviews and product.gift_card? == false
     for trl_r in trl_data.reviews
       assign trl_text = trl_r.body | strip_html | strip_newlines | strip
-      if trl_text.size >= 12
+      if trl_text.size >= 25
         assign trl_body = trl_text
         assign trl_verified = trl_r.verified_buyer
         unless trl_r.is_anonymous_reviewer
