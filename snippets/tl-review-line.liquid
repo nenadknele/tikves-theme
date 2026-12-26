@@ -18,11 +18,13 @@
   assign trl_data = product.metafields.judgeme.review_widget_data.value
   assign trl_body = ''
   assign trl_name = ''
+  assign trl_verified = false
   if trl_data and trl_data.reviews and product.gift_card? == false
     for trl_r in trl_data.reviews
       assign trl_text = trl_r.body | strip_html | strip_newlines | strip
       if trl_text.size >= 12
         assign trl_body = trl_text
+        assign trl_verified = trl_r.verified_buyer
         unless trl_r.is_anonymous_reviewer
           assign trl_name = trl_r.reviewer_name | strip
         endunless
@@ -34,7 +36,7 @@
 {%- if trl_body != '' -%}
   <a class="tl-review-line" href="#judgeme_product_reviews">
     <span class="tl-review-line__quote">&ldquo;{{ trl_body | truncate: 110, '…' | escape }}&rdquo;</span>
-    {%- if trl_name != '' %} <span class="tl-review-line__name">{{ trl_name | escape }}, verified buyer</span>{%- endif -%}
+    {%- if trl_name != '' %} <span class="tl-review-line__name">{{ trl_name | escape }}{% if trl_verified == true %}, verified buyer{% endif %}</span>{%- endif -%}
   </a>
   <style>
     .tl-review-line{display:block;margin:0 0 10px;font-size:14px;line-height:1.4;color:#1F2328;text-decoration:none;text-align:left}
