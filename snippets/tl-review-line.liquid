@@ -1,0 +1,46 @@
+{%- comment -%}
+  One customer line above the product title, 26 Dec 2026, on his yes in chat.
+  Pattern: Boom puts a customer quote above the title.
+
+  WHICH REVIEW. The newest published review of this product that has words
+  in it, whatever its rating. It is never hand-picked and never filtered by
+  stars, so it stays in step with "we publish every review". The stars and
+  the count sit under the title as before and link to every review.
+
+  Source: product.metafields.judgeme.review_widget_data, the JSON Judge.me
+  keeps in sync, newest first. Prints nothing when there is no review with
+  words, and nothing for a gift card. No figure is written here.
+
+  Usage:
+    {%- render 'tl-review-line', product: product -%}
+{%- endcomment -%}
+{%- liquid
+  assign trl_data = product.metafields.judgeme.review_widget_data.value
+  assign trl_body = ''
+  assign trl_name = ''
+  assign trl_verified = false
+  if trl_data and trl_data.reviews and product.gift_card? == false
+    for trl_r in trl_data.reviews
+      assign trl_text = trl_r.body | strip_html | strip_newlines | strip
+      if trl_text.size >= 25
+        assign trl_body = trl_text
+        assign trl_verified = trl_r.verified_buyer
+        unless trl_r.is_anonymous_reviewer
+          assign trl_name = trl_r.reviewer_name | strip
+        endunless
+        break
+      endif
+    endfor
+  endif
+-%}
+{%- if trl_body != '' -%}
+  <a class="tl-review-line" href="#judgeme_product_reviews">
+    <span class="tl-review-line__quote">&ldquo;{{ trl_body | truncate: 110, '…' | escape }}&rdquo;</span>
+    {%- if trl_name != '' %} <span class="tl-review-line__name">{{ trl_name | escape }}{% if trl_verified == true %}, verified buyer{% endif %}</span>{%- endif -%}
+  </a>
+  <style>
+    .tl-review-line{display:block;margin:0 0 10px;font-size:14px;line-height:1.4;color:#1F2328;text-decoration:none;text-align:left}
+    .tl-review-line__quote{font-style:italic}
+    .tl-review-line__name{display:block;margin-top:2px;font-size:13px;font-style:normal;opacity:.75}
+  </style>
+{%- endif -%}
