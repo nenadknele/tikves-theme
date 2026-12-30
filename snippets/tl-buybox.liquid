@@ -363,6 +363,54 @@
   </div>
   {%- endunless -%}
   <div class="tl-bb-assure">
+    {%- comment -%}
+      THE AWARD LINE, 30 Dec 2026, his word in chat ("1 2", to "put the award
+      where a shopper sees it"). Wine pages only. It sits in the trust lines
+      under the button, never in the title or the strip under the price.
+      NO NEW CLAIM. It reads wine.award, the same verified text the Awards
+      dropdown prints, and shows its first line word for word, with the
+      vintage from that block's own heading. All five parts are on the page:
+      the wine is the page, then vintage, medal, competition and award year.
+      GUARD: it prints only while the vintage in the award block is the
+      vintage on sale (wine.vintage). If the vintage rolls and the block has
+      not been cleared, the line goes by itself. The dropdown is unchanged
+      and keeps its footer line. The link opens that dropdown.
+      This changes his 4 Dec 2026 ruling that wine pages carry only the
+      delivery sentence, the dates and the guarantee here.
+    {%- endcomment -%}
+    {%- if product.template_suffix == 'wine' -%}
+      {%- liquid
+        assign aw = product.metafields.wine.award.value
+        assign aw_line = ''
+        assign aw_vintage = ''
+        if aw != blank
+          assign aw_vintage = aw | split: '</p>' | first | strip_html | strip | split: ', ' | last | strip
+          assign aw_items = aw | split: '<li>'
+          if aw_items.size > 1
+            assign aw_line = aw_items[1] | split: '</li>' | first | strip_html | strip
+          endif
+        endif
+        assign aw_sale = product.metafields.wine.vintage.value | append: '' | strip
+      -%}
+      {%- if aw_line != '' and aw_vintage != '' and aw_vintage == aw_sale -%}
+      <div class="tl-bb-row tl-bb-award"><svg aria-hidden="true" focusable="false" viewBox="0 0 64 64"><circle cx="32" cy="24" r="15"/><path d="M22.5 36 18 56l14-7 14 7-4.5-20"/></svg><p><strong>{{ aw_line | escape }}</strong> Won by the {{ aw_vintage | escape }} vintage, the one on this page. <a href="#Product-content-awards-{{ product.id }}" data-tl-award-open>Awards for this vintage</a></p></div>
+      <script>
+      (function () {
+        var a = document.querySelector('[data-tl-award-open]');
+        if (!a) return;
+        a.addEventListener('click', function (e) {
+          var id = a.getAttribute('href').slice(1);
+          var btn = document.querySelector('[aria-controls="' + id + '"]');
+          if (!btn) return;
+          e.preventDefault();
+          if (!btn.classList.contains('is-open')) btn.click();
+          btn.scrollIntoView({ block: 'center', behavior: 'smooth' });
+          btn.focus({ preventScroll: true });
+        });
+      })();
+      </script>
+      {%- endif -%}
+    {%- endif -%}
     {%- if product.available -%}
     <div class="tl-bb-row"><svg aria-hidden="true" focusable="false" viewBox="0 0 64 64"><path d="M16.5 43.22H6.88V16.5h33.14v26.72H23.94"/><path d="M45.42 43.22h-5.4V30.4h17.1v12.82h-4.23"/><path d="m57.12 30.4-6.41-8.56H40.02"/><circle cx="20.24" cy="43.76" r="3.74"/><circle cx="49.2" cy="43.76" r="3.74"/></svg><p class="tl-bb-delivery">Delivery is £10 to England, £15 to Scotland and Wales, and {% render 'tl-free-delivery-words' %}. <a href="/pages/delivery">Delivery costs and timings</a></p></div>
     {%- capture a_urg -%}{%- render 'tl-urgency', mode: 'line' -%}{%- endcapture -%}
