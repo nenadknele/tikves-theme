@@ -473,6 +473,18 @@
       bottom: calc(var(--tl-cc-h, 0px) + 8px) !important;
     }
   }
+  {% comment %} 31 Dec 2026, his word in chat: on a phone the 10% badge steps aside
+     while the product page buy box is on screen, so it no longer sits on the
+     price lines or the guarantee link. snippets/tl-buybox.liquid sets the
+     class. The badge keeps its corner and comes back below the buy box. {% endcomment %}
+  @media only screen and (max-width: 768px) {
+    newsletter-reminder { transition: opacity .2s ease; }
+    html.tl-buy-up newsletter-reminder {
+      opacity: 0 !important;
+      visibility: hidden !important;
+      pointer-events: none !important;
+    }
+  }
   {% comment %} Two: the chat button sat on Check out in the cart drawer. It steps aside
      while the cart or the menu is open and comes back when it closes. The
      accessibility icon goes behind the drawer instead of on top of it. {% endcomment %}
