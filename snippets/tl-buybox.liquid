@@ -592,6 +592,35 @@
       check();
     }
 
+    // 31 Dec 2026, his word in chat ("go ahead"), from his phone screenshots:
+    // the 10% badge sat on "Tax included" and on the guarantee link. On a
+    // phone it now steps aside while the buy box, from the price down to the
+    // last trust line, is on screen, and comes back once that has scrolled
+    // away. It stays bottom left, as ruled on 7 Nov 2026. The class is
+    // tl-buy-up; the rule is in snippets/tikves-site-css.liquid. Not tied to
+    // the phone bar, so it also runs on a sold out page.
+    (function () {
+      var meta = document.querySelector('.product-single__meta');
+      if (!meta) return;
+      var first = meta.querySelector('.product-block--price');
+      var last = meta.querySelector('.tl-bb-assure') || meta.querySelector('.add-to-cart');
+      if (!first || !last) return;
+      var root = document.documentElement, busy = false;
+      function read() {
+        var vh = window.innerHeight || root.clientHeight;
+        var on = first.getBoundingClientRect().top < vh && last.getBoundingClientRect().bottom > 0;
+        root.classList.toggle('tl-buy-up', on);
+      }
+      function move() {
+        if (busy) return;
+        busy = true;
+        requestAnimationFrame(function () { busy = false; read(); });
+      }
+      window.addEventListener('scroll', move, { passive: true });
+      window.addEventListener('resize', move);
+      read();
+    })();
+
     // 12 Nov 2026: a block that prints nothing (a line outside its window, the
     // back in stock capture on a bottle that is in stock) still took its
     // bottom margin, so the gaps down the buy box were uneven. Mark those
